@@ -57,21 +57,80 @@ python3 -m http.server 8000
 - **Yerel görünüm (varsayılan):** Masa durumları ve kayıtlar yalnızca o cihazın tarayıcısında tutulur. Sunum, ders ve tek cihazlı demo için idealdir.
 - **Canlı mod:** `index.html` içindeki `CONFIG.firebaseDatabaseURL` alanına Firebase Realtime Database adresini yazınca tüm telefonlar aynı masa durumunu anlık görür. Adımlar: [docs/teknik-rapor.md › Firebase kurulumu](docs/teknik-rapor.md#7-firebase-ile-canlı-senkronizasyon-kurulumu).
 
-## Belgeler
+## Teslimler ve raporlar
 
-| Belge | İçerik |
-| --- | --- |
-| [Prototip planı (Ödev1001)](docs/prototip-plani.md) · [PDF](docs/pdf/DijitalDuzen_Odev1001.pdf) | Ödevin 8 adımı: özet, prototip tipi, BOM, teknik plan, test planı, görseller, Gantt, iterasyon planı |
-| [Prototip raporu](docs/prototip-raporu.md) · [PDF](docs/pdf/DijitalDuzen_Prototip_Raporu.pdf) | Ekran ekran prototip tanıtımı: her ekranın işlevi ve karşıladığı ihtiyaç, wireframe ve sistem diyagramı açıklamaları, gereksinim izlenebilirlik tablosu, geliştirici testleri, sınırlılıklar |
-| [Araştırma raporu ve yöntem planı](docs/arastirma-raporu.md) · [PDF](docs/pdf/DijitalDuzen_Arastirma_Raporu.pdf) | Araştırmanın şu anki aşaması, araştırma soruları, DBR yöntem planı, veri toplama ve analiz, sunum akışı |
-| [TÜBİTAK 2209-A araştırma önerisi taslağı](docs/tubitak-2209a-arastirma-onerisi.md) · [PDF](docs/pdf/DijitalDuzen_TUBITAK_2209A_Taslak.pdf) | Özet, özgün değer, yöntem, iş-zaman çizelgesi, risk yönetimi, yaygın etki, bütçe |
-| [6 haftalık çalışma planı](docs/alti-haftalik-calisma-plani.md) | Çarşamba başlangıçlı haftalık görev tablosu ve Gantt şeması |
-| [Kaynakça değerlendirmesi](docs/kaynakca-degerlendirmesi.md) | 15 kaynağın tek tek doğrulanması ve düzeltmeler |
-| [Teknik rapor](docs/teknik-rapor.md) | Mimari, `StorageService` katmanı, durum makinesi, veri modeli ve olay şeması, Firebase kurulumu ve güvenlik kuralları, test sonuçları, sınırlılıklar |
-| [Kullanım kılavuzu](docs/kullanim-kilavuzu.md) | Öğrenci, araştırmacı ve kütüphane görevlisi için adım adım kullanım, QR etiketlerinin basılması |
-| [Araştırma ve etik protokolü](docs/arastirma-ve-etik-protokolu.md) | DBR yöntemi, örneklem, veri toplama araçları, aydınlatılmış onam metni, FAIR veri yönetimi, veri sözlüğü |
-| [Kaynakça](docs/kaynakca.md) | Doğrulanmış ve düzeltilmiş bibliyografya |
-| [Tasarım odaklı düşünme vaka çalışması](docs/tasarim-odakli-dusunme-vaka-calismasi.md) | Projenin çıkış noktası olan BÖZ405 vaka çalışması ve sunumu ([PDF](Akıllı_Kütüphane.pdf)) |
+Her belgenin hem GitHub'da okunabilen hâli hem de PDF'i vardır.
+
+- [1. Prototip planı (Ödev1001)](#1-prototip-planı-ödev1001)
+- [2. Prototip raporu](#2-prototip-raporu)
+- [3. Araştırma raporu ve yöntem planı](#3-araştırma-raporu-ve-yöntem-planı)
+- [4. TÜBİTAK 2209-A araştırma önerisi taslağı](#4-tübi̇tak-2209-a-araştırma-önerisi-taslağı)
+- [5. 6 haftalık çalışma planı](#5-6-haftalık-çalışma-planı)
+- [6. Kaynakça değerlendirmesi](#6-kaynakça-değerlendirmesi)
+- [7. Teknik rapor](#7-teknik-rapor)
+- [8. Kullanım kılavuzu](#8-kullanım-kılavuzu)
+- [9. Araştırma ve etik protokolü](#9-araştırma-ve-etik-protokolü)
+- [10. Tasarım odaklı düşünme vaka çalışması](#10-tasarım-odaklı-düşünme-vaka-çalışması)
+
+### 1. Prototip planı (Ödev1001)
+
+BOZ405u10a01 ÖDEV01001 "Prototip Planı Hazırlama" ödevinin 8 adımı: kısa özet, prototip tipi, malzeme listesi (BOM), teknik plan, T1–T3 test planı, görseller, Gantt şeması ve iterasyon planı.
+
+📄 [Belgeyi oku](docs/prototip-plani.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Odev1001.pdf)
+
+### 2. Prototip raporu
+
+Çalışan prototipin ekran ekran tanıtımı. Her ekran için ne gösterdiği, öğrencinin orada ne yaptığı ve hangi ihtiyacı karşıladığı; wireframe ve sistem diyagramının açıklamaları, gereksinim izlenebilirlik tablosu, geliştirici testleri ve sınırlılıklar.
+
+📄 [Belgeyi oku](docs/prototip-raporu.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Prototip_Raporu.pdf) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri) · [Wireframe ve diyagramlar](docs/gorseller)
+
+### 3. Araştırma raporu ve yöntem planı
+
+Araştırmanın şu anda hangi aşamada olduğu, araştırma soruları, tasarım tabanlı araştırma (DBR) yöntem planı, veri toplama ve analiz yöntemleri ve hocaya sunum akışı.
+
+📄 [Belgeyi oku](docs/arastirma-raporu.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Arastirma_Raporu.pdf)
+
+### 4. TÜBİTAK 2209-A araştırma önerisi taslağı
+
+TÜBİTAK 2209-A başvuru formunun bölümlerine göre hazırlanmış taslak: özet, özgün değer, yöntem, iş-zaman çizelgesi, risk yönetimi, yaygın etki ve bütçe.
+
+📄 [Belgeyi oku](docs/tubitak-2209a-arastirma-onerisi.md) · 📥 [PDF](docs/pdf/DijitalDuzen_TUBITAK_2209A_Taslak.pdf)
+
+### 5. 6 haftalık çalışma planı
+
+Çarşamba başlangıçlı 6 haftalık görev tablosu (H1: 9–15 Aralık 2026, H6: 13–19 Ocak 2027), Gantt şeması ve süreçler arası ilişkiler.
+
+📄 [Belgeyi oku](docs/alti-haftalik-calisma-plani.md) · 📥 [PDF](docs/pdf/DijitalDuzen_6_Haftalik_Plan.pdf)
+
+### 6. Kaynakça değerlendirmesi
+
+Kaynakçadaki 15 kaynağın tek tek doğrulanması, bulunan hatalar ve yapılan düzeltmeler. Düzeltilmiş kaynakça ayrıca [kaynakca.md](docs/kaynakca.md) dosyasındadır.
+
+📄 [Belgeyi oku](docs/kaynakca-degerlendirmesi.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Kaynakca_Degerlendirmesi.pdf) · 📚 [Kaynakça](docs/kaynakca.md)
+
+### 7. Teknik rapor
+
+Uygulamanın mimarisi, `StorageService` veri katmanı, masa durum makinesi, veri modeli ve olay şeması, Firebase kurulumu ve güvenlik kuralları, test sonuçları.
+
+📄 [Belgeyi oku](docs/teknik-rapor.md)
+
+### 8. Kullanım kılavuzu
+
+Öğrenci, araştırmacı ve kütüphane görevlisi için adım adım kullanım ve QR etiketlerinin basılması.
+
+📄 [Belgeyi oku](docs/kullanim-kilavuzu.md)
+
+### 9. Araştırma ve etik protokolü
+
+Örneklem, veri toplama araçları, aydınlatılmış onam metni, FAIR veri yönetimi ve veri sözlüğü.
+
+📄 [Belgeyi oku](docs/arastirma-ve-etik-protokolu.md)
+
+### 10. Tasarım odaklı düşünme vaka çalışması
+
+Projenin çıkış noktası olan BÖZ405 Design Thinking vaka çalışması ve sunumu.
+
+📄 [Belgeyi oku](docs/tasarim-odakli-dusunme-vaka-calismasi.md) · 📥 [Sunum PDF](Akıllı_Kütüphane.pdf)
 
 ## Dosya yapısı
 
