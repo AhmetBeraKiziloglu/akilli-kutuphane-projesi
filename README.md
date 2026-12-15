@@ -1,31 +1,149 @@
-# akilli-kutuphane-projesi
-BÖZ405u02a02_Ödev
-# Akıllı Kütüphane: Fiziksel Kaosu Dijital Düzenle Çözmek
+# Dijital Düzen
 
-Bu proje, Mayıs 2024 tarihinde Ege Güney tarafından BÖZ405 Proje Geliştirme dersi kapsamında Tasarım Odaklı Düşünme (Design Thinking) metodolojisi kullanılarak geliştirilmiş bir vaka çalışmasıdır.
+**Üniversite kütüphanelerinde QR kod tabanlı akıllı alan yönetimi.** Sensör ve donanım gerektirmeden, masaya yapıştırılan bir QR etiketi ile 3 saatlik adil çalışma oturumu ve 15 dakikalık mola kuralını uygulayan web/mobil prototip (v1.2, 12 masa).
 
-## Problem Tanımı
-Kütüphanelerde özellikle vize ve final gibi sınav dönemlerinde yaşanan temel sorun, sadece fiziksel kapasitenin yetersiz olması değildir. Asıl problem, masalara sadece çanta bırakılarak saatlerce geri dönülmeyen "Hayalet Rezervasyonlar" ve eşya ile yapılan haksız işgal durumudur. Bu durumun kullanıcı üzerindeki etkileri şu şekildedir:
-* **Ne Görüyor:** Çantayla rezerve edilmiş ancak aslında boş olan koltuklar ve katlar arasında yer arayan yorgun kalabalıklar görüyor.
-* **Ne Duyuyor:** Etrafından "Kütüphane tıklım tıklım, hiç gelme" veya "Yarım saattir yer arıyorum, bulamayıp eve döndüm" gibi cümleler duyuyor.
-* **Ne Düşünüyor ve Hissediyor:** Sınav stresi yaşarken bir de yer aramak zorunda kaldığı için sinirleniyor, zamanının boşa gittiğini ve motivasyonunun düştüğünü hissediyor.
-* **Ne Yapıyor:** Tüm katları tek tek geziyor ve kütüphane içindeki arkadaşlarına "Bana da yer tutar mısın?" şeklinde mesajlar atarak mevcut kaosu artırıyor.
-* **Acı (Pain):** Yer aramak için enerji ve zaman harcıyor, odaklanma sorunları yaşıyor.
+> Proje: *Dijital Düzen: Üniversite Kütüphanelerinde QR Kod Tabanlı Akıllı Alan Yönetiminin Öğrenme Motivasyonuna Etkisi*
+> Yürütücü: Ahmet Bera Kızıloğlu · Uygulama alanı: Ankara Üniversitesi Eğitim Bilimleri Fakültesi Kütüphanesi çalışma salonları
+> Bağlam: TÜBİTAK 2209-A (2026 çağrısı) · BOZ405u10a01 ÖDEV01001 – Prototip Planı Hazırlama
 
-## Çözüm: QR Kodlu Rezervasyon Sistemi
-Pahalı koltuk sensörleri veya akıllı kameralar yerine, çok düşük maliyetli ve adil bir zaman yönetimi kuralı sunan QR Kodlu Rezervasyon Sistemi geliştirilmiştir[cite: 16]. Bu sistem, masaların eşyalar tarafından limitsizce işgal edilmesini engellemeyi amaçlar.
+**Canlı uygulama:** https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/
+**Masa QR etiketleri:** https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/qr.html
 
-### Sistemin Çalışma Adımları
-1. **Canlı Harita:** Öğrenci mobil uygulamayı açar ve kuşbakışı kütüphane planı üzerinden açık yeşil (boş) ve kırmızı/mercan (dolu veya rezerve) masaları anlık olarak görüntüler.
-2. **Masaya Yönelme:** Uygulama üzerinden belirlediği boş masaya vakit kaybetmeden doğrudan gider.
-3. **QR Okutma:** Öğrenci, masada yer alan fiziki QR kodu kendi mobil cihazına okutur.
-4. **Süre Başlangıcı:** QR kod okutulduğunda masa maksimum 3 saatliğine rezerve edilir ve ekranda bir geri sayım sayacı (örneğin "02:59:45") başlar.
+| Ana ekran | Aktif oturum | Mola | Araştırmacı paneli |
+| :---: | :---: | :---: | :---: |
+| ![Ana ekran](docs/ekran-goruntuleri/01-ana-ekran.png) | ![Aktif oturum](docs/ekran-goruntuleri/05-aktif-oturum.png) | ![Mola](docs/ekran-goruntuleri/06-mola.png) | ![Araştırma](docs/ekran-goruntuleri/07-arastirma-paneli.png) |
 
-## Kullanıcı Testleri ve İterasyon Süreci
-Prototip, kütüphanede ders çalışan öğrencilere senaryo bazlı olarak test ettirilmiş ve alınan geri bildirimlere göre iki ana iterasyon gerçekleştirilmiştir:
+## Problem
 
-* **İterasyon 1 (Geçici Rezerve Mantığı):** Test sırasında öğrencilerin "kütüphaneye varana kadar o 10 dakikalık sürede başkası gelip masayı kapabilir" endişesi üzerine geliştirilmiştir. Arayüze "15 Dk Yoldayım" butonu eklenerek öğrencinin uzaktayken masayı sarı renge (beklemede) çevirmesi sağlanmıştır. Öğrenci 15 dakika içinde QR kodu okutmazsa masa tekrar yeşile dönmektedir.
-* **İterasyon 2 (Dinamik Süre Uzatma):** Öğrencilerin "Sınavım var ve daha çok çalışmam gerekiyor, sıra bekleyen yoksa neden kalkayım?" şeklindeki esneklik talebi doğrultusunda eklenmiştir. Kütüphane kuyruğunda bekleyen başka bir öğrenci yoksa, süre bitimine 15 dakika kala ekranda "+1 Saat Uzat" butonu aktif hale gelmektedir.
+Sınav dönemlerinde kütüphanede "yer yok" sorunu çoğu zaman kapasite eksikliğinden değil, masaya çanta veya kitap bırakılıp saatlerce dönülmeyen **hayalet rezervasyonlardan** ve boş masayı bulmak için katları dolaşmaktan kaynaklanır. Bu belirsizlik öğrencinin dikkatini dağıtır (harici bilişsel yük), zaman kaybettirir ve adalet algısını zedeler.
 
-## Bireysel Öğrenim Yansıtması
-Proje sonucunda, "kütüphanede yer yok" sorununun temelinde yatan asıl nedenin kapasite eksikliği değil, belirsizlik ve adaletsiz yer tutma alışkanlıkları olduğu Empati Haritası sayesinde tespit edilmiştir[cite: 21]. Masa başında tasarlanan sistemin gerçek kullanıcı testlerinde yürüme süresi hesaba katılmadığı için eksik kalması, tasarım süreçlerinde iterasyonun ve sahada gerçek ihtiyaçlara göre şekillenmenin önemini kanıtlamıştır.
+## Çözüm
+
+| Durum | Renk | Kural |
+| --- | --- | --- |
+| **BOŞ** | Yeşil `#16a34a` | Kullanıma hazır. |
+| **DOLU** | Kırmızı `#dc2626` | QR okutulunca **180 dakikalık** oturum başlar. Süre dolunca masa otomatik boşalır. |
+| **MOLADA** | Turuncu/sarı `#d97706` | **15 dakikalık** mola. Dönülmezse masa otomatik **BOŞ**'a düşer ve olay anonim olarak kaydedilir. Bitime 3 dk kala uyarı verilir. |
+
+Kalan süre ekrandaki sayaca değil, `hedef_zaman − şimdiki_zaman` farkına göre hesaplanır; uygulama kapatılıp açılsa da süre kaymaz.
+
+### Özellikler
+
+- 12 masa (M-01 … M-12), canlı özet kartı (toplam / boş / dolu / molada), durum ve bölge filtreleri (*Sessiz Salon*, *Grup Çalışma Alanı*), masa kodu arama
+- Kart görünümü ve kuşbakışı **salon haritası**
+- Her masanın QR kodunu uygulama içinde görüntüleme ve **PNG / SVG indirme**
+- QR etiketinden derin bağlantı (`?desk=M-01`), kamerayla uygulama içi QR okuma (destekleyen tarayıcılarda) ve **4 haneli masa kodu** ile manuel giriş
+- Oturum başlat, molaya çık, *Moladan döndüm*, *Süreyi bitir ve masadan ayrıl*
+- Mola bitimine 3 dakika kala görsel + titreşimli uyarı (ve izin verilirse bildirim)
+- **Gizli araştırmacı paneli** (başlığa art arda 5 kez dokun ya da `?admin=1`): ortalama oturum ve mola süresi, otomatik boşa düşme sayısı, ortalama masa bulma süresi, masa bazlı kullanım grafiği, zaman damgalı anonim olay kayıtları tablosu, **CSV / JSON dışa aktarım**
+- **Hızlı test modu** (1 dk = 1 sn) ile sunumda tüm akışı birkaç dakikada gösterme
+- Kişisel veri toplanmaz: her cihaza rastgele `ANON-XXXXXX` kimliği atanır
+- Çevrimdışı çalışabilen PWA: telefona "Ana ekrana ekle" ile uygulama gibi kurulur
+- Yazdırılabilir A4 QR etiket sayfası (`qr.html`)
+
+## Hızlı başlangıç
+
+Kurulum veya derleme yoktur; uygulama tek bir `index.html` dosyasıdır.
+
+```bash
+git clone https://github.com/AhmetBeraKiziloglu/akilli-kutuphane-projesi.git
+cd akilli-kutuphane-projesi
+python3 -m http.server 8000
+# tarayıcıda: http://localhost:8000
+```
+
+### Veri modu: yerel veya canlı (Firebase)
+
+- **Yerel görünüm (varsayılan):** Masa durumları ve kayıtlar yalnızca o cihazın tarayıcısında tutulur. Sunum, ders ve tek cihazlı demo için idealdir.
+- **Canlı mod:** `index.html` içindeki `CONFIG.firebaseDatabaseURL` alanına Firebase Realtime Database adresini yazınca tüm telefonlar aynı masa durumunu anlık görür. Adımlar: [docs/teknik-rapor.md › Firebase kurulumu](docs/teknik-rapor.md#7-firebase-ile-canlı-senkronizasyon-kurulumu).
+
+## Teslimler ve raporlar
+
+Her belgenin hem GitHub'da okunabilen hâli hem de PDF'i vardır.
+
+- [1. Prototip planı (Ödev1001)](#1-prototip-planı-ödev1001)
+- [2. Prototip raporu](#2-prototip-raporu)
+- [3. Araştırma raporu ve yöntem planı](#3-araştırma-raporu-ve-yöntem-planı)
+- [4. TÜBİTAK 2209-A araştırma önerisi taslağı](#4-tübi̇tak-2209-a-araştırma-önerisi-taslağı)
+- [5. 6 haftalık çalışma planı](#5-6-haftalık-çalışma-planı)
+- [6. Kaynakça değerlendirmesi](#6-kaynakça-değerlendirmesi)
+- [7. Teknik rapor](#7-teknik-rapor)
+- [8. Kullanım kılavuzu](#8-kullanım-kılavuzu)
+- [9. Araştırma ve etik protokolü](#9-araştırma-ve-etik-protokolü)
+- [10. Tasarım odaklı düşünme vaka çalışması](#10-tasarım-odaklı-düşünme-vaka-çalışması)
+
+### 1. Prototip planı (Ödev1001)
+
+BOZ405u10a01 ÖDEV01001 "Prototip Planı Hazırlama" ödevinin 8 adımı: kısa özet, prototip tipi, malzeme listesi (BOM), teknik plan, T1–T3 test planı, görseller, Gantt şeması ve iterasyon planı.
+
+📄 [Belgeyi oku](docs/prototip-plani.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Odev1001.pdf)
+
+### 2. Prototip raporu
+
+Çalışan prototipin ekran ekran tanıtımı. Her ekran için ne gösterdiği, öğrencinin orada ne yaptığı ve hangi ihtiyacı karşıladığı; wireframe ve sistem diyagramının açıklamaları, gereksinim izlenebilirlik tablosu, geliştirici testleri ve sınırlılıklar.
+
+📄 [Belgeyi oku](docs/prototip-raporu.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Prototip_Raporu.pdf) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri) · [Wireframe ve diyagramlar](docs/gorseller)
+
+### 3. Araştırma raporu ve yöntem planı
+
+Araştırmanın şu anda hangi aşamada olduğu, araştırma soruları, tasarım tabanlı araştırma (DBR) yöntem planı, veri toplama ve analiz yöntemleri ve hocaya sunum akışı.
+
+📄 [Belgeyi oku](docs/arastirma-raporu.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Arastirma_Raporu.pdf)
+
+### 4. TÜBİTAK 2209-A araştırma önerisi taslağı
+
+TÜBİTAK 2209-A başvuru formunun bölümlerine göre hazırlanmış taslak: özet, özgün değer, yöntem, iş-zaman çizelgesi, risk yönetimi, yaygın etki ve bütçe.
+
+📄 [Belgeyi oku](docs/tubitak-2209a-arastirma-onerisi.md) · 📥 [PDF](docs/pdf/DijitalDuzen_TUBITAK_2209A_Taslak.pdf)
+
+### 5. 6 haftalık çalışma planı
+
+Çarşamba başlangıçlı 6 haftalık görev tablosu (H1: 9–15 Aralık 2026, H6: 13–19 Ocak 2027), Gantt şeması ve süreçler arası ilişkiler.
+
+📄 [Belgeyi oku](docs/alti-haftalik-calisma-plani.md) · 📥 [PDF](docs/pdf/DijitalDuzen_6_Haftalik_Plan.pdf)
+
+### 6. Kaynakça değerlendirmesi
+
+Kaynakçadaki 15 kaynağın tek tek doğrulanması, bulunan hatalar ve yapılan düzeltmeler. Düzeltilmiş kaynakça ayrıca [kaynakca.md](docs/kaynakca.md) dosyasındadır.
+
+📄 [Belgeyi oku](docs/kaynakca-degerlendirmesi.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Kaynakca_Degerlendirmesi.pdf) · 📚 [Kaynakça](docs/kaynakca.md)
+
+### 7. Teknik rapor
+
+Uygulamanın mimarisi, `StorageService` veri katmanı, masa durum makinesi, veri modeli ve olay şeması, Firebase kurulumu ve güvenlik kuralları, test sonuçları.
+
+📄 [Belgeyi oku](docs/teknik-rapor.md)
+
+### 8. Kullanım kılavuzu
+
+Öğrenci, araştırmacı ve kütüphane görevlisi için adım adım kullanım ve QR etiketlerinin basılması.
+
+📄 [Belgeyi oku](docs/kullanim-kilavuzu.md)
+
+### 9. Araştırma ve etik protokolü
+
+Örneklem, veri toplama araçları, aydınlatılmış onam metni, FAIR veri yönetimi ve veri sözlüğü.
+
+📄 [Belgeyi oku](docs/arastirma-ve-etik-protokolu.md)
+
+### 10. Tasarım odaklı düşünme vaka çalışması
+
+Projenin çıkış noktası olan BÖZ405 Design Thinking vaka çalışması ve sunumu.
+
+📄 [Belgeyi oku](docs/tasarim-odakli-dusunme-vaka-calismasi.md) · 📥 [Sunum PDF](Akıllı_Kütüphane.pdf)
+
+## Dosya yapısı
+
+```
+index.html              Uygulamanın tamamı (HTML + CSS + JS, tek dosya)
+qr.html                 Yazdırılabilir masa QR etiketleri ve 4 haneli kodlar
+manifest.webmanifest    PWA tanımı
+sw.js                   Çevrimdışı önbellek (service worker)
+icon.svg                Uygulama simgesi
+vendor/qrcode.js        QR kod üretici (Kazuhiko Arase, MIT lisansı)
+docs/                   Raporlar, PDF'ler, görseller (wireframe, sistem diyagramı, Gantt) ve ekran görüntüleri
+```
+
+## Lisans ve teşekkür
+
+QR kod üretimi için [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) kullanılmıştır. "QR Code", DENSO WAVE INCORPORATED'ın tescilli markasıdır. Anonim veri setleri CC BY 4.0 ile paylaşılmak üzere tasarlanmıştır.

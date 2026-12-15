@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dijital Düzen · Kütüphane Çalışma Alanı</title>
+<meta name="description" content="QR kod tabanlı, sensörsüz kütüphane masa yönetimi prototipi.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root {
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --brand-soft: #e6f2f0;
+    --bos: #16a34a;
+    --bos-soft: #e8f5ec;
+    --dolu: #dc2626;
+    --dolu-soft: #fdecec;
+    --mola: #d97706;
+    --mola-soft: #fdf3e3;
+    --ink: #0f1f1c;
+    --muted: #5b6b68;
+    --line: #dfe7e5;
+    --bg: #f3f6f5;
+    --card: #ffffff;
+    --radius: 22px;
+    --shadow: 0 1px 2px rgba(15, 31, 28, .04), 0 6px 20px rgba(15, 31, 28, .05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.45;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Header */
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 6px; }
+  .brand { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; text-align: left; user-select: none; }
+  .brand-logo { width: 48px; height: 48px; border-radius: 14px; background: var(--brand); display: grid; place-items: center; flex: none; }
+  .brand-logo svg { width: 26px; height: 26px; stroke: #fff; }
+  .brand-name { font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+  .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .pill-mode { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-soft); color: var(--brand-dark); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .pill-mode::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+  .pill-mode.live::before { background: var(--bos); box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
+  .pill-mode.err::before { background: var(--dolu); }
+
+  h1 { font-size: 34px; letter-spacing: -.02em; margin: 18px 0 4px; line-height: 1.1; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  h2 { font-size: 22px; margin: 28px 0 2px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+  .row-between { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+
+  /* Cards */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .hero { background: var(--brand); color: #fff; border-radius: var(--radius); padding: 22px; }
+  .hero .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .hero h3 { margin: 6px 0 2px; font-size: 22px; }
+  .hero .meta { opacity: .85; font-size: 15px; }
+  .hero hr { border: 0; border-top: 1px solid rgba(255,255,255,.2); margin: 18px 0 14px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stats b { display: block; font-size: 30px; line-height: 1.1; }
+  .stats span { font-size: 14px; opacity: .9; }
+  .hero-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
+
+  .btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 16px; padding: 14px 18px; font-weight: 600; border: 1.5px solid transparent; transition: transform .05s ease, background .15s ease; }
+  .btn:active { transform: scale(.985); }
+  .btn-block { width: 100%; }
+  .btn-outline { background: #fff; border-color: var(--brand); color: var(--brand-dark); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-soft { background: #fff; border-color: var(--line); color: var(--ink); }
+  .btn-warn { background: var(--mola); color: #fff; }
+  .btn-danger { background: #fff; border-color: var(--dolu); color: var(--dolu); }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+  .btn svg { width: 22px; height: 22px; }
+  .mt { margin-top: 14px; }
+
+  /* Search & filters */
+  .search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-top: 16px; }
+  .search input { border: 0; outline: 0; width: 100%; background: transparent; }
+  .search svg { width: 22px; height: 22px; stroke: var(--muted); flex: none; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 14px; color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chips.zones .chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); }
+
+  /* Desk grid */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .desk { position: relative; text-align: left; padding: 16px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .desk.mine { border: 2px solid var(--brand); }
+  .desk .ico { width: 44px; height: 44px; border-radius: 13px; background: var(--brand-soft); display: grid; place-items: center; }
+  .desk .ico svg { width: 24px; height: 24px; stroke: var(--brand-dark); }
+  .desk .go { position: absolute; right: 16px; top: 16px; width: 20px; height: 20px; stroke: var(--muted); }
+  .desk .code { font-weight: 700; font-size: 22px; margin-top: 14px; }
+  .desk .kind { color: var(--muted); font-size: 14px; }
+  .desk .when { color: var(--muted); font-size: 13px; margin-top: 6px; min-height: 18px; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .02em; margin-top: 10px; }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .b-bos { background: var(--bos-soft); color: var(--bos); }
+  .b-dolu { background: var(--dolu-soft); color: var(--dolu); }
+  .b-molada { background: var(--mola-soft); color: var(--mola); }
+  .empty { padding: 30px 16px; text-align: center; color: var(--muted); }
+
+  /* My session banner */
+  .mine-banner { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 14px; border-radius: 18px; border: 1.5px solid var(--brand); background: #fff; text-align: left; width: 100%; }
+  .mine-banner.molada { border-color: var(--mola); background: var(--mola-soft); }
+  .mine-banner .t { flex: 1; }
+  .mine-banner b { display: block; }
+  .mine-banner .clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 20px; }
+
+  /* Bottom nav */
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); z-index: 20; }
+  nav.tabs .wrap { display: flex; justify-content: space-around; align-items: center; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 6px 18px; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .tab svg { width: 26px; height: 26px; stroke: currentColor; }
+  .tab[aria-current="page"] { color: var(--brand); }
+  .fab { position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(15,118,110,.35); z-index: 21; }
+  .fab svg { width: 26px; height: 26px; stroke: #fff; }
+
+  /* Sub pages */
+  .subhead { display: flex; align-items: center; gap: 12px; padding: 18px 0 8px; }
+  .subhead .ttl { flex: 1; text-align: center; font-weight: 600; margin-right: 52px; }
+  .iconbtn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; }
+  .iconbtn svg { width: 24px; height: 24px; stroke: var(--ink); }
+  .tile { width: 56px; height: 56px; border-radius: 16px; background: var(--brand-soft); display: grid; place-items: center; margin-top: 10px; }
+  .tile svg { width: 28px; height: 28px; stroke: var(--brand-dark); }
+  .list { display: grid; gap: 10px; margin-top: 16px; }
+  .list-item { display: flex; align-items: center; gap: 12px; padding: 18px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); text-align: left; width: 100%; }
+  .list-item .code { flex: 1; font-weight: 700; font-size: 18px; }
+  .list-item .zone { color: var(--muted); font-size: 13px; font-weight: 500; display: block; }
+  .list-item .badge { margin-top: 0; }
+  .list-item svg.chev { width: 20px; height: 20px; stroke: var(--muted); }
+
+  /* Desk detail */
+  .detail { padding: 22px; margin-top: 8px; }
+  .detail .big { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
+  .timer { font-variant-numeric: tabular-nums; font-size: 52px; font-weight: 800; letter-spacing: -.02em; text-align: center; margin: 10px 0 2px; }
+  .timer-label { text-align: center; color: var(--muted); }
+  .progress { height: 10px; border-radius: 999px; background: var(--brand-soft); overflow: hidden; margin: 16px 0 4px; }
+  .progress > i { display: block; height: 100%; background: var(--brand); border-radius: inherit; transition: width .5s linear; }
+  .progress.mola { background: var(--mola-soft); }
+  .progress.mola > i { background: var(--mola); }
+  .actions { display: grid; gap: 10px; margin-top: 18px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .warn-box { background: var(--mola-soft); color: #92400e; border-radius: 16px; padding: 14px 16px; margin-top: 14px; font-weight: 600; }
+  .warn-box.urgent { animation: pulse 1s ease-in-out infinite alternate; }
+  @keyframes pulse { from { box-shadow: 0 0 0 0 rgba(217,119,6,.0); } to { box-shadow: 0 0 0 6px rgba(217,119,6,.25); } }
+  .info-box { background: var(--brand-soft); color: var(--brand-dark); border-radius: 16px; padding: 14px 16px; margin-top: 14px; }
+
+  /* Manual code */
+  .code-entry { display: flex; gap: 10px; margin-top: 12px; }
+  .code-entry input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; font-size: 20px; letter-spacing: .3em; font-variant-numeric: tabular-nums; background: #fff; }
+  .err { color: var(--dolu); font-size: 14px; margin-top: 8px; min-height: 20px; }
+  video.scan { width: 100%; border-radius: 18px; background: #000; margin-top: 12px; aspect-ratio: 1 / 1; object-fit: cover; }
+
+  /* Research */
+  .eyebrow-g { color: var(--brand); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 24px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .kpi { padding: 18px; }
+  .kpi svg { width: 30px; height: 30px; }
+  .kpi b { display: block; font-size: 30px; margin-top: 10px; }
+  .kpi span { color: var(--muted); font-size: 14px; }
+  .bars { padding: 18px; margin-top: 16px; }
+  .bars h3 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+  .bars h3 svg { width: 24px; height: 24px; stroke: var(--brand); }
+  .bar-row { display: grid; grid-template-columns: 52px 1fr 28px; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .bar-row .track { height: 9px; border-radius: 999px; background: #edf1f0; overflow: hidden; }
+  .bar-row .track i { display: block; height: 100%; background: var(--brand); border-radius: inherit; }
+  .bar-row .n { text-align: right; color: var(--ink); font-weight: 600; }
+  .log { padding: 16px 18px; }
+  .log .l1 { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+  .log .l1 span { color: var(--brand); font-weight: 600; }
+  .log .l2 { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+
+  /* Sheet (settings) */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(15,31,28,.35); z-index: 40; display: none; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 26px 26px 0 0; z-index: 41; padding: 10px 0 calc(24px + env(safe-area-inset-bottom)); transform: translateY(105%); visibility: hidden; transition: transform .22s ease, visibility .22s; max-height: 88vh; overflow: auto; }
+  .sheet.open { transform: none; visibility: visible; }
+  .sheet-bg.open { display: block; }
+  .grabber { width: 44px; height: 5px; border-radius: 999px; background: var(--line); margin: 0 auto 10px; }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .setting:last-child { border-bottom: 0; }
+  .setting code { white-space: nowrap; }
+  .setting small { display: block; color: var(--muted); font-size: 13px; }
+  .switch { position: relative; width: 52px; height: 30px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span { position: absolute; inset: 0; background: #cfd9d7; border-radius: 999px; transition: .15s; }
+  .switch span::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: .15s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .switch input:checked + span { background: var(--brand); }
+  .switch input:checked + span::after { transform: translateX(22px); }
+  .switch input:focus-visible + span { outline: 3px solid rgba(15,118,110,.4); }
+
+  .toast { position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 15px; opacity: 0; transition: .2s; z-index: 60; max-width: calc(100% - 32px); text-align: center; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+  .seg { display: inline-flex; background: #e7eeec; border-radius: 14px; padding: 4px; margin-top: 14px; gap: 4px; }
+  .seg button { border: 0; background: none; padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+  .map { margin-top: 14px; padding: 16px; display: grid; gap: 14px; }
+  .room { border: 2px solid #c9d6d3; border-radius: 16px; padding: 12px; background: #fafcfb; }
+  .room-name { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+  .room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mapdesk { border: 0; border-radius: 12px; padding: 12px 6px; color: #fff; display: grid; gap: 2px; text-align: center; }
+  .mapdesk b { font-size: 16px; } .mapdesk small { font-size: 12px; opacity: .92; font-variant-numeric: tabular-nums; }
+  .m-bos { background: var(--bos); } .m-dolu { background: var(--dolu); } .m-molada { background: var(--mola); }
+  .mapdesk.dim { opacity: .25; } .mapdesk.mine { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .door { justify-self: center; font-size: 12px; font-weight: 700; color: var(--muted); border-top: 4px solid var(--brand); padding: 4px 18px 0; letter-spacing: .08em; text-transform: uppercase; }
+  .legend { display: flex; gap: 14px; justify-content: center; font-size: 13px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .l-bos::before { background: var(--bos); } .l-dolu::before { background: var(--dolu); } .l-molada::before { background: var(--mola); }
+  .qrbox { margin-top: 14px; padding: 16px 18px; }
+  .qrbox summary { font-weight: 700; cursor: pointer; }
+  .qrimg { width: 200px; margin: 14px auto 0; }
+  .qrimg svg { width: 100%; height: auto; display: block; }
+  .tablewrap { margin-top: 14px; overflow-x: auto; }
+  .logtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .logtable th, .logtable td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .logtable th { color: var(--muted); font-weight: 600; background: #f7faf9; }
+  .logtable tr.fast td { background: var(--mola-soft); }
+  .fastbar { background: var(--mola); color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 6px; letter-spacing: .03em; }
+  .muted { color: var(--muted); }
+  a { color: var(--brand-dark); }
+  :focus-visible { outline: 3px solid rgba(15,118,110,.45); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="fastbar" class="fastbar" hidden>HIZLI TEST MODU AÇIK · 1 dakika = 1 saniye</div>
+<main id="app" class="wrap" aria-live="polite"></main>
+
+<nav class="tabs" id="tabs" aria-label="Ana menü">
+  <div class="wrap">
+    <button class="tab" data-route="masalar" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+      Masalar
+    </button>
+    <button class="tab" data-route="arastirma" id="tab-arastirma" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V7M16 16v-8"/></svg>
+      Araştırma
+    </button>
+  </div>
+</nav>
+<button class="fab" id="fab" aria-label="Ayarlar">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
+
+<div class="sheet-bg" id="sheet-bg"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="grabber"></div>
+  <div class="wrap" id="sheet-body"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script>
+/* =====================================================================
+ * Dijital Düzen · QR Kod Tabanlı Akıllı Alan Yönetimi (MVP v1.1)
+ * Tek dosya web prototipi. Kişisel veri toplamaz; her cihaza ANON-XXXXXX
+ * biçiminde rastgele bir kimlik atanır.
+ * ===================================================================== */
+
+/* ---------------------------------------------------------------------
+ * 1) YAPILANDIRMA
+ *    firebaseDatabaseURL boş bırakılırsa uygulama "Yerel görünüm"de
+ *    (yalnızca bu cihazın tarayıcı belleği) çalışır. Firebase Realtime
+ *    Database adresi yazılırsa tüm cihazlar aynı masa durumunu canlı görür.
+ *    Örnek: "https://dijital-duzen-default-rtdb.europe-west1.firebasedatabase.app"
+ * ------------------------------------------------------------------- */
+const CONFIG = {
+  firebaseDatabaseURL: "",
+  libraryName: "Çalışma salonu",
+  deskCount: 12,
+  zones: [
+    { id: "sessiz", name: "Sessiz Salon", from: 1, to: 6 },
+    { id: "grup", name: "Grup Çalışma Alanı", from: 7, to: 12 }
+  ],
+  sessionMinutes: 180,     // DOLU: QR okutulunca başlayan oturum
+  breakMinutes: 15,        // MOLADA: mola sayacı
+  breakWarnMinutes: 3,     // Mola bitmeden uyarı (v1.1)
+  fastScale: 60,           // Hızlı test modu: 1 dk = 1 sn
+  adminTapCount: 5,        // Başlığa art arda dokunma ile araştırmacı paneli
+  codeSalt: "dijital-duzen-2026"  // 4 haneli masa doğrulama kodlarını üretir (qr.html ile aynı olmalı)
+};
+const VERSION = "1.2.0";
+if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONFIG);
+
+/* ---------------------------------------------------------------------
+ * 2) YARDIMCILAR
+ * ------------------------------------------------------------------- */
+const $ = (s, el = document) => el.querySelector(s);
+const pad = n => String(n).padStart(2, "0");
+const deskId = i => "M-" + pad(i);
+const DESKS = Array.from({ length: CONFIG.deskCount }, (_, i) => deskId(i + 1));
+const zoneOf = id => { const n = parseInt(id.slice(2), 10); return CONFIG.zones.find(z => n >= z.from && n <= z.to) || null; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtClock = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); };
+const fmtMinSec = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); };
+const fmtDate = ts => new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const fmtMinutes = m => m == null ? "—" : (m < 60 ? Math.round(m) + " dk" : Math.floor(m / 60) + " sa " + Math.round(m % 60) + " dk");
+
+function anonId() {
+  let id = localStorage.getItem("dd.anon");
+  if (!id) {
+    const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const r = new Uint32Array(6); crypto.getRandomValues(r);
+    id = "ANON-" + Array.from(r, x => abc[x % 26]).join("");
+    localStorage.setItem("dd.anon", id);
+  }
+  return id;
+}
+const ME = anonId();
+
+/* 4 haneli masa doğrulama kodu (FNV-1a). qr.html aynı fonksiyonu kullanır. */
+function deskCode(id) {
+  let h = 0x811c9dc5; const s = CONFIG.codeSalt + ":" + id;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return String(1000 + (h % 9000));
+}
+const deskByCode = code => DESKS.find(d => deskCode(d) === code) || null;
+
+/* Hızlı test modu: süreler ölçeklenir. Hedef zaman damgaları oturum açılırken hesaplanır. */
+const settings = JSON.parse(localStorage.getItem("dd.settings") || "{}");
+const saveSettings = () => localStorage.setItem("dd.settings", JSON.stringify(settings));
+const scale = () => settings.fast ? CONFIG.fastScale : 1;
+const minutesMs = m => m * 60000 / scale();
+
+/* ---------------------------------------------------------------------
+ * 3) StorageService soyutlaması
+ *    Aynı arayüz: init(onChange), getDesks(), updateDesk(id, fn),
+ *    addEvent(ev), getEvents(), clearAll(), label, mode
+ * ------------------------------------------------------------------- */
+class LocalStorageService {
+  constructor() { this.mode = "local"; this.label = "Yerel görünüm"; }
+  async init(onChange) {
+    this.onChange = onChange;
+    window.addEventListener("storage", e => { if (e.key && e.key.startsWith("dd.data")) onChange(); });
+  }
+  _read(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
+  getDesks() { return this._read("dd.data.desks", {}); }
+  getEvents() { return this._read("dd.data.events", []); }
+  async updateDesk(id, fn) {
+    const all = this.getDesks();
+    const next = fn(all[id] || null);
+    if (next === undefined) return false;          // işlem iptal
+    if (next === null) delete all[id]; else all[id] = next;
+    localStorage.setItem("dd.data.desks", JSON.stringify(all));
+    this.onChange && this.onChange();
+    return true;
+  }
+  async addEvent(ev) {
+    const list = this.getEvents(); list.push(ev);
+    localStorage.setItem("dd.data.events", JSON.stringify(list));
+  }
+  async clearAll() { localStorage.removeItem("dd.data.desks"); localStorage.removeItem("dd.data.events"); this.onChange && this.onChange(); }
+}
+
+/* Firebase Realtime Database: SDK gerektirmeyen REST + Server-Sent Events.
+ * Çakışmaları önlemek için masa güncellemeleri ETag (koşullu yazma) ile yapılır. */
+class FirebaseStorageService {
+  constructor(url) { this.base = url.replace(/\/+$/, ""); this.mode = "firebase"; this.label = "Canlı · Firebase"; this.desks = {}; this.events = {}; }
+  u(path) { return this.base + "/" + path + ".json"; }
+  async init(onChange) {
+    this.onChange = onChange;
+    const [d, e] = await Promise.all([fetch(this.u("desks")).then(r => r.json()), fetch(this.u("events")).then(r => r.json())]);
+    this.desks = d || {}; this.events = e || {};
+    this._listen("desks", "desks"); this._listen("events", "events");
+  }
+  _listen(path, key) {
+    const es = new EventSource(this.u(path));
+    const apply = (ev) => {
+      const { path: p, data } = JSON.parse(ev.data);
+      if (p === "/") this[key] = data || {};
+      else {
+        const parts = p.split("/").filter(Boolean);
+        let o = this[key];
+        for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]] = o[parts[i]] || {};
+        const last = parts[parts.length - 1];
+        if (ev.type === "patch") o[last] = Object.assign(o[last] || {}, data);
+        else if (data === null) delete o[last]; else o[last] = data;
+      }
+      this.onChange && this.onChange();
+    };
+    es.addEventListener("put", apply); es.addEventListener("patch", apply);
+    es.onerror = () => { setMode("err"); };
+    es.onopen = () => { setMode("live"); };
+  }
+  getDesks() { return this.desks; }
+  getEvents() { return Object.values(this.events || {}).sort((a, b) => a.ts - b.ts); }
+  async updateDesk(id, fn) {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const r = await fetch(this.u("desks/" + id), { headers: { "X-Firebase-ETag": "true" } });
+      const etag = r.headers.get("ETag");
+      const cur = await r.json();
+      const next = fn(cur || null);
+      if (next === undefined) return false;
+      const w = await fetch(this.u("desks/" + id), { method: "PUT", headers: { "if-match": etag }, body: JSON.stringify(next) });
+      if (w.ok) { if (next === null) delete this.desks[id]; else this.desks[id] = next; this.onChange && this.onChange(); return true; }
+      if (w.status !== 412) throw new Error("Firebase yazma hatası: " + w.status);
+    }
+    return false;
+  }
+  async addEvent(ev) { await fetch(this.u("events/" + ev.id), { method: "PUT", body: JSON.stringify(ev) }); }
+  async clearAll() {
+    await fetch(this.u("desks"), { method: "DELETE" });
+    await fetch(this.u("events"), { method: "DELETE" });
+  }
+}
+
+let store;
+async function createStore() {
+  if (CONFIG.firebaseDatabaseURL) {
+    try { const s = new FirebaseStorageService(CONFIG.firebaseDatabaseURL); await s.init(render); return s; }
+    catch (e) { console.warn("Firebase'e bağlanılamadı, yerel moda geçiliyor.", e); toast("Sunucuya bağlanılamadı; yerel görünüm kullanılıyor."); }
+  }
+  const s = new LocalStorageService(); await s.init(render); return s;
+}
+
+/* ---------------------------------------------------------------------
+ * 4) OLAY KAYITLARI (anonim)
+ * ------------------------------------------------------------------- */
+const EVENT_LABELS = {
+  uygulama_acildi: "Uygulama açıldı",
+  oturum_basladi: "Oturum başladı",
+  molaya_cikildi: "Molaya çıkıldı",
+  moladan_donuldu: "Moladan dönüldü",
+  oturum_bitirildi: "Oturum bitirildi",
+  oturum_suresi_doldu: "Oturum süresi doldu (otomatik boşaltıldı)",
+  mola_suresi_doldu: "Mola süresi doldu (otomatik boşaltıldı)",
+  mola_uyarisi: "Mola bitiş uyarısı gösterildi"
+};
+const openedAt = Date.now();
+function logEvent(type, desk, extra = {}) {
+  const ts = Date.now();
+  const ev = Object.assign({
+    id: ts.toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+    ts, zaman: new Date(ts).toISOString(), anon: ME, olay: type, masa: desk || "",
+    bolge: desk ? (zoneOf(desk)?.name || "") : "",
+    hizli_mod: !!settings.fast, surum: VERSION
+  }, extra);
+  return store.addEvent(ev);
+}
+
+/* ---------------------------------------------------------------------
+ * 5) MASA DURUM MAKİNESİ
+ *    BOŞ ──QR/seç──▶ DOLU ──mola──▶ MOLADA ──döndüm──▶ DOLU
+ *    DOLU/MOLADA ──bitir──▶ BOŞ ; süre dolunca otomatik BOŞ
+ *    Kalan süre her zaman (hedef_zaman - şimdi) farkı ile hesaplanır.
+ * ------------------------------------------------------------------- */
+const realMinutes = (from, to, sc) => Math.round(((to - from) * (sc || 1)) / 60000 * 10) / 10;
+
+function statusOf(d, now = Date.now()) {
+  if (!d) return "bos";
+  if (d.status === "dolu" && now < d.sessionEnd) return "dolu";
+  if (d.status === "molada" && now < d.breakEnd && now < d.sessionEnd) return "molada";
+  return "bos";
+}
+function myDesk() {
+  const all = store.getDesks(); const now = Date.now();
+  return DESKS.find(id => all[id] && all[id].owner === ME && statusOf(all[id], now) !== "bos") || null;
+}
+
+async function startSession(id, via) {
+  const mine = myDesk();
+  if (mine && mine !== id) { toast(`Zaten ${mine} masasında aktif oturumun var.`); location.hash = "#/masa/" + mine; return; }
+  const now = Date.now();
+  const ok = await store.updateDesk(id, cur => {
+    if (statusOf(cur, now) !== "bos") return undefined;
+    return { status: "dolu", owner: ME, sessionStart: now, sessionEnd: now + minutesMs(CONFIG.sessionMinutes), breakStart: null, breakEnd: null, breakTotalMs: 0, breaks: 0, scale: scale(), updatedAt: now };
+  });
+  if (!ok) { toast("Bu masa az önce doldu. Başka bir masa seç."); return; }
+  await logEvent("oturum_basladi", id, { giris_yolu: via, masa_bulma_suresi_sn: Math.round((now - openedAt) / 1000) });
+  toast(`${id} senin. İyi çalışmalar!`);
+  location.hash = "#/masa/" + id;
+}
+async function startBreak(id) {
+  const now = Date.now();
+  const ok = await store.updateDesk(id, cur => {
+    if (!cur || cur.owner !== ME || statusOf(cur, now) !== "dolu") return undefined;
+    return Object.assign({}, cur, { status: "molada", breakStart: now, breakEnd: Math.min(cur.sessionEnd, now + minutesMs(CONFIG.breakMinutes)), warned: false, updatedAt: now });
+  });
+  if (ok) { await logEvent("molaya_cikildi", id); toast(`Molan başladı: ${CONFIG.breakMinutes} dakika.`); }
+}
+async function endBreak(id) {
+  const now = Date.now(); let br = 0, sc = 1;
+  const ok = await store.updateDesk(id, cur => {
+    if (!cur || cur.owner !== ME || statusOf(cur, now) !== "molada") return undefined;
+    br = now - cur.breakStart; sc = cur.scale || 1;
+    return Object.assign({}, cur, { status: "dolu", breakStart: null, breakEnd: null, breakTotalMs: (cur.breakTotalMs || 0) + br, breaks: (cur.breaks || 0) + 1, updatedAt: now });
+  });
+  if (ok) { await logEvent("moladan_donuldu", id, { mola_suresi_dk: realMinutes(0, br, sc) }); toast("Tekrar hoş geldin!"); }
+}
+async function endSession(id) {
+  const now = Date.now(); let snap;
+  const ok = await store.updateDesk(id, cur => {
+    if (!cur || cur.owner !== ME || statusOf(cur, now) === "bos") return undefined;
+    snap = cur; return null;
+  });
+  if (ok && snap) {
+    const extra = { oturum_suresi_dk: realMinutes(snap.sessionStart, now, snap.scale), mola_sayisi: snap.breaks || 0 };
+    if (snap.status === "molada") extra.mola_suresi_dk = realMinutes(snap.breakStart, now, snap.scale);
+    await logEvent("oturum_bitirildi", id, extra);
+    toast("Oturum bitti, masa boşaltıldı. Teşekkürler!");
+    location.hash = "#/";
+  }
+}
+
+/* Otomatik kural motoru: süresi dolan oturum/molaları BOŞ'a düşürür.
+ * Firebase modunda birden çok istemci aynı anda çalışsa da ETag sayesinde
+ * yalnızca biri yazar ve olayı kaydeder. */
+let sweeping = false;
+async function sweep() {
+  if (sweeping || !store) return; sweeping = true;
+  try {
+    const all = store.getDesks(); const now = Date.now();
+    for (const id of Object.keys(all)) {
+      const d = all[id];
+      if (!d || statusOf(d, now) !== "bos") continue;
+      let snap;
+      const ok = await store.updateDesk(id, cur => {
+        if (!cur || statusOf(cur, Date.now()) !== "bos") return undefined;
+        snap = cur; return null;
+      });
+      if (ok && snap) {
+        const breakExpired = snap.status === "molada" && snap.breakEnd <= snap.sessionEnd;
+        const end = breakExpired ? snap.breakEnd : snap.sessionEnd;
+        const extra = { oturum_suresi_dk: realMinutes(snap.sessionStart, end, snap.scale), mola_sayisi: snap.breaks || 0, kayit_eden: ME, oturum_sahibi: snap.owner };
+        if (breakExpired) extra.mola_suresi_dk = realMinutes(snap.breakStart, snap.breakEnd, snap.scale);
+        await store.addEvent(Object.assign({
+          id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+          ts: end, zaman: new Date(end).toISOString(), anon: snap.owner, olay: breakExpired ? "mola_suresi_doldu" : "oturum_suresi_doldu",
+          masa: id, bolge: zoneOf(id)?.name || "", hizli_mod: (snap.scale || 1) > 1, surum: VERSION
+        }, extra));
+        if (snap.owner === ME) { notify(breakExpired ? `Mola süren doldu; ${id} boşaltıldı.` : `Oturum süren doldu; ${id} boşaltıldı.`); }
+      }
+    }
+  } finally { sweeping = false; }
+}
+
+/* v1.1: mola bitmeden 3 dk önce görsel + titreşimli uyarı */
+async function checkBreakWarning() {
+  const id = myDesk(); if (!id) return;
+  const d = store.getDesks()[id]; const now = Date.now();
+  if (statusOf(d, now) !== "molada" || d.warned) return;
+  if (d.breakEnd - now <= minutesMs(CONFIG.breakWarnMinutes)) {
+    await store.updateDesk(id, cur => cur && cur.status === "molada" && !cur.warned ? Object.assign({}, cur, { warned: true }) : undefined);
+    await logEvent("mola_uyarisi", id);
+    notify(`Molanın bitmesine ${CONFIG.breakWarnMinutes} dakika kaldı. Dönmezsen ${id} boşaltılacak.`);
+  }
+}
+
+function notify(msg) {
+  toast(msg, 5000);
+  try { navigator.vibrate && navigator.vibrate([250, 120, 250]); } catch {}
+  try {
+    if ("Notification" in window && Notification.permission === "granted" && document.hidden) new Notification("Dijital Düzen", { body: msg, icon: "icon.svg" });
+  } catch {}
+}
+
+/* ---------------------------------------------------------------------
+ * 6) ARAYÜZ
+ * ------------------------------------------------------------------- */
+const ICON = {
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5.3 8.3 4.5 5 4.5v13c3.3 0 5.5.8 7 2 1.5-1.2 3.7-2 7-2v-13c-3.3 0-5.5.8-7 2z"/><path d="M12 6.5v13"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
+  scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  seat: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3"/><rect x="3" y="11" width="18" height="5" rx="2"/><path d="M5 16v3M19 16v3"/></svg>',
+  arrow: '<svg class="go" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>',
+  clock: c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V7M16 16v-8"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg>',
+  file: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>'
+};
+const STATUS_TXT = { bos: "BOŞ", dolu: "DOLU", molada: "MOLADA" };
+const badge = s => `<span class="badge b-${s}">${STATUS_TXT[s]}</span>`;
+
+const ui = { filter: "tumu", zone: "tumu", q: "", admin: false, view: localStorage.getItem("dd.view") || "liste" };
+ui.admin = sessionStorage.getItem("dd.admin") === "1";
+
+function header() {
+  const cls = store.mode === "firebase" ? (modeState === "err" ? "err" : "live") : "";
+  return `<header class="top">
+    <button class="brand" id="brand" aria-label="Dijital Düzen">
+      <span class="brand-logo">${ICON.book}</span>
+      <span><span class="brand-name">Dijital Düzen</span><br><span class="brand-sub">Kütüphane çalışma alanı</span></span>
+    </button>
+    <span class="pill-mode ${cls}">${modeState === "err" ? "Bağlantı yok" : store.label}</span>
+  </header>`;
+}
+
+function deskWhen(d, s, now) {
+  if (s === "dolu") return "Boşalır: " + fmtClock(d.sessionEnd - now);
+  if (s === "molada") return "Mola: " + fmtMinSec(d.breakEnd - now);
+  return "";
+}
+
+function viewHome() {
+  const all = store.getDesks(); const now = Date.now();
+  const st = DESKS.map(id => ({ id, d: all[id], s: statusOf(all[id], now), z: zoneOf(id) }));
+  const c = { bos: 0, dolu: 0, molada: 0 }; st.forEach(x => c[x.s]++);
+  const q = ui.q.trim().toUpperCase().replace(/\s/g, "");
+  const shown = st.filter(x => (ui.filter === "tumu" || x.s === ui.filter) && (ui.zone === "tumu" || x.z?.id === ui.zone) && (!q || x.id.replace("-", "").includes(q.replace("-", ""))));
+  const mine = myDesk();
+  let banner = "";
+  if (mine) {
+    const d = all[mine]; const s = statusOf(d, now);
+    banner = `<button class="mine-banner ${s}" data-open="${mine}">
+      <span class="t"><b>${s === "molada" ? "Moladasın" : "Aktif oturumun"} · ${mine}</b><span class="muted">${s === "molada" ? "Dönmek için dokun" : "Ayrıntılar için dokun"}</span></span>
+      <span class="clock" data-tick="${mine}">${s === "molada" ? fmtMinSec(d.breakEnd - now) : fmtClock(d.sessionEnd - now)}</span>
+    </button>`;
+  }
+  const chip = (k, t) => `<button class="chip" data-filter="${k}" aria-pressed="${ui.filter === k}">${t}</button>`;
+  const zchip = (k, t) => `<button class="chip" data-zone="${k}" aria-pressed="${ui.zone === k}">${t}</button>`;
+  return header() + `
+    <h1>Çalışma alanı</h1>
+    <p class="lead">Kendine uygun bir masa bul, çalışmaya odaklan.</p>
+    ${banner}
+    <section class="hero" aria-label="Genel durum">
+      <div class="row-between" style="align-items:flex-start">
+        <div><div class="eyebrow">Genel durum</div><h3>Masalara göz at</h3><div class="meta">${esc(CONFIG.libraryName)} · ${DESKS.length} masa</div></div>
+        <div class="hero-icon">${ICON.grid}</div>
+      </div>
+      <hr>
+      <div class="stats">
+        <div><b>${DESKS.length}</b><span>Toplam</span></div>
+        <div><b>${c.bos}</b><span>Boş</span></div>
+        <div><b>${c.dolu}</b><span>Dolu</span></div>
+        <div><b>${c.molada}</b><span>Molada</span></div>
+      </div>
+    </section>
+    <a class="btn btn-outline btn-block mt" href="#/sec">${ICON.scan}<span>QR tara / Masa seç</span></a>
+    <div class="row-between"><div><h2>Masalar</h2><p class="sub">Bir masa seçerek detayları gör</p></div><span class="sub">${shown.length} masa</span></div>
+    <label class="search"><span class="sr-only">Masa kodu ara</span>${ICON.search}<input id="q" inputmode="search" placeholder="Masa kodu ara (ör. M-01)" value="${esc(ui.q)}" autocomplete="off"></label>
+    <div class="chips" role="group" aria-label="Durum filtresi">${chip("tumu", "Tümü")}${chip("bos", "Boş")}${chip("dolu", "Dolu")}${chip("molada", "Molada")}</div>
+    <div class="chips zones" role="group" aria-label="Bölge filtresi">${zchip("tumu", "Tüm bölgeler")}${CONFIG.zones.map(z => zchip(z.id, z.name)).join("")}</div>
+    <div class="seg" role="group" aria-label="Görünüm"><button data-view="liste" aria-pressed="${ui.view === "liste"}">Kart görünümü</button><button data-view="harita" aria-pressed="${ui.view === "harita"}">Salon haritası</button></div>
+    ${ui.view === "harita" ? floorMap(st, shown, now) : `<div class="grid">
+      ${shown.map(x => `<button class="desk ${x.d && x.d.owner === ME && x.s !== "bos" ? "mine" : ""}" data-open="${x.id}" aria-label="${x.id}, ${STATUS_TXT[x.s]}">
+        <span class="ico">${ICON.seat}</span>${ICON.arrow}
+        <div class="code">${x.id}</div>
+        <div class="kind">${x.z ? esc(x.z.name) : "Çalışma masası"}</div>
+        ${badge(x.s)}
+        <div class="when" data-when="${x.id}">${deskWhen(x.d, x.s, now)}</div>
+      </button>`).join("") || `<div class="empty card" style="grid-column:1/-1">Bu filtreye uyan masa yok.</div>`}
+    </div>`}`;
+}
+
+/* Kuşbakışı salon haritası: bölgeler oda, masalar renkli kutucuk */
+function floorMap(st, shown, now) {
+  const vis = new Set(shown.map(x => x.id));
+  const room = z => {
+    const ds = st.filter(x => x.z && x.z.id === z.id);
+    return `<div class="room"><div class="room-name">${esc(z.name)}</div><div class="room-grid">
+      ${ds.map(x => `<button class="mapdesk m-${x.s} ${vis.has(x.id) ? "" : "dim"} ${x.d && x.d.owner === ME && x.s !== "bos" ? "mine" : ""}" data-open="${x.id}" aria-label="${x.id}, ${STATUS_TXT[x.s]}">
+        <b>${x.id}</b><small data-when="${x.id}" data-short="1">${deskWhenShort(x.d, x.s, now)}</small></button>`).join("")}
+    </div></div>`;
+  };
+  return `<section class="card map">${CONFIG.zones.map(room).join("")}
+    <div class="door">Giriş</div>
+    <div class="legend"><span class="l-bos">Boş</span><span class="l-dolu">Dolu</span><span class="l-molada">Molada</span></div></section>`;
+}
+function deskWhenShort(d, s, now) {
+  if (s === "dolu") return fmtClock(d.sessionEnd - now).slice(0, 5);
+  if (s === "molada") return fmtMinSec(d.breakEnd - now);
+  return "boş";
+}
+
+function viewSelect() {
+  const all = store.getDesks(); const now = Date.now();
+  const canScan = "BarcodeDetector" in window && navigator.mediaDevices?.getUserMedia;
+  return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Kapat">${ICON.close}</a><div class="ttl">Masa seç</div></div>
+    <div class="tile">${ICON.scan.replace('stroke="currentColor"', 'stroke="var(--brand-dark)"')}</div>
+    <h1 style="font-size:30px">Masana git</h1>
+    <p class="lead" style="margin-bottom:8px">Masadaki QR kodu telefonunun kamerasıyla okut ya da aşağıdan bir masa seç. Gerçek QR bağlantısı doğrudan masa detayını açar.</p>
+    ${canScan ? `<button class="btn btn-primary btn-block" id="scan-btn">${ICON.scan}<span>Kamerayla QR tara</span></button><video class="scan" id="scan-video" playsinline muted hidden></video>` : ""}
+    <section class="card" style="padding:18px;margin-top:14px">
+      <b>Kamera kullanamıyor musun?</b>
+      <p class="sub" style="margin-top:4px">QR etiketinin altındaki 4 haneli masa kodunu gir.</p>
+      <form class="code-entry" id="code-form" autocomplete="off">
+        <input id="code-in" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-label="4 haneli masa kodu">
+        <button class="btn btn-primary" type="submit">Doğrula</button>
+      </form>
+      <div class="err" id="code-err" role="alert"></div>
+    </section>
+    <div class="list">
+      ${DESKS.map(id => { const s = statusOf(all[id], now); return `<button class="list-item" data-open="${id}"><span class="code">${id}<span class="zone">${esc(zoneOf(id)?.name || "")}</span></span>${badge(s)}${ICON.chev}</button>`; }).join("")}
+    </div>`;
+}
+
+function viewDesk(id, via) {
+  if (!DESKS.includes(id)) return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Geri">${ICON.back}</a><div class="ttl">Masa</div></div><div class="card empty">“${esc(id)}” adında bir masa bulunamadı.</div>`;
+  const d = store.getDesks()[id]; const now = Date.now(); const s = statusOf(d, now);
+  const mineHere = d && d.owner === ME && s !== "bos";
+  const otherMine = myDesk();
+  let body = "";
+  if (s === "bos") {
+    body = `<p class="note" style="margin-top:6px">Bu masa şu an boş. Oturumu başlattığında masa <b>${CONFIG.sessionMinutes / 60} saatliğine</b> senin olur. Kısa aralar için ${CONFIG.breakMinutes} dakikalık mola hakkın var.</p>
+      ${otherMine ? `<div class="warn-box">Zaten ${otherMine} masasında aktif bir oturumun var. Yeni masaya geçmek için önce onu bitir.</div>
+        <div class="actions"><a class="btn btn-soft" href="#/masa/${otherMine}">${otherMine} masama git</a></div>`
+      : `<div class="actions"><button class="btn btn-primary" data-act="start" data-id="${id}" data-via="${esc(via || "liste")}">Bu masada çalışmaya başla</button></div>`}
+      <p class="note">Masada başka biri oturuyorsa ama uygulamada boş görünüyorsa, lütfen başka bir masa seç.</p>`;
+  } else if (!mineHere) {
+    body = `<div class="timer" data-tick="${id}">${s === "dolu" ? fmtClock(d.sessionEnd - now) : fmtMinSec(d.breakEnd - now)}</div>
+      <div class="timer-label">${s === "dolu" ? "Masanın boşalmasına kalan en uzun süre" : "Mola bitince dönülmezse masa boşalır"}</div>
+      <div class="info-box">Bu masa şu an başka bir öğrenci tarafından kullanılıyor. Boş masaları görmek için listeye dön.</div>
+      <div class="actions"><a class="btn btn-soft" href="#/">Boş masalara bak</a></div>`;
+  } else if (s === "dolu") {
+    const pct = (d.sessionEnd - now) / (d.sessionEnd - d.sessionStart) * 100;
+    body = `<div class="timer-label">${id} · Kalan süre</div>
+      <div class="timer" data-tick="${id}">${fmtClock(d.sessionEnd - now)}</div>
+      <div class="progress"><i data-prog="${id}" style="width:${pct}%"></i></div>
+      <div class="actions">
+        <button class="btn btn-warn" data-act="break" data-id="${id}">${CONFIG.breakMinutes} dk molaya çık</button>
+        <button class="btn btn-danger" data-act="end" data-id="${id}">Süreyi bitir ve masadan ayrıl</button>
+      </div>
+      <p class="note">Masadan uzun süre ayrılacaksan lütfen oturumu bitir; böylece başka bir öğrenci masayı kullanabilir.</p>`;
+  } else {
+    const left = d.breakEnd - now; const urgent = left <= minutesMs(CONFIG.breakWarnMinutes);
+    const pct = left / (d.breakEnd - d.breakStart) * 100;
+    body = `<div class="timer-label">${id} · Mola kalan süre</div>
+      <div class="timer" data-tick="${id}" style="color:var(--mola)">${fmtMinSec(left)}</div>
+      <div class="progress mola"><i data-prog="${id}" style="width:${pct}%"></i></div>
+      <div class="warn-box ${urgent ? "urgent" : ""}" data-warn="${id}">${urgent ? `Molanın bitmesine ${CONFIG.breakWarnMinutes} dakikadan az kaldı!` : "Molan sürüyor."} Süre dolduğunda dönmezsen masa otomatik olarak boşaltılır.</div>
+      <div class="actions">
+        <button class="btn btn-primary" data-act="resume" data-id="${id}">Moladan döndüm</button>
+        <button class="btn btn-danger" data-act="end" data-id="${id}">Süreyi bitir ve masadan ayrıl</button>
+      </div>`;
+  }
+  return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Geri">${ICON.back}</a><div class="ttl">Masa detayı</div></div>
+    <section class="card detail">
+      <div class="row-between" style="align-items:center"><div><div class="big">${id}</div><div class="muted">${esc(zoneOf(id)?.name || "Çalışma masası")}</div></div>${badge(s)}</div>
+      ${body}
+    </section>
+    ${qrPanel(id)}`;
+}
+
+/* Masa QR kodu: görüntüle ve indir (SVG / PNG) */
+const deskLink = id => new URL("./", location.href).href + "?desk=" + id;
+function qrSvg(id) {
+  if (typeof qrcode !== "function") return "";
+  const q = qrcode(0, "M"); q.addData(deskLink(id)); q.make();
+  return q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+}
+function qrPanel(id) {
+  const svg = qrSvg(id); if (!svg) return "";
+  return `<details class="card qrbox"><summary>Masanın QR kodu</summary>
+    <div class="qrimg">${svg}</div>
+    <p class="note" style="text-align:center;margin-top:6px">${id} · Masa kodu <b>${deskCode(id)}</b><br><span style="word-break:break-all">${esc(deskLink(id))}</span></p>
+    <div class="two"><button class="btn btn-soft" data-qr="${id}" data-fmt="png">PNG indir</button><button class="btn btn-soft" data-qr="${id}" data-fmt="svg">SVG indir</button></div>
+  </details>`;
+}
+function downloadQR(id, fmt) {
+  const svg = qrSvg(id).replace("<svg ", '<svg width="600" height="600" ');
+  if (fmt === "svg") return download(`dijital-duzen-${id}-qr.svg`, svg, "image/svg+xml");
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = 600; c.height = 680; const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, 600, 680); g.drawImage(img, 0, 0, 600, 600);
+    g.fillStyle = "#0f1f1c"; g.font = "bold 40px system-ui, sans-serif"; g.textAlign = "center"; g.fillText(`${id} · Kod ${deskCode(id)}`, 300, 650);
+    c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `dijital-duzen-${id}-qr.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); });
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function stats() {
+  const ev = store.getEvents();
+  const sessions = ev.filter(e => ["oturum_bitirildi", "oturum_suresi_doldu", "mola_suresi_doldu"].includes(e.olay) && e.oturum_suresi_dk != null);
+  const breaks = ev.filter(e => e.mola_suresi_dk != null);
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const perDesk = Object.fromEntries(DESKS.map(d => [d, 0]));
+  ev.filter(e => e.olay === "oturum_basladi").forEach(e => { if (perDesk[e.masa] != null) perDesk[e.masa]++; });
+  const auto = ev.filter(e => e.olay === "mola_suresi_doldu" || e.olay === "oturum_suresi_doldu").length;
+  const findT = avg(ev.filter(e => e.olay === "oturum_basladi" && e.masa_bulma_suresi_sn != null).map(e => e.masa_bulma_suresi_sn));
+  const users = new Set(ev.map(e => e.anon)).size;
+  return { ev, avgSession: avg(sessions.map(e => e.oturum_suresi_dk)), avgBreak: avg(breaks.map(e => e.mola_suresi_dk)), perDesk, auto, findT, users, starts: ev.filter(e => e.olay === "oturum_basladi").length };
+}
+
+function viewResearch() {
+  if (!ui.admin) return viewHome();
+  const s = stats(); const max = Math.max(1, ...Object.values(s.perDesk));
+  const recent = s.ev.slice().reverse().slice(0, 60);
+  return `<div class="eyebrow-g">Anonim veriler</div>
+    <h1 style="margin-top:6px">Araştırma</h1>
+    <p class="lead">${store.mode === "firebase" ? "Tüm cihazlardan gelen" : "Bu cihazdaki"} kullanım verilerini incele ve dışa aktar.</p>
+    <div class="kpis">
+      <div class="card kpi">${ICON.clock("var(--brand)")}<b>${fmtMinutes(s.avgSession)}</b><span>Ort. oturum süresi</span></div>
+      <div class="card kpi">${ICON.clock("var(--mola)")}<b>${fmtMinutes(s.avgBreak)}</b><span>Ort. mola süresi</span></div>
+      <div class="card kpi"><b style="margin-top:0">${s.starts}</b><span>Başlatılan oturum · ${s.users} anonim kullanıcı</span></div>
+      <div class="card kpi"><b style="margin-top:0">${s.auto}</b><span>Otomatik boşa düşme</span></div>
+    </div>
+    <p class="note">Ortalamalar tamamlanmış sürelerden hesaplanır; oturum süresine molalar dahildir. Hızlı test modundaki süreler gerçek dakikaya çevrilerek kaydedilir. Ortalama masa bulma süresi: <b>${s.findT == null ? "—" : Math.round(s.findT) + " sn"}</b>.</p>
+    <section class="card bars">
+      <h3>${ICON.chart} Masa kullanım dağılımı</h3>
+      <p class="sub">Başlatılan oturum sayısı</p>
+      ${DESKS.map(d => `<div class="bar-row"><span>${d}</span><span class="track"><i style="width:${s.perDesk[d] / max * 100}%"></i></span><span class="n">${s.perDesk[d]}</span></div>`).join("")}
+    </section>
+    <div class="row-between"><div><h2>Olay kayıtları</h2><p class="sub">${s.ev.length} anonim kayıt</p></div><span style="color:var(--ink)">${ICON.dl.replace("<svg", '<svg width="28" height="28"')}</span></div>
+    <div class="two">
+      <button class="btn btn-soft" data-act="csv">${ICON.file}<span>CSV aktar</span></button>
+      <button class="btn btn-soft" data-act="json">${ICON.file}<span>JSON aktar</span></button>
+    </div>
+    ${recent.length ? `<div class="card tablewrap"><table class="logtable">
+      <thead><tr><th>Zaman</th><th>Anonim kimlik</th><th>Olay</th><th>Masa</th><th>Süre</th></tr></thead>
+      <tbody>${recent.map(e => `<tr${e.hizli_mod ? ' class="fast"' : ""}><td>${fmtDate(e.ts)}</td><td>${esc(e.anon)}</td><td>${esc(EVENT_LABELS[e.olay] || e.olay)}</td><td>${esc(e.masa)}</td><td>${e.oturum_suresi_dk != null ? fmtMinutes(e.oturum_suresi_dk) : (e.mola_suresi_dk != null ? "Mola " + fmtMinutes(e.mola_suresi_dk) : "")}</td></tr>`).join("")}</tbody>
+    </table></div>` : `<div class="card empty mt">Henüz kayıt yok.</div>`}
+    ${s.ev.length > recent.length ? `<p class="note">Son ${recent.length} kayıt gösteriliyor; tamamı için dışa aktar.</p>` : ""}
+    <p class="note">Turuncu satırlar hızlı test modunda üretilmiştir.</p>`;
+}
+
+const EXPORT_FIELDS = ["id", "zaman", "anon", "olay", "masa", "bolge", "giris_yolu", "masa_bulma_suresi_sn", "oturum_suresi_dk", "mola_suresi_dk", "mola_sayisi", "hizli_mod", "surum"];
+function download(name, text, type) {
+  const blob = new Blob([text], { type }); const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportCSV() {
+  const rows = store.getEvents();
+  const q = v => { v = v == null ? "" : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const csv = "﻿" + [EXPORT_FIELDS.join(","), ...rows.map(r => EXPORT_FIELDS.map(f => q(r[f])).join(","))].join("\n");
+  download(`dijital-duzen-olaylar-${new Date().toISOString().slice(0, 10)}.csv`, csv, "text/csv;charset=utf-8");
+}
+function exportJSON() {
+  const data = {
+    veri_seti: "Dijital Düzen anonim kullanım olayları", surum: VERSION, olusturulma: new Date().toISOString(),
+    lisans: "CC BY 4.0", kaynak: location.origin + location.pathname, depolama: store.mode,
+    alan_sozlugu: {
+      id: "Olayın benzersiz kimliği", zaman: "ISO 8601 zaman damgası (UTC)", anon: "Cihaza rastgele atanan anonim kimlik (ANON-XXXXXX)",
+      olay: "Olay türü: " + Object.keys(EVENT_LABELS).join(", "), masa: "Masa kodu (M-01 … M-" + pad(DESKS.length) + ")", bolge: "Masanın bulunduğu bölge",
+      giris_yolu: "Oturumun başlatıldığı yol: qr, kod, kamera, liste", masa_bulma_suresi_sn: "Uygulamanın açılmasından oturumun başlamasına kadar geçen süre (sn)",
+      oturum_suresi_dk: "Tamamlanan oturumun süresi, molalar dahil (dk)", mola_suresi_dk: "Tamamlanan molanın süresi (dk)", mola_sayisi: "Oturumdaki tamamlanmış mola sayısı",
+      hizli_mod: "Hızlı test modunda (1 dk = 1 sn) üretildiyse true; analizden çıkarılmalıdır", surum: "Uygulama sürümü"
+    },
+    olaylar: store.getEvents()
+  };
+  download(`dijital-duzen-olaylar-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data, null, 2), "application/json");
+}
+
+function openSettings() {
+  $("#sheet-body").innerHTML = `
+    <h2 id="sheet-title" style="margin-top:4px">Ayarlar</h2>
+    <div class="setting"><div><b>Hızlı test modu</b><small>Sunum ve deneme için: 1 dakika = 1 saniye. Yeni başlayan oturum ve molalara uygulanır.</small></div>
+      <label class="switch"><input type="checkbox" id="set-fast" ${settings.fast ? "checked" : ""}><span></span><span class="sr-only">Hızlı test modu</span></label></div>
+    <div class="setting"><div><b>Bildirimler</b><small>Mola bitmeden ${CONFIG.breakWarnMinutes} dk önce uyarı al.</small></div>
+      <button class="btn btn-soft" id="set-notif" style="padding:10px 14px">${"Notification" in window && Notification.permission === "granted" ? "Açık" : "İzin ver"}</button></div>
+    <div class="setting"><div><b>Anonim kimliğin</b><small>Ad, e-posta veya öğrenci numarası istenmez. Kayıtlar yalnızca bu rastgele kimlikle tutulur.</small></div><code>${ME}</code></div>
+    <div class="setting"><div><b>Veri modu</b><small>${store.mode === "firebase" ? "Firebase Realtime Database ile tüm cihazlar canlı senkronize." : "Yerel görünüm: masa durumları yalnızca bu cihazda tutulur."}</small></div></div>
+    <div class="setting"><div><b>Kurallar</b><small>Oturum ${CONFIG.sessionMinutes} dk · Mola ${CONFIG.breakMinutes} dk · Mola dolunca dönülmezse masa otomatik boşalır.</small></div></div>
+    ${ui.admin ? `<div class="setting"><div><b>Araştırmacı paneli</b><small>Açık. Panelden çıkmak için kapat.</small></div><button class="btn btn-soft" id="set-admin-off" style="padding:10px 14px">Kapat</button></div>
+    <div class="setting"><div><b>QR etiketleri</b><small>Masalara basılacak QR etiketlerini ve 4 haneli kodları yazdır.</small></div><a class="btn btn-soft" href="qr.html" style="padding:10px 14px">Aç</a></div>
+    <div class="setting"><div><b>Tüm verileri sıfırla</b><small>Masa durumları ve olay kayıtları silinir. Önce dışa aktarmayı unutma.</small></div><button class="btn btn-danger" id="set-reset" style="padding:10px 14px">Sıfırla</button></div>` : ""}
+    <p class="note">Dijital Düzen v${VERSION} · Ankara Üniversitesi Eğitim Bilimleri Fakültesi Kütüphanesi pilot uygulaması</p>
+    <button class="btn btn-primary btn-block mt" id="sheet-close">Tamam</button>`;
+  $("#sheet").classList.add("open"); $("#sheet-bg").classList.add("open");
+  $("#set-fast").onchange = e => { settings.fast = e.target.checked; saveSettings(); applyFast(); toast(settings.fast ? "Hızlı test modu açık" : "Hızlı test modu kapalı"); };
+  $("#set-notif").onclick = async () => { if ("Notification" in window) { const p = await Notification.requestPermission(); toast(p === "granted" ? "Bildirimler açık" : "Bildirim izni verilmedi"); } else toast("Bu tarayıcı bildirimleri desteklemiyor"); };
+  $("#sheet-close").onclick = closeSettings;
+  if (ui.admin) {
+    $("#set-admin-off").onclick = () => { setAdmin(false); closeSettings(); };
+    $("#set-reset").onclick = async () => {
+      const b = $("#set-reset");
+      if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Emin misin?"; return; }
+      await store.clearAll(); closeSettings(); toast("Tüm veriler silindi"); render();
+    };
+  }
+}
+function closeSettings() { $("#sheet").classList.remove("open"); $("#sheet-bg").classList.remove("open"); }
+function applyFast() { $("#fastbar").hidden = !settings.fast; }
+
+function setAdmin(on) {
+  ui.admin = on; sessionStorage.setItem("dd.admin", on ? "1" : "0");
+  $("#tab-arastirma").hidden = !on;
+  toast(on ? "Araştırmacı paneli açıldı" : "Araştırmacı paneli kapatıldı");
+  if (!on && route().name === "arastirma") location.hash = "#/";
+  render();
+}
+
+let toastT;
+function toast(msg, ms = 2600) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ms); }
+
+let modeState = "ok";
+function setMode(m) { if (modeState !== m) { modeState = m; const p = $(".pill-mode"); if (p) { p.className = "pill-mode " + (m === "err" ? "err" : "live"); p.textContent = m === "err" ? "Bağlantı yok" : store.label; } } }
+
+/* ---------------------------------------------------------------------
+ * 7) YÖNLENDİRME
+ *    #/            Masalar      #/sec        QR tara / Masa seç
+ *    #/masa/M-01   Masa detayı  #/arastirma  Gizli araştırmacı paneli
+ *    ?desk=M-01    QR etiketi derin bağlantısı · ?admin=1 araştırmacı modu
+ * ------------------------------------------------------------------- */
+function route() {
+  const h = location.hash.replace(/^#\/?/, "");
+  if (h.startsWith("masa/")) { const [id, q] = h.slice(5).split("?"); return { name: "masa", id: decodeURIComponent(id).toUpperCase(), via: new URLSearchParams(q || "").get("via") }; }
+  if (h === "sec") return { name: "sec" };
+  if (h === "arastirma") return { name: "arastirma" };
+  return { name: "masalar" };
+}
+
+let lastRoute = "";
+function render() {
+  if (!store) return;
+  const r = route();
+  const active = document.activeElement && document.activeElement.id === "q";
+  const caret = active ? document.activeElement.selectionStart : null;
+  const app = $("#app");
+  app.innerHTML = r.name === "masa" ? viewDesk(r.id, r.via) : r.name === "sec" ? viewSelect() : r.name === "arastirma" ? viewResearch() : viewHome();
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-current", (t.dataset.route === r.name || (r.name !== "arastirma" && t.dataset.route === "masalar")) ? "page" : "false"));
+  const key = r.name + (r.id || "");
+  if (key !== lastRoute) { window.scrollTo(0, 0); lastRoute = key; }
+  if (active) { const q = $("#q"); if (q) { q.focus(); q.setSelectionRange(caret, caret); } }
+  bindView();
+}
+
+function bindView() {
+  const brand = $("#brand");
+  if (brand) {
+    let taps = 0, t;
+    brand.onclick = () => { taps++; clearTimeout(t); t = setTimeout(() => taps = 0, 1500); if (taps >= CONFIG.adminTapCount) { taps = 0; setAdmin(!ui.admin); } };
+  }
+  const q = $("#q"); if (q) q.oninput = e => { ui.q = e.target.value; render(); };
+  const form = $("#code-form");
+  if (form) form.onsubmit = e => {
+    e.preventDefault(); const v = $("#code-in").value.trim(); const id = deskByCode(v);
+    if (!/^\d{4}$/.test(v)) { $("#code-err").textContent = "Lütfen 4 haneli kodu gir."; return; }
+    if (!id) { $("#code-err").textContent = "Bu kodla eşleşen masa bulunamadı. Etiketteki kodu kontrol et."; return; }
+    location.hash = "#/masa/" + id + "?via=kod";
+  };
+  const sb = $("#scan-btn"); if (sb) sb.onclick = startScan;
+}
+
+/* Kamera ile QR okuma (BarcodeDetector destekleyen tarayıcılarda) */
+let scanStream;
+async function startScan() {
+  const v = $("#scan-video");
+  try {
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    v.hidden = false; v.srcObject = scanStream; await v.play();
+    const det = new BarcodeDetector({ formats: ["qr_code"] });
+    const loop = async () => {
+      if (!scanStream || route().name !== "sec") return stopScan();
+      try {
+        const codes = await det.detect(v);
+        for (const c of codes) {
+          const m = /(?:desk=|masa\/)(M-\d{2})/i.exec(c.rawValue) || /^(M-\d{2})$/i.exec(c.rawValue);
+          if (m && DESKS.includes(m[1].toUpperCase())) { stopScan(); location.hash = "#/masa/" + m[1].toUpperCase() + "?via=kamera"; return; }
+        }
+      } catch {}
+      requestAnimationFrame(loop);
+    };
+    loop();
+  } catch (e) { toast("Kameraya erişilemedi. 4 haneli kodu kullanabilirsin."); }
+}
+function stopScan() { if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; } }
+
+document.addEventListener("click", async e => {
+  const open = e.target.closest("[data-open]");
+  if (open) { location.hash = "#/masa/" + open.dataset.open; return; }
+  const f = e.target.closest("[data-filter]"); if (f) { ui.filter = f.dataset.filter; render(); return; }
+  const z = e.target.closest("[data-zone]"); if (z) { ui.zone = z.dataset.zone; render(); return; }
+  const vw = e.target.closest("[data-view]"); if (vw) { ui.view = vw.dataset.view; localStorage.setItem("dd.view", ui.view); render(); return; }
+  const qd = e.target.closest("[data-qr]"); if (qd) { downloadQR(qd.dataset.qr, qd.dataset.fmt); return; }
+  const tab = e.target.closest(".tab"); if (tab) { location.hash = tab.dataset.route === "arastirma" ? "#/arastirma" : "#/"; return; }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  a.disabled = true;
+  try {
+    const id = a.dataset.id;
+    if (a.dataset.act === "start") await startSession(id, a.dataset.via);
+    else if (a.dataset.act === "break") await startBreak(id);
+    else if (a.dataset.act === "resume") await endBreak(id);
+    else if (a.dataset.act === "end") await endSession(id);
+    else if (a.dataset.act === "csv") exportCSV();
+    else if (a.dataset.act === "json") exportJSON();
+  } catch (err) { console.error(err); toast("Bir hata oluştu: " + err.message); }
+  finally { a.disabled = false; render(); }
+});
+$("#fab").onclick = openSettings;
+$("#sheet-bg").onclick = closeSettings;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSettings(); });
+window.addEventListener("hashchange", () => { stopScan(); render(); });
+
+/* Saniyelik sayaç: tam yeniden çizim yerine yalnızca sayaçları günceller. */
+function tick() {
+  if (!store) return;
+  const all = store.getDesks(); const now = Date.now();
+  let changed = false;
+  document.querySelectorAll("[data-tick]").forEach(el => {
+    const d = all[el.dataset.tick]; const s = statusOf(d, now);
+    if (s === "bos") { changed = true; return; }
+    el.textContent = s === "molada" ? fmtMinSec(d.breakEnd - now) : fmtClock(d.sessionEnd - now);
+  });
+  document.querySelectorAll("[data-when]").forEach(el => { const d = all[el.dataset.when]; const s = statusOf(d, now); el.textContent = el.dataset.short ? deskWhenShort(d, s, now) : deskWhen(d, s, now); });
+  document.querySelectorAll("[data-prog]").forEach(el => {
+    const d = all[el.dataset.prog]; if (!d) return;
+    el.style.width = (d.status === "molada" ? (d.breakEnd - now) / (d.breakEnd - d.breakStart) : (d.sessionEnd - now) / (d.sessionEnd - d.sessionStart)) * 100 + "%";
+  });
+  const w = $("[data-warn]");
+  if (w) { const d = all[w.dataset.warn]; if (d && d.status === "molada" && d.breakEnd - now <= minutesMs(CONFIG.breakWarnMinutes) && !w.classList.contains("urgent")) changed = true; }
+  // durum değişen masa var mı (otomatik boşaltma)
+  const needsSweep = Object.values(all).some(d => d && statusOf(d, now) === "bos");
+  if (needsSweep) sweep().then(render);
+  else if (changed) render();
+  checkBreakWarning();
+}
+
+/* ---------------------------------------------------------------------
+ * 8) BAŞLAT
+ * ------------------------------------------------------------------- */
+(async function boot() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("admin") === "1") sessionStorage.setItem("dd.admin", "1");
+  ui.admin = sessionStorage.getItem("dd.admin") === "1";
+  $("#tab-arastirma").hidden = !ui.admin;
+  applyFast();
+  store = await createStore();
+  const desk = params.get("desk");
+  if (desk) {
+    history.replaceState(null, "", location.pathname + "#/masa/" + desk.toUpperCase() + "?via=qr");
+  }
+  await logEvent("uygulama_acildi", desk ? desk.toUpperCase() : "", { giris_yolu: desk ? "qr" : "dogrudan" });
+  await sweep();
+  render();
+  setInterval(tick, 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { sweep().then(render); } });
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
