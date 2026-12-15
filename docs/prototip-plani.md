@@ -1,153 +1,180 @@
-# Prototip Planı: Dijital Düzen
+# Dijital Düzen: Prototip Planı
 
-**Ders / Ödev:** BOZ405u10a01 · ÖDEV01001 – Prototip Planı Hazırlama
-**Araştırma programı:** TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı (2026 Çağrısı)
-**Proje başlığı:** Dijital Düzen: Üniversite Kütüphanelerinde QR Kod Tabanlı Akıllı Alan Yönetiminin Öğrenme Motivasyonuna Etkisi
-**Proje yürütücüsü:** Ahmet Bera Kızıloğlu
-**Uygulama alanı:** Ankara Üniversitesi Eğitim Bilimleri Fakültesi Kütüphanesi çalışma salonları
-**Prototip:** https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/ (MVP v1.1)
+**BOZ405u10a01 · ÖDEV01001 – Prototip Planı Hazırlama**
+
+| | |
+| --- | --- |
+| **Proje** | Dijital Düzen: Üniversite Kütüphanelerinde QR Kod Tabanlı Akıllı Alan Yönetimi |
+| **Hazırlayan** | Ahmet Bera Kızıloğlu, Bilgisayar ve Öğretim Teknolojileri Öğretmenliği, 4. sınıf |
+| **Uygulama alanı** | Ankara Üniversitesi Eğitim Bilimleri Fakültesi Kütüphanesi çalışma salonu (12 masa) |
+| **Prototip** | https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/ (v1.2) |
+| **Kaynak kod** | https://github.com/AhmetBeraKiziloglu/akilli-kutuphane-projesi |
+| **Tarih** | 16 Aralık 2026 (Hafta 2) |
 
 ---
 
-## 1. Problem tanımı
+## Adım 1: Kısa Özet
 
-Üniversite kütüphanelerinde, özellikle sınav dönemlerinde ve yoğun saatlerde, çalışma masaları verimsiz kullanılır. Öğrencilerin masaya kitap, çanta veya kişisel eşya bırakarak uzun süre ayrılmasıyla oluşan **"hayalet rezervasyonlar"** ve katlar arasında boş yer arama belirsizliği:
+Üniversite kütüphanelerinde, özellikle sınav dönemlerinde, öğrenciler masaya çanta veya kitap bırakıp saatlerce dönmüyor. Bu "hayalet rezervasyonlar" yüzünden salon dolu görünüyor, öğrenciler boş yer bulmak için katları dolaşıyor, zaman ve motivasyon kaybediyor. Sorunun kaynağı kapasite eksikliği değil, belirsizlik ve adaletsiz yer tutma alışkanlığıdır.
 
-- öğrencinin öğrenmeye ayırması gereken dikkatini ve zamanını tüketir,
-- çalışma ortamına ilişkin adalet algısını zedeler,
-- "bana da yer tutar mısın?" mesajlarıyla sorunu büyütür.
+**Dijital Düzen**, bu sorunu sensör ya da kamera kullanmadan, masaya yapıştırılan bir QR etiketi ve öğrencinin kendi telefonuyla çözen bir web uygulamasıdır. Öğrenci salonun canlı durumunu telefonundan görür; boş (yeşil), dolu (kırmızı) ve moladaki (turuncu) masaları ayırt eder. Seçtiği masadaki QR kodu okutunca 3 saatlik çalışma oturumu başlar. Kısa bir ara için 15 dakikalık mola sayacını başlatabilir; mola bitmeden 3 dakika önce telefonu uyarır, dönmezse masa otomatik olarak boşalır ve başkasına açılır.
 
-**Tasarım sorusu:** Öğrenciler kütüphaneye gitmeden önce ya da içeri girdiklerinde hangi masanın boş olduğunu anlık olarak nasıl görebilir ve kendilerine adil biçimde nasıl yer ayırabilir?
+**Hedef kitle:** Kütüphanenin çalışma salonlarını kullanan üniversite öğrencileri (birincil), kütüphane personeli (ikincil) ve kullanım verisini inceleyen araştırmacı.
 
-## 2. Kuramsal temel
+**Temel işlev:** Masaların durumunu görünür kılmak ve herkese eşit uygulanan bir zaman kuralıyla (180 dk oturum, 15 dk mola) masa kullanımını adil hâle getirmek.
 
-| Kuram | Projeye yansıması |
-| --- | --- |
-| **Bilişsel Yük Kuramı** (Sweller, 2020; Paas vd., 2003; Kirschner vd., 2006) | Boş masa arama belirsizliği, çalışma belleğini tüketen *harici bilişsel yük* üretir. Anlık ve renk kodlu masa görünürlüğü bu yükü azaltır. Bu nedenle öğrenci ekranında grafik veya veri dışa aktarma gösterilmez. |
-| **Öz-Belirleme Kuramı** (Ryan ve Deci, 2000) | Çalışma ortamını öngörülebilir biçimde yönetebilme (özerklik), kuralların herkese eşit uygulanması (ilişkisellik/adalet) ve çalışma düzenini sürdürebilme (yetkinlik) içsel motivasyonu destekler. |
-| **Kütüphanelerde QR ve konum duyarlı teknolojiler** (Walsh, 2011; Massis, 2015; Pun, 2015) | QR kod, fiziksel mekân ile dijital durum yönetimi arasında düşük maliyetli bir etkileşim noktası olarak konumlandırılır. |
-| **Mobil öğrenme** (Sung vd., 2016; Hwang ve Chang, 2011; Chen ve Li, 2010; Zydney ve Warner, 2016) | Öğrencilerin zaten taşıdığı akıllı telefonlar ek donanım gerektirmeden öğrenme ortamının parçası yapılabilir. |
+**Uygulanabilirlik:** Donanım maliyeti sıfıra yakındır; mevcut masalar, Wi-Fi/mobil internet ve öğrencilerin telefonları yeterlidir. Uygulama kurulum gerektirmeyen tek bir web sayfasıdır ve ücretsiz olarak yayınlanır.
 
-## 3. Çözüm fikri ve seçim gerekçesi
+**İnovasyon:** Çözüm teknolojiden çok bir *kural tasarımıdır*. Koltuk sensörleri çantanın ağırlığıyla kandırılabilirken, QR + süre sınırı eşya bırakarak yer tutmayı doğrudan anlamsız hâle getirir. Uygulama aynı zamanda kişisel veri toplamadan anonim kullanım verisi üreterek eğitim araştırmasına (Tasarım Tabanlı Araştırma) veri sağlar.
 
-| Çözüm fikri | Maliyet | Uygulanabilirlik | Çanta işgalini çözer mi? |
-| --- | --- | --- | --- |
-| Koltuk sensörlü harita | Yüksek | Orta | Hayır (çanta ağırlık yapar) |
-| Kat yoğunluk panoları | Orta | Yüksek | Hayır (yalnızca sayı verir) |
-| Kamera ile eşya bırakma alarmı | Çok yüksek | Düşük (gizlilik) | Evet |
-| Masa paylaşım ağı | Düşük | Orta | Hayır (gönüllülük esaslı) |
-| **QR kodlu rezervasyon sistemi** | **Çok düşük** | **Yüksek** | **Evet** |
+## Adım 2: Prototip Tipi
 
-**Temel kavrayış:** Sorun masaların olmaması değil, masaların eşyalar tarafından *limitsizce* işgal edilmesidir. Sistemin gücü teknolojisinden değil, kütüphaneye getirdiği **adil zaman yönetimi kuralından** gelir: QR etiketi + 3 saatlik oturum sınırı + 15 dakikalık mola.
+**Seçilen tip: Yüksek sadakatli (high fidelity), çalışan fonksiyonel prototip.** Süreç kâğıt üzerindeki düşük sadakatli taslaklarla başladı (bkz. Şekil 1), ardından doğrudan çalışan web prototipine geçildi.
 
-## 4. Prototipin kapsamı (MVP v1.1)
+**Gerekçeler:**
+1. Projenin asıl değeri *zamana bağlı davranışta* yatıyor: geri sayım, mola uyarısı, otomatik boşaltma. Bu deneyim kâğıt veya statik mockup ile test edilemez; kullanıcının gerçek bir sayacı görmesi ve uyarıyı telefonunda hissetmesi gerekir.
+2. QR okutma, gerçek bir telefon ve gerçek bir bağlantı ile denenmelidir.
+3. Araştırma için anonim kullanım verisi (masa bulma süresi, oturum ve mola süreleri) gerekir; bunu yalnızca çalışan bir prototip üretebilir.
 
-### 4.1. Masa durum makinesi
+**Kaynak ve zaman kısıtlarına uygunluk:** Uygulama tek bir HTML dosyasıdır, sunucu gerektirmez ve GitHub Pages üzerinde ücretsiz yayınlanır. "Hızlı test modu" (1 dakika = 1 saniye) sayesinde 3 saatlik oturum ve 15 dakikalık mola, sınıfta birkaç dakikada gösterilebilir. Yerel modda tek cihazla çalışırken, Firebase adresi eklendiğinde ek kod yazmadan çok cihazlı canlı moda geçer. Bu yaklaşım 6 haftalık ders takvimine ve öğrenci bütçesine uygundur.
 
-```
-           QR okut / kod gir / listeden seç
-   BOŞ ─────────────────────────────────────▶ DOLU (180 dk)
-    ▲                                          │   ▲
-    │  Süreyi bitir / 180 dk doldu             │   │ Moladan döndüm
-    ├──────────────────────────────────────────┘   │
-    │                                    Molaya çık │
-    │                                          ▼   │
-    └──────── 15 dk doldu (otomatik) ──────── MOLADA (15 dk)
-```
+Düşük sadakatli taslaklar tamamen bırakılmamıştır. Buxton'ın (2007) vurguladığı gibi eskiz, "doğru tasarımı" bulmak için ucuz ve hızlı bir araçtır; bu nedenle ekran yerleşimleri ve kullanıcı akışı önce kâğıtta denenmiş, ardından koda aktarılmıştır. Yüksek sadakatli prototipin riski, kullanıcıların görsel ayrıntılara takılıp akışla ilgili geri bildirimi atlamasıdır. Bu risk, testlerde görev tabanlı senaryolar ve "sesli düşünme" tekniği kullanılarak azaltılacaktır.
 
-- **BOŞ (yeşil):** Kullanıma hazır.
-- **DOLU (kırmızı):** QR okutulunca 180 dakikalık oturum başlar.
-- **MOLADA (turuncu/sarı):** 15 dakikalık mola. Süre dolduğunda öğrenci dönmezse masa otomatik olarak BOŞ'a düşer ve olay anonim olarak kaydedilir.
-- Kalan süre `hedef_zaman − şimdi` farkıyla hesaplanır; uygulama kapatılsa da süre kaymaz.
+## Adım 3: Malzeme İhtiyaç Listesi (BOM / MİL)
 
-### 4.2. Ekranlar
+Prototip, bir çalışma salonundaki **12 masa** (6 Sessiz Salon, 6 Grup Çalışma Alanı) için planlanmıştır. Her kalem için daha ucuz alternatif değerlendirilmiş, seçim gerekçesi yazılmıştır.
 
-| Ekran | İçerik |
-| --- | --- |
-| Masalar (ana ekran) | Özet kartı (toplam/boş/dolu/molada), *QR tara / Masa seç*, arama, durum ve bölge filtreleri, masa kartları ve kalan süreler, aktif oturum bandı |
-| QR tara / Masa seç | Kamerayla QR okuma, 4 haneli masa kodu girişi, tüm masaların listesi |
-| Masa detayı | Durum, büyük geri sayım, ilerleme çubuğu, *Molaya çık*, *Moladan döndüm*, *Süreyi bitir ve masadan ayrıl* |
-| Ayarlar | Hızlı test modu, bildirim izni, anonim kimlik, veri modu, kurallar |
-| Araştırma (gizli) | Ortalama oturum ve mola süresi, otomatik boşa düşme, masa bulma süresi, kullanım dağılımı, olay kayıtları, CSV/JSON dışa aktarım, QR etiketleri, veri sıfırlama |
-
-### 4.3. Kullanıcı akışı
-
-1. **Canlı harita:** Öğrenci uygulamayı açar; boş (yeşil), dolu (kırmızı) ve moladaki (turuncu) masaları görür.
-2. **Masaya yönelme:** Seçtiği boş masaya doğrudan gider.
-3. **QR okutma:** Masadaki etiketi telefon kamerasıyla okutur; masa detayı açılır. Kamera kullanamıyorsa etiketteki 4 haneli kodu girer.
-4. **Süre başlangıcı:** *Bu masada çalışmaya başla* ile 3 saatlik oturum ve geri sayım başlar.
-5. **Mola:** Kısa ara için *15 dk molaya çık*. Bitime 3 dk kala uyarı gelir; *Moladan döndüm* ile oturum sürer.
-6. **Ayrılma:** *Süreyi bitir ve masadan ayrıl* ile masa hemen başkasına açılır.
-
-## 5. Tasarım tabanlı araştırma (DBR) iterasyonları
-
-| Sürüm | Değişiklik | Gerekçe |
-| --- | --- | --- |
-| Vaka çalışması | Canlı harita + QR + 3 saat kuralı | Empati haritası: asıl sorun belirsizlik ve adaletsiz yer tutma |
-| Vaka çalışması İt. 1 | Geçici bekleme ("15 dk yoldayım") | Kullanıcı testi: "Ben gidene kadar yer kapılırsa?" |
-| Vaka çalışması İt. 2 | Dinamik süre uzatma | Kullanıcı testi: esneklik ihtiyacı |
-| **MVP v1.0** | Üç durumlu masa makinesi, 15 dk mola + otomatik boşaltma, gizli araştırmacı paneli, anonim loglar, CSV/JSON | Yer tutmanın kaynağı olan "kısa süreliğine çıkıyorum" davranışını kurala bağlamak |
-| **MVP v1.1 (bu sürüm)** | 1) Mola bitimine 3 dk kala görsel/titreşimli uyarı ve tek dokunuşla *Moladan döndüm*; 2) *Sessiz Salon* / *Grup Çalışma Alanı* bölge filtresi; 3) Kamera izni olmayan cihazlar için 4 haneli masa kodu girişi | DBR öncelikli iterasyon planı |
-
-## 6. Teknik yaklaşım (özet)
-
-- **Donanımsız:** Sensör, turnike veya kablolama yok; mevcut masalar + PVC QR etiketi + Eduroam/mobil internet.
-- **Tek dosya web uygulaması** (`index.html`, HTML5/CSS3/Vanilla JS), GitHub Pages üzerinde ücretsiz yayın, PWA olarak telefona kurulabilir.
-- **`StorageService` soyutlama katmanı:** Yerel mod (tarayıcı belleği) ve Firebase Realtime Database (canlı, çok cihaz) aynı arayüzle çalışır.
-- Ayrıntılar: [teknik-rapor.md](teknik-rapor.md)
-
-## 7. Test ve değerlendirme planı
-
-| Aşama | Kim | Ne ölçülür | Araç |
-| --- | --- | --- | --- |
-| Geliştirici testi | Yürütücü | Durum geçişleri, otomatik boşaltma, uyarı, dışa aktarım | Hızlı test modu, uçtan uca tarayıcı testi |
-| Kullanılabilirlik testi | 5–8 öğrenci | Görev tamamlama (masa bul, başlat, molaya çık, dön, bitir), hata, süre | Senaryo bazlı gözlem formu |
-| Pilot uygulama | En az 30 gönüllü öğrenci | Masa bulma süresi, oturum/mola süreleri, otomatik boşa düşme sıklığı | Uygulama içi anonim loglar |
-| Algı ve motivasyon | Pilot katılımcılar | Kullanılabilirlik, bilişsel yük, motivasyon | Kısa ölçek + yarı yapılandırılmış görüşme (tematik analiz) |
-
-**Başarı göstergeleri:** Ortalama masa bulma süresinde azalma; molaların büyük bölümünün süresi içinde tamamlanması; katılımcıların sistemi adil ve kolay bulması.
-
-## 8. Maliyet tablosu (BOM)
-
-Kur: 1 $ ≈ 35,00 ₺
-
-| Kalem | Adet | Birim (₺) | Toplam (₺) |
-| :--- | :---: | :---: | :---: |
-| `app.firevibe.ai` yapay zekâ geliştirme platformu aboneliği (20 $) | 1 | 700,00 | 700,00 |
-| Google Play Store geliştirici hesabı ve yayınlama bedeli (25 $) | 1 | 875,00 | 875,00 |
-| Suya/sürtünmeye dayanıklı PVC masa QR etiketi (M-01 – M-24) | 24 | 12,50 | 300,00 |
-| Yedek masa QR etiket seti | 12 | 12,50 | 150,00 |
-| A4 yönlendirme ve kullanım kılavuzu panosu (laminasyonlu) | 4 | 35,00 | 140,00 |
-| Akrilik masaüstü bilgilendirme standı | 2 | 85,00 | 170,00 |
-| Firebase Realtime Database (Spark ücretsiz plan) | 1 | 0,00 | 0,00 |
-| Geliştirme bilgisayarı ve mobil test cihazları (mevcut ekipman) | 3 | 0,00 | 0,00 |
-| Aydınlatılmış onam ve pilot gözlem formu baskı seti | 40 | 3,00 | 120,00 |
+| Parça Adı | Adet | Birim Fiyat (₺) | Toplam Maliyet (₺) |
+| :--- | :---: | ---: | ---: |
+| Suya/sürtünmeye dayanıklı PVC masa QR etiketi (M-01 – M-12) | 12 | 12,50 | 150,00 |
+| Yedek PVC QR etiketi | 6 | 12,50 | 75,00 |
+| Akrilik masaüstü bilgilendirme standı (A6) | 2 | 85,00 | 170,00 |
+| A4 laminasyonlu kural ve kullanım panosu | 2 | 35,00 | 70,00 |
+| Aydınlatılmış onam, anket ve gözlem formu baskısı | 40 | 3,00 | 120,00 |
 | Yüzey temizleme ve etiket sabitleme sarf seti | 1 | 90,00 | 90,00 |
-| **Genel toplam** | — | — | **2.545,00 ₺** |
+| Yapay zekâ destekli geliştirme platformu aboneliği (1 ay, 20 $) | 1 | 700,00 | 700,00 |
+| Web barındırma (GitHub Pages) | 1 | 0,00 | 0,00 |
+| Firebase Realtime Database (Spark ücretsiz plan) | 1 | 0,00 | 0,00 |
+| Mobil test cihazları ve geliştirme bilgisayarı (mevcut) | 3 | 0,00 | 0,00 |
+| **TOPLAM** | | | **1.375,00** |
 
-Not: Bu depodaki web prototipi GitHub Pages üzerinde ücretsiz yayınlandığı için ilk iki kalem pilot aşaması için zorunlu değildir; Play Store dağıtımı ileriki aşamada planlanmıştır.
+Kur: 1 $ ≈ 35,00 ₺.
 
-## 9. Çalışma takvimi
+**Rasyonel maliyetlendirme ve alternatifler:**
 
-| İş paketi | Çıktı | Durum |
+| Kalem | Alternatif | Karar |
 | --- | --- | --- |
-| İP1 – Problem keşfi ve empati haritası | Vaka çalışması, sunum | Tamamlandı |
-| İP2 – Prototip planı ve MVP geliştirme | Bu belge, web uygulaması v1.1, QR etiketleri | Tamamlandı |
-| İP3 – Etik onay ve onam formları | Etik kurul başvurusu, onam formu | Planlandı |
-| İP4 – Kullanılabilirlik testi ve iterasyon | Test raporu, v1.2 | Planlandı |
-| İP5 – Pilot uygulama (≥ 30 öğrenci) | Anonim veri seti, ölçek ve görüşme verileri | Planlandı |
-| İP6 – Analiz, raporlama ve veri paylaşımı | Sonuç raporu, FAIR veri seti | Planlandı |
+| PVC etiket (12,50 ₺) | Kâğıt + soğuk laminasyon (≈4 ₺) | PVC seçildi: masada silinme ve ıslanmaya dayanıklı, sık temizlenen yüzeyde uzun ömürlü. Yedek 6 etiket kâğıtla değiştirilebilir. |
+| Akrilik stand | Karton stand (≈20 ₺) | Akrilik 2 adet ile sınırlandı (salon girişi ve grup alanı); masalara stand yerine etiket üzerindeki kısa metin yeterli. |
+| Google Play yayını (25 $ ≈ 875 ₺) | PWA (ana ekrana ekle) | Prototipte **ertelendi**. PWA aynı deneyimi ücretsiz sunuyor; mağaza yayını TÜBİTAK projesinin sonraki aşamasında. |
+| Sunucu / barındırma | Ücretli hosting | GitHub Pages ücretsiz ve HTTPS veriyor; kamera ve bildirim izinleri için HTTPS zorunlu. |
+| Koltuk sensörü, kamera | 12 masa × ≈1.500 ₺ = 18.000 ₺+ | Elendi: çantanın ağırlığı sensörü kandırır, kamera gizlilik sorunu doğurur. |
 
-## 10. Riskler ve önlemler
+TÜBİTAK 2209-A projesinin tamamı (pilot dahil) için talep edilen bütçe 5.250 ₺'dir (bkz. TÜBİTAK önerisi taslağı).
 
-| Risk | Önlem |
+## Adım 4: Teknik Plan
+
+**Entegrasyon adımları (sırasıyla):**
+1. **Kural tasarımı:** Masa durum makinesinin (BOŞ → DOLU → MOLADA → BOŞ) ve sürelerin (180/15/3 dk) belirlenmesi.
+2. **Arayüz iskeleti:** Masalar ekranı, masa detayı, QR/masa seçimi, ayarlar (wireframe'den koda).
+3. **Durum ve zaman motoru:** Kalan sürenin `hedef_zaman − şimdi` farkından hesaplanması, otomatik boşaltma kuralı.
+4. **Veri katmanı:** `StorageService` soyutlaması; önce yerel depolama, ardından Firebase uyumlu sürüm.
+5. **Anonim olay kaydı ve araştırmacı paneli:** `ANON-XXXXXX` kimliği, CSV/JSON dışa aktarım.
+6. **QR etiketlerinin üretimi:** Her masa için `?desk=M-01` bağlantılı QR ve 4 haneli yedek kod; A4 baskı sayfası.
+7. **Yayın:** GitHub Pages, PWA (çevrimdışı önbellek).
+8. **Saha kurulumu:** Etiketlerin basılıp masalara yapıştırılması, panoların asılması.
+9. **Canlı mod (pilot için):** Firebase veritabanının kurulması ve güvenlik kurallarının yazılması.
+
+**Kritik bağımlılıklar:** Arayüz (2) ve zaman motoru (3) kural tasarımına (1) bağlıdır. Araştırmacı paneli (5) olay kaydını bekler. QR etiketleri (6) yayın adresinin (7) kesinleşmesini bekler; adres değişirse etiketler yeniden basılmalıdır. Saha kurulumu (8) hem etiketleri hem de kütüphane yönetiminin iznini bekler. Çok cihazlı pilot (9) ise etik kurul onayına bağlıdır.
+
+**Teknik zorluklar ve çözümler:**
+
+| Zorluk | Çözüm |
 | --- | --- |
-| Öğrencinin QR okutmadan masaya oturması | Masaüstü bilgilendirme standı, kütüphane görevlisi bilgilendirmesi; uygulama "boş görünüyorsa başka masa seç" uyarısı verir |
-| Kamera izni verilmemesi | 4 haneli masa kodu ile manuel giriş |
-| İnternet kesintisi | PWA çevrimdışı önbellek; yerel modda tam çalışma |
-| Veri gizliliği endişesi | Hiçbir kişisel veri alınmaz, yalnızca `ANON-XXXXXX` |
-| Kötüye kullanım (başkasının masasını boşaltma) | Oturumu yalnızca başlatan cihaz bitirebilir veya molaya alabilir |
+| Telefon kilitlenince sayaç durur | Süre saniye eksilterek değil, hedef zaman damgasından hesaplanır; uygulama açıldığında doğru kalan süre gösterilir. |
+| Kamera izni verilmeyen cihazlar | Etiketin altındaki 4 haneli masa koduyla manuel giriş. |
+| İki öğrencinin aynı anda aynı masayı alması | Firebase modunda ETag ile koşullu yazma; ikinci istek reddedilir. |
+| Başkasının oturumunu bitirme | Oturumu yalnızca başlatan cihaz (anonim kimlik) yönetebilir. |
+| Kişisel veri riski | Hiçbir kimlik bilgisi istenmez; rastgele anonim kimlik. |
+| İnternet kesintisi | PWA önbelleği; yerel mod çevrimdışı çalışır. |
+
+**Araç ve yazılımlar:** HTML5, CSS3, Vanilla JavaScript; Visual Studio Code; GitHub ve GitHub Pages; Firebase Realtime Database; qrcode-generator (MIT) kütüphanesi; Chrome DevTools ve Playwright (otomatik uçtan uca test); yapay zekâ destekli geliştirme platformu; A4 yazıcı ve PVC etiket baskısı.
+
+## Adım 5: Test Planı
+
+| | T1 · Görev tabanlı kullanılabilirlik | T2 · Mola ve otomatik boşaltma kuralı | T3 · QR ve 4 haneli kod ile erişim |
+| --- | --- | --- | --- |
+| **Açıklama** | Öğrenciden uygulamayı ilk kez açıp boş bir masa bulması, oturumu başlatması, molaya çıkıp dönmesi ve oturumu bitirmesi istenir. | Hızlı test modunda mola başlatılır; 3 dk uyarısının gelip gelmediği ve süre dolunca masanın kendiliğinden boşalıp loga düştüğü kontrol edilir. | Her masadaki QR farklı telefonlarla (Android/iOS) okutulur; kamera kullanmadan 4 haneli kodla giriş denenir. |
+| **Metrikler** | Görev tamamlama oranı, masa bulma süresi (sn), hata sayısı, SUS kullanılabilirlik puanı, memnuniyet (5'li Likert) | Uyarının zamanında gösterilme oranı, otomatik boşaltma doğruluğu (beklenen/gerçekleşen), log tutarlılığı | QR okutma başarı oranı, okutmadan masa ekranına geçiş süresi (sn), kod girişi hata oranı |
+| **Katılımcı / deney** | 6 öğrenci (sınıf arkadaşları, gönüllü) | 20 deneme (12 masa + 8 tekrar), 2 cihaz | 12 masa × 3 cihaz = 36 okutma; 5 kullanıcı ile kod girişi |
+| **Başarı kriteri** | Görevlerin ≥ %90'ı yardımsız tamamlanır; ortalama masa bulma süresi ≤ 30 sn; SUS ≥ 70 | Uyarı ve boşaltma doğruluğu %100; her olay logda tam bir kez yer alır | QR başarı oranı ≥ %95; okutmadan ekrana geçiş ≤ 5 sn; kod girişi hata oranı ≤ %10 |
+
+Geliştirici testleri (otomatik uçtan uca senaryolar) tamamlanmış ve hatasız geçmiştir. T1–T3, Hafta 3'te uygulanacaktır.
+
+Testler gönüllü öğrencilerle, sözlü onam alınarak ve kişisel veri kaydedilmeden yapılacaktır. T1'de katılımcıya yalnızca görev kartı verilir, araştırmacı müdahale etmez; takılınan her nokta not edilir. T1 sonunda 10 maddelik Sistem Kullanılabilirlik Ölçeği (SUS) ve iki açık uçlu soru ("En çok neyi zor buldun?", "Neyi değiştirirdin?") uygulanır. T2 ve T3 hızlı test modunda yürütülür ve sonuçlar araştırmacı panelinden CSV olarak dışa aktarılarak doğrulanır.
+
+## Adım 6: Görseller ve Belgeler
+
+![Şekil 1. Düşük sadakatli wireframe](gorseller/wireframe.png)
+
+*Şekil 1.* Üç temel ekranın düşük sadakatli wireframe'i: masalar, masa detayı ve gizli araştırmacı paneli. Kaynak: Yazar tarafından hazırlanmıştır (2026).
+
+![Şekil 2. Sistem diyagramı](gorseller/sistem-diyagrami.png)
+
+*Şekil 2.* Dijital Düzen sistem diyagramı: masa etiketi, telefon, web uygulaması, veri katmanı ve araştırmacı paneli. Kaynak: Yazar tarafından hazırlanmıştır (2026).
+
+| Ana ekran | Salon haritası | Aktif oturum | Araştırmacı paneli |
+| :---: | :---: | :---: | :---: |
+| ![](ekran-goruntuleri/01-ana-ekran.png) | ![](ekran-goruntuleri/11-salon-haritasi.png) | ![](ekran-goruntuleri/05-aktif-oturum.png) | ![](ekran-goruntuleri/07-arastirma-paneli.png) |
+
+*Şekil 3.* Çalışan prototipin (v1.2) ekran görüntüleri. Kaynak: Yazar tarafından hazırlanmıştır (2026).
+
+Ek belgeler: [Teknik rapor](teknik-rapor.md), [kullanım kılavuzu](kullanim-kilavuzu.md), [QR etiket sayfası](../qr.html), [ilk vaka çalışması sunumu](../Akıllı_Kütüphane.pdf).
+
+## Adım 7: Zaman Çizelgesi
+
+![Şekil 4. 6 haftalık Gantt](gorseller/gantt-6-hafta.png)
+
+*Şekil 4.* Altı haftalık Gantt şeması. Haftalar Çarşamba başlar. Kaynak: Yazar tarafından hazırlanmıştır (2026).
+
+| Faz | Hafta | Süre | Bağımlılık |
+| --- | --- | --- | --- |
+| Keşif | H1 (9–15 Ara) | 1 hafta | — |
+| Tasarım | H1–H2 | 2 hafta | Keşif çıktısı (problem tanımı) |
+| Prototipleme | H1–H2 | 1,5 hafta | Tasarım (kurallar, wireframe) |
+| Test | H3 (23–29 Ara) ve H5 (6–12 Oca) | 2 hafta | Çalışan prototip; ikinci test iterasyon sonrası |
+| İterasyon | H4 (30 Ara–5 Oca) | 1 hafta | T1–T3 test bulguları |
+| Sonuçlandırma | H6 (13–19 Oca) | 1 hafta | İkinci test sonuçları |
+
+Fazlar sıralı ama örtüşen biçimde planlanmıştır. Tasarım ve prototipleme aynı haftalarda yürütülmüş, çünkü kodlanan her ekran tasarımı da sınamıştır. Test iki ayrı pencereye bölünmüştür: ilk test iterasyonu besler, iterasyon sonrası ikinci test ise sonuçlandırmanın girdisidir. Bu yapı, DBR döngüsünün altı hafta içinde iki kez tamamlanmasını sağlar.
+
+Ayrıntılı haftalık görev tablosu: [alti-haftalik-calisma-plani.md](alti-haftalik-calisma-plani.md).
+
+## Adım 8: İterasyon Planı
+
+Aşağıdaki üç iyileştirme, ilk vaka çalışmasındaki kullanıcı testlerinden ve geliştirici testlerinden çıkan bulgulara dayanır. T1–T3 sonuçlarına göre öncelikleri güncellenecektir.
+
+| # | İyileştirme | Neden (test bulgusu) | Beklenen fayda |
+| --- | --- | --- | --- |
+| 1 | **"15 dk yoldayım" geçici ayırma** | Vaka çalışması testinde öğrenciler "kütüphaneye varana kadar masa kapılır" kaygısını dile getirdi; yürüme süresi hesaba katılmamıştı. | Kütüphaneye gelmeden önce de planlama yapılabilir; masa arama kaygısı azalır. Süre dolarsa masa yine boşaldığı için yer tutma suistimali sınırlı kalır. |
+| 2 | **Bekleyen yoksa "+1 saat uzat"** | Testte "sınavım var, sıra bekleyen yoksa neden kalkayım?" esneklik talebi geldi. | Öz-belirleme kuramındaki özerklik ihtiyacı desteklenir; kurallar adil kalırken gereksiz kesinti önlenir. |
+| 3 | **İlk kullanımda 3 adımlı kısa rehber ve kural kartı** | Geliştirici testinde mola kuralının ve otomatik boşaltmanın ilk kez görenler için açık olmadığı, "neden masam boşaldı?" sorusunun çıkacağı görüldü. | Harici bilişsel yük azalır, kural uyumu ve adalet algısı artar; T1'deki hata sayısının düşmesi beklenir. |
+
+Bu döngü Tasarım Tabanlı Araştırma (DBR) yaklaşımını izler: **tasarla → uygula → test et → analiz et → yeniden tasarla.** v1.0'da üç durumlu masa makinesi, v1.1'de mola uyarısı, bölge filtresi ve kod girişi, v1.2'de 12 masa, salon haritası ve QR indirme geliştirilmiştir. v1.3 yukarıdaki üç iyileştirmeyi içerecektir.
+
+---
 
 ## Kaynakça
 
-Bkz. [kaynakca.md](kaynakca.md).
+- Buxton, B. (2007). *Sketching user experiences: Getting the design right and the right design.* Morgan Kaufmann.
+- Cross, N. (2008). *Engineering design methods: Strategies for product design* (4th ed.). Wiley.
+- Interaction Design Foundation. (t.y.). *Prototyping.* https://www.interaction-design.org/literature/topics/prototyping
+- Interaction Design Foundation. (t.y.). *Paper prototyping.* https://www.interaction-design.org/literature/topics/paper-prototyping
+- Interaction Design Foundation. (t.y.). *Rapid prototyping.* https://www.interaction-design.org/literature/topics/rapid-prototyping
+- Kirschner, P. A., Sweller, J., & Clark, R. E. (2006). Why minimal guidance during instruction does not work. *Educational Psychologist, 41*(2), 75–86.
+- Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. *American Psychologist, 55*(1), 68–78.
+- Sweller, J. (2020). Cognitive load theory and educational technology. *Educational Technology Research and Development, 68*(1), 1–16.
+- Walsh, A. (2011). Blurring the boundaries between our physical and electronic libraries: Location-aware technologies, QR codes and RFID tags. *The Electronic Library, 29*(4), 429–437.
+- Wang, F., & Hannafin, M. J. (2005). Design-based research and technology-enhanced learning environments. *Educational Technology Research and Development, 53*(4), 5–23.
+
+Tüm proje kaynakları ve doğrulama sonuçları: [kaynakca.md](kaynakca.md), [kaynakca-degerlendirmesi.md](kaynakca-degerlendirmesi.md).

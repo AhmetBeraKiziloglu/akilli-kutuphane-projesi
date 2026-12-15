@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs><rect width="1600" height="900" fill="#fff"/>
+<text x="40" y="58" font-size="32" font-weight="800" fill="#0f1f1c">Dijital Düzen · Sistem Diyagramı</text>
+<text x="40" y="92" font-size="18" fill="#5b6b68">Donanımsız mimari: masa etiketi + öğrencinin telefonu + statik web uygulaması + (isteğe bağlı) bulut veritabanı</text>
+<rect x="40" y="140" width="330" height="230" rx="18" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+<text x="60" y="178" font-size="21" font-weight="800" fill="#475569">1. Masa (fiziksel)</text>
+<text x="60" y="210" font-size="16.5" fill="#0f1f1c">PVC QR etiketi</text>
+<text x="60" y="237" font-size="16.5" fill="#0f1f1c">URL: …/?desk=M-01</text>
+<text x="60" y="264" font-size="16.5" fill="#0f1f1c">4 haneli yedek kod</text>
+<text x="60" y="291" font-size="16.5" fill="#0f1f1c">12 masa · 2 bölge</text>
+<rect x="470" y="140" width="400" height="300" rx="18" fill="#e6f2f0" stroke="#0f766e" stroke-width="2.5"/>
+<text x="490" y="178" font-size="21" font-weight="800" fill="#0f766e">2. Öğrencinin telefonu</text>
+<text x="490" y="210" font-size="16.5" fill="#0f1f1c">Kamera ile QR okutma</text>
+<text x="490" y="237" font-size="16.5" fill="#0f1f1c">Tarayıcı / PWA (çevrimdışı)</text>
+<text x="490" y="264" font-size="16.5" fill="#0f1f1c">Rastgele kimlik: ANON-XXXXXX</text>
+<text x="490" y="291" font-size="16.5" fill="#0f1f1c">Bildirim + titreşim uyarısı</text>
+<rect x="980" y="140" width="580" height="330" rx="18" fill="#e6f2f0" stroke="#0f766e" stroke-width="2.5"/>
+<text x="1000" y="178" font-size="21" font-weight="800" fill="#0f766e">3. Web uygulaması (index.html)</text>
+<text x="1000" y="210" font-size="16.5" fill="#0f1f1c">Arayüz: Masalar · Harita · Masa detayı</text>
+<text x="1000" y="237" font-size="16.5" fill="#0f1f1c">Durum makinesi: BOŞ / DOLU / MOLADA</text>
+<text x="1000" y="264" font-size="16.5" fill="#0f1f1c">Kural motoru: 180 dk oturum, 15 dk mola,</text>
+<text x="1000" y="291" font-size="16.5" fill="#0f1f1c">   süre dolunca otomatik BOŞ</text>
+<text x="1000" y="318" font-size="16.5" fill="#0f1f1c">Olay kaydedici (anonim log)</text>
+<text x="1000" y="345" font-size="16.5" fill="#0f1f1c">StorageService soyutlama katmanı</text>
+<rect x="980" y="560" width="270" height="250" rx="18" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+<text x="1000" y="598" font-size="21" font-weight="800" fill="#0d9488">4a. Yerel depolama</text>
+<text x="1000" y="630" font-size="16.5" fill="#0f1f1c">localStorage</text>
+<text x="1000" y="657" font-size="16.5" fill="#0f1f1c">Varsayılan mod</text>
+<text x="1000" y="684" font-size="16.5" fill="#0f1f1c">Tek cihaz, demo</text>
+<rect x="1290" y="560" width="270" height="250" rx="18" fill="#fdf3e3" stroke="#b45309" stroke-width="2.5"/>
+<text x="1310" y="598" font-size="21" font-weight="800" fill="#b45309">4b. Firebase RTDB</text>
+<text x="1310" y="630" font-size="16.5" fill="#0f1f1c">REST + SSE ile canlı</text>
+<text x="1310" y="657" font-size="16.5" fill="#0f1f1c">ETag ile çakışma kontrolü</text>
+<text x="1310" y="684" font-size="16.5" fill="#0f1f1c">Çok cihaz (pilot)</text>
+<rect x="470" y="560" width="400" height="250" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="490" y="598" font-size="21" font-weight="800" fill="#7c3aed">5. Araştırmacı paneli</text>
+<text x="490" y="630" font-size="16.5" fill="#0f1f1c">Gizli: 5 dokunuş / ?admin=1</text>
+<text x="490" y="657" font-size="16.5" fill="#0f1f1c">Ortalama oturum &amp; mola</text>
+<text x="490" y="684" font-size="16.5" fill="#0f1f1c">Masa kullanım dağılımı</text>
+<text x="490" y="711" font-size="16.5" fill="#0f1f1c">CSV / JSON dışa aktarım</text>
+<rect x="40" y="560" width="330" height="250" rx="18" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+<text x="60" y="598" font-size="21" font-weight="800" fill="#475569">6. Analiz</text>
+<text x="60" y="630" font-size="16.5" fill="#0f1f1c">Excel / SPSS / Python</text>
+<text x="60" y="657" font-size="16.5" fill="#0f1f1c">Betimsel istatistik</text>
+<text x="60" y="684" font-size="16.5" fill="#0f1f1c">Tematik analiz (görüşme)</text>
+<text x="60" y="711" font-size="16.5" fill="#0f1f1c">FAIR veri seti (CC BY 4.0)</text>
+<line x1="370" y1="255" x2="470" y2="255" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="420.0" y="245.0" text-anchor="middle" font-size="15" fill="#334155" font-weight="600">QR okut</text>
+<line x1="870" y1="255" x2="980" y2="255" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="925.0" y="245.0" text-anchor="middle" font-size="15" fill="#334155" font-weight="600">?desk=M-01</text>
+<line x1="1115" y1="470" x2="1115" y2="560" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1425" y1="470" x2="1425" y2="560" stroke="#334155" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="8 6"/>
+<text x="1130" y="520" font-size="15" fill="#334155" font-weight="600">oku/yaz</text><text x="1440" y="520" font-size="15" fill="#334155" font-weight="600">canlı senkron</text>
+<line x1="980" y1="690" x2="870" y2="690" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="925.0" y="680.0" text-anchor="middle" font-size="15" fill="#334155" font-weight="600">olaylar</text>
+<line x1="470" y1="690" x2="370" y2="690" stroke="#334155" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="420.0" y="680.0" text-anchor="middle" font-size="15" fill="#334155" font-weight="600">CSV/JSON</text>
+<text x="40" y="870" font-size="15" fill="#5b6b68">Kaynak: Yazar tarafından hazırlanmıştır (2026). Kesikli ok: isteğe bağlı canlı mod.</text>
+</svg>

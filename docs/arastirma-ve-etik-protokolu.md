@@ -17,8 +17,8 @@
 | Döngü | Odak | Çıktı |
 | --- | --- | --- |
 | 0 – Keşif | Empati haritası, gözlem | Problem tanımı, vaka çalışması |
-| 1 – MVP v1.0/v1.1 | Durum makinesi, mola kuralı, anonim loglar | Bu depodaki prototip |
-| 2 – Kullanılabilirlik | 5–8 öğrenci ile senaryo testleri | v1.2 iyileştirmeleri |
+| 1 – MVP v1.0–v1.2 | Durum makinesi, mola kuralı, anonim loglar, salon haritası | Bu depodaki prototip |
+| 2 – Kullanılabilirlik | 6 öğrenci ile T1–T3 test senaryoları | v1.3 iyileştirmeleri |
 | 3 – Pilot | ≥ 30 gönüllü öğrenci, 2–4 hafta | Anonim veri seti, ölçek ve görüşme verileri |
 
 ## 3. Çalışma grubu

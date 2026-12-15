@@ -12,7 +12,7 @@ Uygulama adresi: **https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi
 
 ### Adım adım
 
-1. **Boş masa bul.** Uygulamayı aç. Üstteki kart kaç masanın boş olduğunu gösterir. Masalar yeşil (**BOŞ**), kırmızı (**DOLU**) ya da turuncu (**MOLADA**) renkte listelenir. *Boş* filtresine veya *Sessiz Salon* / *Grup Çalışma Alanı* bölgelerine dokunarak listeyi daraltabilirsin.
+1. **Boş masa bul.** Uygulamayı aç. Üstteki kart kaç masanın boş olduğunu gösterir. Masalar yeşil (**BOŞ**), kırmızı (**DOLU**) ya da turuncu (**MOLADA**) renkte listelenir. *Boş* filtresine veya *Sessiz Salon* / *Grup Çalışma Alanı* bölgelerine dokunarak listeyi daraltabilirsin. *Salon haritası* sekmesi masaları salondaki yerleşimine göre kuşbakışı gösterir.
    ![Ana ekran](ekran-goruntuleri/01-ana-ekran.png)
 2. **QR kodu okut.** Masadaki etiketi telefonunun kamerasıyla okut; masa sayfası açılır. Kameran çalışmıyorsa *QR tara / Masa seç* ekranında etiketin altındaki **4 haneli masa kodunu** gir.
    ![QR tara / Masa seç](ekran-goruntuleri/03-qr-masa-sec.png)
@@ -52,7 +52,7 @@ Uygulama adresi: **https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi
 
 1. **Etiketleri bas.** `…/qr.html` sayfasını aç, *Uygulama adresi* alanının doğru olduğunu kontrol et, *Yazdır*'a bas. Her etikette masa kodu, QR kod ve 4 haneli yedek kod bulunur. PVC etikete veya laminasyonlu yapışkanlı kâğıda bas.
    ![QR etiketleri](ekran-goruntuleri/10-qr-etiketleri.png)
-2. **Etiketleri yapıştır.** Masa yüzeyini temizle; etiketi oturan kişinin rahatça okutabileceği köşeye yapıştır. M-01–M-12 Sessiz Salon, M-13–M-24 Grup Çalışma Alanı masalarıdır.
+2. **Etiketleri yapıştır.** Masa yüzeyini temizle; etiketi oturan kişinin rahatça okutabileceği köşeye yapıştır. M-01–M-06 Sessiz Salon, M-07–M-12 Grup Çalışma Alanı masalarıdır. Tek bir masanın QR kodunu uygulamada masa detayının altındaki *Masanın QR kodu* bölümünden PNG veya SVG olarak da indirebilirsin.
 3. **Bilgilendirme panolarını as.** Girişe ve salonlara kuralları anlatan A4 panoları, masalara akrilik bilgilendirme standlarını yerleştir.
 4. **Canlı modu aç.** Tüm öğrencilerin aynı masa durumunu görmesi için Firebase kurulumunu yap ([teknik rapor §7](teknik-rapor.md#7-firebase-ile-canlı-senkronizasyon-kurulumu)). Kurulum yapılmazsa uygulama "Yerel görünüm" modunda çalışır ve her telefon yalnızca kendi kaydını görür.
 

@@ -1,6 +1,6 @@
 # Dijital Düzen
 
-**Üniversite kütüphanelerinde QR kod tabanlı akıllı alan yönetimi.** Sensör ve donanım gerektirmeden, masaya yapıştırılan bir QR etiketi ile 3 saatlik adil çalışma oturumu ve 15 dakikalık mola kuralını uygulayan web/mobil prototip (MVP v1.1).
+**Üniversite kütüphanelerinde QR kod tabanlı akıllı alan yönetimi.** Sensör ve donanım gerektirmeden, masaya yapıştırılan bir QR etiketi ile 3 saatlik adil çalışma oturumu ve 15 dakikalık mola kuralını uygulayan web/mobil prototip (v1.2, 12 masa).
 
 > Proje: *Dijital Düzen: Üniversite Kütüphanelerinde QR Kod Tabanlı Akıllı Alan Yönetiminin Öğrenme Motivasyonuna Etkisi*
 > Yürütücü: Ahmet Bera Kızıloğlu · Uygulama alanı: Ankara Üniversitesi Eğitim Bilimleri Fakültesi Kütüphanesi çalışma salonları
@@ -29,11 +29,13 @@ Kalan süre ekrandaki sayaca değil, `hedef_zaman − şimdiki_zaman` farkına g
 
 ### Özellikler
 
-- Canlı özet kartı (toplam / boş / dolu / molada), durum ve bölge filtreleri (*Sessiz Salon*, *Grup Çalışma Alanı*), masa kodu arama
+- 12 masa (M-01 … M-12), canlı özet kartı (toplam / boş / dolu / molada), durum ve bölge filtreleri (*Sessiz Salon*, *Grup Çalışma Alanı*), masa kodu arama
+- Kart görünümü ve kuşbakışı **salon haritası**
+- Her masanın QR kodunu uygulama içinde görüntüleme ve **PNG / SVG indirme**
 - QR etiketinden derin bağlantı (`?desk=M-01`), kamerayla uygulama içi QR okuma (destekleyen tarayıcılarda) ve **4 haneli masa kodu** ile manuel giriş
 - Oturum başlat, molaya çık, *Moladan döndüm*, *Süreyi bitir ve masadan ayrıl*
 - Mola bitimine 3 dakika kala görsel + titreşimli uyarı (ve izin verilirse bildirim)
-- **Gizli araştırmacı paneli** (başlığa art arda 5 kez dokun ya da `?admin=1`): ortalama oturum ve mola süresi, otomatik boşa düşme sayısı, ortalama masa bulma süresi, masa bazlı kullanım grafiği, zaman damgalı anonim olay kayıtları, **CSV / JSON dışa aktarım**
+- **Gizli araştırmacı paneli** (başlığa art arda 5 kez dokun ya da `?admin=1`): ortalama oturum ve mola süresi, otomatik boşa düşme sayısı, ortalama masa bulma süresi, masa bazlı kullanım grafiği, zaman damgalı anonim olay kayıtları tablosu, **CSV / JSON dışa aktarım**
 - **Hızlı test modu** (1 dk = 1 sn) ile sunumda tüm akışı birkaç dakikada gösterme
 - Kişisel veri toplanmaz: her cihaza rastgele `ANON-XXXXXX` kimliği atanır
 - Çevrimdışı çalışabilen PWA: telefona "Ana ekrana ekle" ile uygulama gibi kurulur
@@ -59,11 +61,15 @@ python3 -m http.server 8000
 
 | Belge | İçerik |
 | --- | --- |
-| [Prototip planı](docs/prototip-plani.md) | ÖDEV01001 kapsamında problem, kuramsal temel, çözüm, kullanıcı akışı, DBR iterasyonları, test planı, maliyet (BOM), takvim |
+| [Prototip planı (Ödev1001)](docs/prototip-plani.md) · [PDF](docs/pdf/DijitalDuzen_Odev1001.pdf) | Ödevin 8 adımı: özet, prototip tipi, BOM, teknik plan, test planı, görseller, Gantt, iterasyon planı |
+| [Araştırma raporu ve yöntem planı](docs/arastirma-raporu.md) · [PDF](docs/pdf/DijitalDuzen_Arastirma_Raporu.pdf) | Araştırmanın şu anki aşaması, araştırma soruları, DBR yöntem planı, veri toplama ve analiz, sunum akışı |
+| [TÜBİTAK 2209-A araştırma önerisi taslağı](docs/tubitak-2209a-arastirma-onerisi.md) · [PDF](docs/pdf/DijitalDuzen_TUBITAK_2209A_Taslak.pdf) | Özet, özgün değer, yöntem, iş-zaman çizelgesi, risk yönetimi, yaygın etki, bütçe |
+| [6 haftalık çalışma planı](docs/alti-haftalik-calisma-plani.md) | Çarşamba başlangıçlı haftalık görev tablosu ve Gantt şeması |
+| [Kaynakça değerlendirmesi](docs/kaynakca-degerlendirmesi.md) | 15 kaynağın tek tek doğrulanması ve düzeltmeler |
 | [Teknik rapor](docs/teknik-rapor.md) | Mimari, `StorageService` katmanı, durum makinesi, veri modeli ve olay şeması, Firebase kurulumu ve güvenlik kuralları, test sonuçları, sınırlılıklar |
 | [Kullanım kılavuzu](docs/kullanim-kilavuzu.md) | Öğrenci, araştırmacı ve kütüphane görevlisi için adım adım kullanım, QR etiketlerinin basılması |
 | [Araştırma ve etik protokolü](docs/arastirma-ve-etik-protokolu.md) | DBR yöntemi, örneklem, veri toplama araçları, aydınlatılmış onam metni, FAIR veri yönetimi, veri sözlüğü |
-| [Kaynakça](docs/kaynakca.md) | 15 kaynaklık bibliyografya |
+| [Kaynakça](docs/kaynakca.md) | Doğrulanmış ve düzeltilmiş bibliyografya |
 | [Tasarım odaklı düşünme vaka çalışması](docs/tasarim-odakli-dusunme-vaka-calismasi.md) | Projenin çıkış noktası olan BÖZ405 vaka çalışması ve sunumu ([PDF](Akıllı_Kütüphane.pdf)) |
 
 ## Dosya yapısı
@@ -75,7 +81,7 @@ manifest.webmanifest    PWA tanımı
 sw.js                   Çevrimdışı önbellek (service worker)
 icon.svg                Uygulama simgesi
 vendor/qrcode.js        QR kod üretici (Kazuhiko Arase, MIT lisansı)
-docs/                   Raporlar ve ekran görüntüleri
+docs/                   Raporlar, PDF'ler, görseller (wireframe, sistem diyagramı, Gantt) ve ekran görüntüleri
 ```
 
 ## Lisans ve teşekkür

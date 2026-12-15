@@ -1,4 +1,4 @@
-# Teknik Rapor: Dijital Düzen MVP v1.1
+# Teknik Rapor: Dijital Düzen v1.2
 
 ## 1. Özet
 
@@ -19,7 +19,7 @@ Dijital Düzen, kütüphane masalarının durumunu (BOŞ / DOLU / MOLADA) QR eti
 └──────────────────────────────────┼───────────────┘
                                    ▼ REST + Server-Sent Events
                      Firebase Realtime Database (Spark, ücretsiz)
-                       /desks/{M-01..M-24}   /events/{id}
+                       /desks/{M-01..M-12}   /events/{id}
 ```
 
 | Dosya | Görev |
@@ -37,8 +37,8 @@ Dijital Düzen, kütüphane masalarının durumunu (BOŞ / DOLU / MOLADA) QR eti
 | Alan | Varsayılan | Açıklama |
 | --- | --- | --- |
 | `firebaseDatabaseURL` | `""` | Boşsa yerel mod; doluysa canlı mod |
-| `deskCount` | `24` | Masa sayısı (M-01 … M-24) |
-| `zones` | Sessiz Salon 1–12, Grup Çalışma Alanı 13–24 | Bölge filtresi |
+| `deskCount` | `12` | Masa sayısı (M-01 … M-12) |
+| `zones` | Sessiz Salon 1–6, Grup Çalışma Alanı 7–12 | Bölge filtresi |
 | `sessionMinutes` | `180` | Oturum süresi |
 | `breakMinutes` | `15` | Mola süresi |
 | `breakWarnMinutes` | `3` | Mola bitiş uyarısı |
@@ -179,7 +179,10 @@ Uygulama, mobil görünümde (412×900) Chrome ile otomatik uçtan uca test edil
 | Süreyi bitir → masa BOŞ, `oturum_bitirildi` olayı | Geçti |
 | Araştırma sekmesi normalde gizli, başlığa 5 dokunuşla açılır | Geçti |
 | CSV ve JSON dışa aktarım indirilir, alanlar doğru | Geçti |
-| `qr.html` 24 etiket üretir | Geçti |
+| `qr.html` 12 etiket üretir | Geçti |
+| Salon haritası 12 masayı bölgelere göre gösterir | Geçti |
+| Masa detayında QR kodu PNG ve SVG olarak indirilir | Geçti |
+| Araştırma panelinde olay kayıtları tablo olarak listelenir | Geçti |
 | Konsol hatası | Yok |
 
 ## 10. Sınırlılıklar ve sonraki adımlar

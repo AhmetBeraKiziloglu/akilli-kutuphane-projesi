@@ -203,6 +203,30 @@
 
   .toast { position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 15px; opacity: 0; transition: .2s; z-index: 60; max-width: calc(100% - 32px); text-align: center; pointer-events: none; }
   .toast.show { opacity: 1; transform: translateX(-50%); }
+  .seg { display: inline-flex; background: #e7eeec; border-radius: 14px; padding: 4px; margin-top: 14px; gap: 4px; }
+  .seg button { border: 0; background: none; padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+  .map { margin-top: 14px; padding: 16px; display: grid; gap: 14px; }
+  .room { border: 2px solid #c9d6d3; border-radius: 16px; padding: 12px; background: #fafcfb; }
+  .room-name { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+  .room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mapdesk { border: 0; border-radius: 12px; padding: 12px 6px; color: #fff; display: grid; gap: 2px; text-align: center; }
+  .mapdesk b { font-size: 16px; } .mapdesk small { font-size: 12px; opacity: .92; font-variant-numeric: tabular-nums; }
+  .m-bos { background: var(--bos); } .m-dolu { background: var(--dolu); } .m-molada { background: var(--mola); }
+  .mapdesk.dim { opacity: .25; } .mapdesk.mine { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .door { justify-self: center; font-size: 12px; font-weight: 700; color: var(--muted); border-top: 4px solid var(--brand); padding: 4px 18px 0; letter-spacing: .08em; text-transform: uppercase; }
+  .legend { display: flex; gap: 14px; justify-content: center; font-size: 13px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .l-bos::before { background: var(--bos); } .l-dolu::before { background: var(--dolu); } .l-molada::before { background: var(--mola); }
+  .qrbox { margin-top: 14px; padding: 16px 18px; }
+  .qrbox summary { font-weight: 700; cursor: pointer; }
+  .qrimg { width: 200px; margin: 14px auto 0; }
+  .qrimg svg { width: 100%; height: auto; display: block; }
+  .tablewrap { margin-top: 14px; overflow-x: auto; }
+  .logtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .logtable th, .logtable td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .logtable th { color: var(--muted); font-weight: 600; background: #f7faf9; }
+  .logtable tr.fast td { background: var(--mola-soft); }
   .fastbar { background: var(--mola); color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 6px; letter-spacing: .03em; }
   .muted { color: var(--muted); }
   a { color: var(--brand-dark); }
@@ -236,6 +260,7 @@
 </section>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="vendor/qrcode.js"></script>
 <script>
 /* =====================================================================
  * Dijital Düzen · QR Kod Tabanlı Akıllı Alan Yönetimi (MVP v1.1)
@@ -253,10 +278,10 @@
 const CONFIG = {
   firebaseDatabaseURL: "",
   libraryName: "Çalışma salonu",
-  deskCount: 24,
+  deskCount: 12,
   zones: [
-    { id: "sessiz", name: "Sessiz Salon", from: 1, to: 12 },
-    { id: "grup", name: "Grup Çalışma Alanı", from: 13, to: 24 }
+    { id: "sessiz", name: "Sessiz Salon", from: 1, to: 6 },
+    { id: "grup", name: "Grup Çalışma Alanı", from: 7, to: 12 }
   ],
   sessionMinutes: 180,     // DOLU: QR okutulunca başlayan oturum
   breakMinutes: 15,        // MOLADA: mola sayacı
@@ -265,7 +290,7 @@ const CONFIG = {
   adminTapCount: 5,        // Başlığa art arda dokunma ile araştırmacı paneli
   codeSalt: "dijital-duzen-2026"  // 4 haneli masa doğrulama kodlarını üretir (qr.html ile aynı olmalı)
 };
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONFIG);
 
 /* ---------------------------------------------------------------------
@@ -561,7 +586,7 @@ const ICON = {
 const STATUS_TXT = { bos: "BOŞ", dolu: "DOLU", molada: "MOLADA" };
 const badge = s => `<span class="badge b-${s}">${STATUS_TXT[s]}</span>`;
 
-const ui = { filter: "tumu", zone: "tumu", q: "", admin: false };
+const ui = { filter: "tumu", zone: "tumu", q: "", admin: false, view: localStorage.getItem("dd.view") || "liste" };
 ui.admin = sessionStorage.getItem("dd.admin") === "1";
 
 function header() {
@@ -620,7 +645,8 @@ function viewHome() {
     <label class="search"><span class="sr-only">Masa kodu ara</span>${ICON.search}<input id="q" inputmode="search" placeholder="Masa kodu ara (ör. M-01)" value="${esc(ui.q)}" autocomplete="off"></label>
     <div class="chips" role="group" aria-label="Durum filtresi">${chip("tumu", "Tümü")}${chip("bos", "Boş")}${chip("dolu", "Dolu")}${chip("molada", "Molada")}</div>
     <div class="chips zones" role="group" aria-label="Bölge filtresi">${zchip("tumu", "Tüm bölgeler")}${CONFIG.zones.map(z => zchip(z.id, z.name)).join("")}</div>
-    <div class="grid">
+    <div class="seg" role="group" aria-label="Görünüm"><button data-view="liste" aria-pressed="${ui.view === "liste"}">Kart görünümü</button><button data-view="harita" aria-pressed="${ui.view === "harita"}">Salon haritası</button></div>
+    ${ui.view === "harita" ? floorMap(st, shown, now) : `<div class="grid">
       ${shown.map(x => `<button class="desk ${x.d && x.d.owner === ME && x.s !== "bos" ? "mine" : ""}" data-open="${x.id}" aria-label="${x.id}, ${STATUS_TXT[x.s]}">
         <span class="ico">${ICON.seat}</span>${ICON.arrow}
         <div class="code">${x.id}</div>
@@ -628,7 +654,27 @@ function viewHome() {
         ${badge(x.s)}
         <div class="when" data-when="${x.id}">${deskWhen(x.d, x.s, now)}</div>
       </button>`).join("") || `<div class="empty card" style="grid-column:1/-1">Bu filtreye uyan masa yok.</div>`}
-    </div>`;
+    </div>`}`;
+}
+
+/* Kuşbakışı salon haritası: bölgeler oda, masalar renkli kutucuk */
+function floorMap(st, shown, now) {
+  const vis = new Set(shown.map(x => x.id));
+  const room = z => {
+    const ds = st.filter(x => x.z && x.z.id === z.id);
+    return `<div class="room"><div class="room-name">${esc(z.name)}</div><div class="room-grid">
+      ${ds.map(x => `<button class="mapdesk m-${x.s} ${vis.has(x.id) ? "" : "dim"} ${x.d && x.d.owner === ME && x.s !== "bos" ? "mine" : ""}" data-open="${x.id}" aria-label="${x.id}, ${STATUS_TXT[x.s]}">
+        <b>${x.id}</b><small data-when="${x.id}" data-short="1">${deskWhenShort(x.d, x.s, now)}</small></button>`).join("")}
+    </div></div>`;
+  };
+  return `<section class="card map">${CONFIG.zones.map(room).join("")}
+    <div class="door">Giriş</div>
+    <div class="legend"><span class="l-bos">Boş</span><span class="l-dolu">Dolu</span><span class="l-molada">Molada</span></div></section>`;
+}
+function deskWhenShort(d, s, now) {
+  if (s === "dolu") return fmtClock(d.sessionEnd - now).slice(0, 5);
+  if (s === "molada") return fmtMinSec(d.breakEnd - now);
+  return "boş";
 }
 
 function viewSelect() {
@@ -696,7 +742,36 @@ function viewDesk(id, via) {
     <section class="card detail">
       <div class="row-between" style="align-items:center"><div><div class="big">${id}</div><div class="muted">${esc(zoneOf(id)?.name || "Çalışma masası")}</div></div>${badge(s)}</div>
       ${body}
-    </section>`;
+    </section>
+    ${qrPanel(id)}`;
+}
+
+/* Masa QR kodu: görüntüle ve indir (SVG / PNG) */
+const deskLink = id => new URL("./", location.href).href + "?desk=" + id;
+function qrSvg(id) {
+  if (typeof qrcode !== "function") return "";
+  const q = qrcode(0, "M"); q.addData(deskLink(id)); q.make();
+  return q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+}
+function qrPanel(id) {
+  const svg = qrSvg(id); if (!svg) return "";
+  return `<details class="card qrbox"><summary>Masanın QR kodu</summary>
+    <div class="qrimg">${svg}</div>
+    <p class="note" style="text-align:center;margin-top:6px">${id} · Masa kodu <b>${deskCode(id)}</b><br><span style="word-break:break-all">${esc(deskLink(id))}</span></p>
+    <div class="two"><button class="btn btn-soft" data-qr="${id}" data-fmt="png">PNG indir</button><button class="btn btn-soft" data-qr="${id}" data-fmt="svg">SVG indir</button></div>
+  </details>`;
+}
+function downloadQR(id, fmt) {
+  const svg = qrSvg(id).replace("<svg ", '<svg width="600" height="600" ');
+  if (fmt === "svg") return download(`dijital-duzen-${id}-qr.svg`, svg, "image/svg+xml");
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = 600; c.height = 680; const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, 600, 680); g.drawImage(img, 0, 0, 600, 600);
+    g.fillStyle = "#0f1f1c"; g.font = "bold 40px system-ui, sans-serif"; g.textAlign = "center"; g.fillText(`${id} · Kod ${deskCode(id)}`, 300, 650);
+    c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `dijital-duzen-${id}-qr.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); });
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
 function stats() {
@@ -736,13 +811,12 @@ function viewResearch() {
       <button class="btn btn-soft" data-act="csv">${ICON.file}<span>CSV aktar</span></button>
       <button class="btn btn-soft" data-act="json">${ICON.file}<span>JSON aktar</span></button>
     </div>
-    <div class="list">
-      ${recent.map(e => `<div class="card log"><div class="l1">${esc(EVENT_LABELS[e.olay] || e.olay)}<span>${esc(e.masa)}</span></div>
-        <div class="l2">${esc(e.anon)} · ${fmtDate(e.ts)}${e.hizli_mod ? " · hızlı mod" : ""}</div>
-        ${e.oturum_suresi_dk != null ? `<div class="l2">Süre: ${fmtMinutes(e.oturum_suresi_dk)}${e.mola_suresi_dk != null ? " · Mola: " + fmtMinutes(e.mola_suresi_dk) : ""}</div>` : (e.mola_suresi_dk != null ? `<div class="l2">Mola: ${fmtMinutes(e.mola_suresi_dk)}</div>` : "")}
-      </div>`).join("") || `<div class="card empty">Henüz kayıt yok.</div>`}
-      ${s.ev.length > recent.length ? `<p class="note">Son ${recent.length} kayıt gösteriliyor; tamamı için dışa aktar.</p>` : ""}
-    </div>`;
+    ${recent.length ? `<div class="card tablewrap"><table class="logtable">
+      <thead><tr><th>Zaman</th><th>Anonim kimlik</th><th>Olay</th><th>Masa</th><th>Süre</th></tr></thead>
+      <tbody>${recent.map(e => `<tr${e.hizli_mod ? ' class="fast"' : ""}><td>${fmtDate(e.ts)}</td><td>${esc(e.anon)}</td><td>${esc(EVENT_LABELS[e.olay] || e.olay)}</td><td>${esc(e.masa)}</td><td>${e.oturum_suresi_dk != null ? fmtMinutes(e.oturum_suresi_dk) : (e.mola_suresi_dk != null ? "Mola " + fmtMinutes(e.mola_suresi_dk) : "")}</td></tr>`).join("")}</tbody>
+    </table></div>` : `<div class="card empty mt">Henüz kayıt yok.</div>`}
+    ${s.ev.length > recent.length ? `<p class="note">Son ${recent.length} kayıt gösteriliyor; tamamı için dışa aktar.</p>` : ""}
+    <p class="note">Turuncu satırlar hızlı test modunda üretilmiştir.</p>`;
 }
 
 const EXPORT_FIELDS = ["id", "zaman", "anon", "olay", "masa", "bolge", "giris_yolu", "masa_bulma_suresi_sn", "oturum_suresi_dk", "mola_suresi_dk", "mola_sayisi", "hizli_mod", "surum"];
@@ -893,6 +967,8 @@ document.addEventListener("click", async e => {
   if (open) { location.hash = "#/masa/" + open.dataset.open; return; }
   const f = e.target.closest("[data-filter]"); if (f) { ui.filter = f.dataset.filter; render(); return; }
   const z = e.target.closest("[data-zone]"); if (z) { ui.zone = z.dataset.zone; render(); return; }
+  const vw = e.target.closest("[data-view]"); if (vw) { ui.view = vw.dataset.view; localStorage.setItem("dd.view", ui.view); render(); return; }
+  const qd = e.target.closest("[data-qr]"); if (qd) { downloadQR(qd.dataset.qr, qd.dataset.fmt); return; }
   const tab = e.target.closest(".tab"); if (tab) { location.hash = tab.dataset.route === "arastirma" ? "#/arastirma" : "#/"; return; }
   const a = e.target.closest("[data-act]"); if (!a) return;
   a.disabled = true;
@@ -922,7 +998,7 @@ function tick() {
     if (s === "bos") { changed = true; return; }
     el.textContent = s === "molada" ? fmtMinSec(d.breakEnd - now) : fmtClock(d.sessionEnd - now);
   });
-  document.querySelectorAll("[data-when]").forEach(el => { const d = all[el.dataset.when]; const s = statusOf(d, now); el.textContent = deskWhen(d, s, now); });
+  document.querySelectorAll("[data-when]").forEach(el => { const d = all[el.dataset.when]; const s = statusOf(d, now); el.textContent = el.dataset.short ? deskWhenShort(d, s, now) : deskWhen(d, s, now); });
   document.querySelectorAll("[data-prog]").forEach(el => {
     const d = all[el.dataset.prog]; if (!d) return;
     el.style.width = (d.status === "molada" ? (d.breakEnd - now) / (d.breakEnd - d.breakStart) : (d.sessionEnd - now) / (d.sessionEnd - d.sessionStart)) * 100 + "%";

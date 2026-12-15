@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="Inter, Segoe UI, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1600" height="1060" fill="#fff"/>
+<text x="40" y="58" font-size="34" font-weight="800" fill="#0f1f1c">Dijital Düzen · 6 Haftalık Zaman Çizelgesi (Gantt)</text>
+<text x="40" y="94" font-size="19" fill="#5b6b68">Haftalar Çarşamba başlar. Bugünkü konum: Hafta 2 (16–22 Aralık 2026). Oklar fazlar arası bağımlılığı gösterir.</text>
+<rect x="380.0" y="120" width="196.66666666666666" height="758" fill="#f7faf9"/>
+<text x="478.3333333333333" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f1c">Hafta 1</text>
+<text x="478.3333333333333" y="166" text-anchor="middle" font-size="15" fill="#5b6b68">9–15 Ara</text>
+<line x1="380.0" y1="120" x2="380.0" y2="878" stroke="#dfe7e5"/>
+<rect x="576.6666666666666" y="120" width="196.66666666666666" height="758" fill="#e6f2f0"/>
+<text x="675.0" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f1c">Hafta 2</text>
+<text x="675.0" y="166" text-anchor="middle" font-size="15" fill="#5b6b68">16–22 Ara</text>
+<line x1="576.6666666666666" y1="120" x2="576.6666666666666" y2="878" stroke="#dfe7e5"/>
+<rect x="773.3333333333333" y="120" width="196.66666666666666" height="758" fill="#f7faf9"/>
+<text x="871.6666666666666" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f1c">Hafta 3</text>
+<text x="871.6666666666666" y="166" text-anchor="middle" font-size="15" fill="#5b6b68">23–29 Ara</text>
+<line x1="773.3333333333333" y1="120" x2="773.3333333333333" y2="878" stroke="#dfe7e5"/>
+<rect x="970.0" y="120" width="196.66666666666666" height="758" fill="#fff"/>
+<text x="1068.3333333333333" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f1c">Hafta 4</text>
+<text x="1068.3333333333333" y="166" text-anchor="middle" font-size="15" fill="#5b6b68">30 Ara–5 Oca</text>
+<line x1="970.0" y1="120" x2="970.0" y2="878" stroke="#dfe7e5"/>
+<rect x="1166.6666666666665" y="120" width="196.66666666666666" height="758" fill="#f7faf9"/>
+<text x="1264.9999999999998" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f1c">Hafta 5</text>
+<text x="1264.9999999999998" y="166" text-anchor="middle" font-size="15" fill="#5b6b68">6–12 Oca</text>
+<line x1="1166.6666666666665" y1="120" x2="1166.6666666666665" y2="878" stroke="#dfe7e5"/>
+<rect x="1363.3333333333333" y="120" width="196.66666666666666" height="758" fill="#fff"/>
+<text x="1461.6666666666665" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f1c">Hafta 6</text>
+<text x="1461.6666666666665" y="166" text-anchor="middle" font-size="15" fill="#5b6b68">13–19 Oca</text>
+<line x1="1363.3333333333333" y1="120" x2="1363.3333333333333" y2="878" stroke="#dfe7e5"/>
+<line x1="576.6666666666666" y1="114" x2="576.6666666666666" y2="884" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="582.6666666666666" y="904" font-size="15" font-weight="700" fill="#dc2626">16 Ara: prototip planı ve taslak sunumu</text>
+<line x1="40" y1="288" x2="1560" y2="288" stroke="#eef2f1"/>
+<text x="40" y="218" font-size="21" font-weight="700" fill="#0f1f1c">1. Keşif</text>
+<text x="40" y="244" font-size="14.5" fill="#5b6b68">Empati haritası, problem tanımı, literatür</text>
+<text x="40" y="266" font-size="13.5" font-weight="700" fill="#64748b">Tamamlandı</text>
+<rect x="386.0" y="200" width="184.66666666666663" height="48" rx="12" fill="#64748b"/>
+<line x1="40" y1="406" x2="1560" y2="406" stroke="#eef2f1"/>
+<text x="40" y="336" font-size="21" font-weight="700" fill="#0f1f1c">2. Tasarım</text>
+<text x="40" y="362" font-size="14.5" fill="#5b6b68">Durum makinesi, kurallar, wireframe, prototip planı</text>
+<text x="40" y="384" font-size="13.5" font-weight="700" fill="#0f766e">H1 tamam · H2 sunum</text>
+<rect x="386.0" y="318" width="381.33333333333326" height="48" rx="12" fill="#0f766e"/>
+<line x1="40" y1="524" x2="1560" y2="524" stroke="#eef2f1"/>
+<text x="40" y="454" font-size="21" font-weight="700" fill="#0f1f1c">3. Prototipleme</text>
+<text x="40" y="480" font-size="14.5" fill="#5b6b68">MVP v1.1 → v1.2 (12 masa, harita, QR indirme)</text>
+<text x="40" y="502" font-size="13.5" font-weight="700" fill="#0d9488">MVP hazır</text>
+<rect x="464.6666666666667" y="436" width="302.6666666666666" height="48" rx="12" fill="#0d9488"/>
+<line x1="40" y1="642" x2="1560" y2="642" stroke="#eef2f1"/>
+<text x="40" y="572" font-size="21" font-weight="700" fill="#0f1f1c">4. Test</text>
+<text x="40" y="598" font-size="14.5" fill="#5b6b68">T1–T3 kullanılabilirlik (H3) · saha denemesi (H5)</text>
+<text x="40" y="620" font-size="13.5" font-weight="700" fill="#d97706">Planlandı</text>
+<rect x="779.3333333333333" y="554" width="184.66666666666674" height="48" rx="12" fill="#d97706"/>
+<rect x="1172.6666666666665" y="554" width="184.66666666666674" height="48" rx="12" fill="#d97706"/>
+<line x1="40" y1="760" x2="1560" y2="760" stroke="#eef2f1"/>
+<text x="40" y="690" font-size="21" font-weight="700" fill="#0f1f1c">5. İterasyon</text>
+<text x="40" y="716" font-size="14.5" fill="#5b6b68">3 öncelikli iyileştirme → v1.3</text>
+<text x="40" y="738" font-size="13.5" font-weight="700" fill="#b45309">Planlandı</text>
+<rect x="976.0" y="672" width="184.66666666666652" height="48" rx="12" fill="#b45309"/>
+<line x1="40" y1="878" x2="1560" y2="878" stroke="#eef2f1"/>
+<text x="40" y="808" font-size="21" font-weight="700" fill="#0f1f1c">6. Sonuçlandırma</text>
+<text x="40" y="834" font-size="14.5" fill="#5b6b68">Analiz, araştırma raporu, video sunum</text>
+<text x="40" y="856" font-size="13.5" font-weight="700" fill="#15803d">Planlandı</text>
+<rect x="1369.3333333333333" y="790" width="184.66666666666674" height="48" rx="12" fill="#15803d"/>
+<text x="40" y="938" font-size="17" font-weight="700" fill="#0f1f1c">Kilometre taşları:</text>
+<text x="220" y="938" font-size="17" fill="#0f1f1c">H2 Ödev1001 prototip planı + taslak sunumu  ·  H3 sonu test raporu (T1–T3)  ·  H5 v1.3 saha denemesi  ·  H6 araştırma raporu, video sunum, GitHub sürümü</text>
+<text x="40" y="970" font-size="15" fill="#5b6b68">Not: 1 Ocak resmî tatili Hafta 4'tedir. TÜBİTAK 2209-A pilot uygulaması (≥30 öğrenci) etik kurul onayından sonra, bu 6 haftanın ardından yürütülecektir.</text>
+<path d="M526.6666666666666 248 L526.6666666666666 266 L526.6666666666666 266 L526.6666666666666 318" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M743.3333333333333 366 L743.3333333333333 384 L743.3333333333333 384 L743.3333333333333 436" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M743.3333333333333 484 L743.3333333333333 502 L803.3333333333333 502 L803.3333333333333 554" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M940.0 602 L940.0 620 L1000.0 620 L1000.0 672" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M1160.6666666666665 696 L1196.6666666666665 696 L1196.6666666666665 602" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+<path d="M1333.3333333333333 602 L1333.3333333333333 760 L1393.3333333333333 760 L1393.3333333333333 790" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#ar)"/>
+</svg>

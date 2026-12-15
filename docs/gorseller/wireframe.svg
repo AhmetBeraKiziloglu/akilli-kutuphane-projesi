@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010" font-family="Segoe Print, Comic Sans MS, Chalkboard, Inter, sans-serif">
+<rect width="1600" height="1010" fill="#fffdf7"/>
+<text x="40" y="56" font-size="32" font-weight="700" fill="#1f2937">Dijital Düzen · Düşük Sadakatli Wireframe (Kağıt Taslak)</text>
+<text x="40" y="90" font-size="18" fill="#4b5563">Üç temel ekran ve geçişleri. Renkler yalnızca durum kodlamasını göstermek içindir.</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker></defs>
+<rect x="60" y="130" width="380" height="760" rx="40" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="210" y="146" width="80" height="10" rx="5" fill="#1f2937"/>
+<text x="250" y="930" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">1 · Masalar (ana ekran)</text>
+<text x="90" y="200" font-size="20" font-weight="700" fill="#1f2937" text-anchor="start">[logo] Dijital Düzen</text>
+<text x="90" y="240" font-size="24" font-weight="700" fill="#1f2937" text-anchor="start">Çalışma alanı</text>
+<rect x="90" y="260" width="320" height="120" rx="10" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
+<text x="105" y="290" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">GENEL DURUM</text>
+<text x="115" y="335" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start">12</text>
+<text x="108" y="360" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Toplam</text>
+<text x="193" y="335" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start">6</text>
+<text x="186" y="360" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Boş</text>
+<text x="271" y="335" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start">4</text>
+<text x="264" y="360" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Dolu</text>
+<text x="349" y="335" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start">2</text>
+<text x="342" y="360" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Mola</text>
+<rect x="90" y="395" width="320" height="46" rx="10" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="250" y="425" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">[▣] QR tara / Masa seç</text>
+<rect x="90" y="455" width="320" height="38" rx="10" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="105" y="480" font-size="15" font-weight="400" fill="#6b7280" text-anchor="start">🔍 Masa kodu ara…</text>
+<rect x="90" y="505" width="72" height="30" rx="15" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="126" y="526" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Tümü</text>
+<rect x="170" y="505" width="72" height="30" rx="15" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="206" y="526" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Boş</text>
+<rect x="250" y="505" width="72" height="30" rx="15" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="286" y="526" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Dolu</text>
+<rect x="330" y="505" width="72" height="30" rx="15" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="366" y="526" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">Mola</text>
+<rect x="90" y="555" width="96" height="86" rx="10" fill="#bbf7d0" stroke="#1f2937" stroke-width="2"/>
+<text x="138" y="600" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-01</text>
+<text x="138" y="625" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">BOŞ</text>
+<rect x="198" y="555" width="96" height="86" rx="10" fill="#fecaca" stroke="#1f2937" stroke-width="2"/>
+<text x="246" y="600" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-02</text>
+<text x="246" y="625" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">DOLU</text>
+<rect x="306" y="555" width="96" height="86" rx="10" fill="#bbf7d0" stroke="#1f2937" stroke-width="2"/>
+<text x="354" y="600" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-03</text>
+<text x="354" y="625" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">BOŞ</text>
+<rect x="90" y="655" width="96" height="86" rx="10" fill="#bbf7d0" stroke="#1f2937" stroke-width="2"/>
+<text x="138" y="700" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-04</text>
+<text x="138" y="725" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">BOŞ</text>
+<rect x="198" y="655" width="96" height="86" rx="10" fill="#fde68a" stroke="#1f2937" stroke-width="2"/>
+<text x="246" y="700" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-05</text>
+<text x="246" y="725" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">MOLA</text>
+<rect x="306" y="655" width="96" height="86" rx="10" fill="#fecaca" stroke="#1f2937" stroke-width="2"/>
+<text x="354" y="700" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-06</text>
+<text x="354" y="725" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">DOLU</text>
+<rect x="90" y="755" width="96" height="86" rx="10" fill="#fecaca" stroke="#1f2937" stroke-width="2"/>
+<text x="138" y="800" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-07</text>
+<text x="138" y="825" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">DOLU</text>
+<rect x="198" y="755" width="96" height="86" rx="10" fill="#bbf7d0" stroke="#1f2937" stroke-width="2"/>
+<text x="246" y="800" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-08</text>
+<text x="246" y="825" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">BOŞ</text>
+<rect x="306" y="755" width="96" height="86" rx="10" fill="#fde68a" stroke="#1f2937" stroke-width="2"/>
+<text x="354" y="800" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">M-09</text>
+<text x="354" y="825" font-size="13" font-weight="400" fill="#1f2937" text-anchor="middle">MOLA</text>
+<text x="90" y="875" font-size="15" font-weight="400" fill="#6b7280" text-anchor="start">[Masalar]          [Araştırma*]</text>
+<rect x="610" y="130" width="380" height="760" rx="40" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="760" y="146" width="80" height="10" rx="5" fill="#1f2937"/>
+<text x="800" y="930" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">2 · Masa detayı</text>
+<text x="640" y="200" font-size="20" font-weight="700" fill="#1f2937" text-anchor="start">←  Masa detayı</text>
+<rect x="640" y="225" width="320" height="610" rx="10" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="660" y="275" font-size="40" font-weight="700" fill="#1f2937" text-anchor="start">M-05</text>
+<rect x="860" y="250" width="80" height="30" rx="15" fill="#fde68a" stroke="#1f2937" stroke-width="2"/>
+<text x="900" y="271" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">MOLA</text>
+<text x="800" y="340" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">Mola kalan süre</text>
+<text x="800" y="410" font-size="60" font-weight="700" fill="#1f2937" text-anchor="middle">12 : 59</text>
+<rect x="660" y="440" width="280" height="14" rx="7" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
+<rect x="660" y="440" width="190" height="14" rx="7" fill="#fde68a" stroke="#1f2937" stroke-width="2"/>
+<rect x="660" y="475" width="280" height="70" rx="10" fill="#fef3c7" stroke="#1f2937" stroke-width="2"/>
+<text x="672" y="503" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">⚠ 3 dk kala uyarı + titreşim</text>
+<text x="672" y="528" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Dönmezsen masa boşalır</text>
+<rect x="660" y="570" width="280" height="52" rx="10" fill="#d1d5db" stroke="#1f2937" stroke-width="2"/>
+<text x="800" y="603" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">Moladan döndüm</text>
+<rect x="660" y="640" width="280" height="52" rx="10" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="800" y="673" font-size="18" font-weight="400" fill="#1f2937" text-anchor="middle">Süreyi bitir / ayrıl</text>
+<rect x="660" y="715" width="280" height="95" rx="10" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="800" y="755" font-size="16" font-weight="400" fill="#1f2937" text-anchor="middle">▸ Masanın QR kodu</text>
+<text x="800" y="785" font-size="14" font-weight="400" fill="#1f2937" text-anchor="middle">[PNG] [SVG] indir</text>
+<rect x="1160" y="130" width="380" height="760" rx="40" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="1310" y="146" width="80" height="10" rx="5" fill="#1f2937"/>
+<text x="1350" y="930" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">3 · Araştırma paneli (gizli)</text>
+<text x="1190" y="200" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">ANONİM VERİLER</text>
+<text x="1190" y="235" font-size="26" font-weight="700" fill="#1f2937" text-anchor="start">Araştırma</text>
+<rect x="1190" y="255" width="150" height="95" rx="10" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
+<text x="1205" y="300" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">1 sa 45 dk</text>
+<text x="1205" y="325" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">ort. oturum</text>
+<rect x="1360" y="255" width="150" height="95" rx="10" fill="#e5e7eb" stroke="#1f2937" stroke-width="2"/>
+<text x="1375" y="300" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">11 dk</text>
+<text x="1375" y="325" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">ort. mola</text>
+<rect x="1190" y="365" width="320" height="230" rx="10" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="1205" y="395" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">Masa kullanım dağılımı</text>
+<text x="1205" y="425" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">M-01</text>
+<rect x="1260" y="413" width="198.0" height="12" rx="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2"/>
+<text x="1205" y="449" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">M-02</text>
+<rect x="1260" y="437" width="132.0" height="12" rx="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2"/>
+<text x="1205" y="473" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">M-03</text>
+<rect x="1260" y="461" width="66.0" height="12" rx="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2"/>
+<text x="1205" y="497" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">M-04</text>
+<rect x="1260" y="485" width="176.0" height="12" rx="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2"/>
+<text x="1205" y="521" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">M-05</text>
+<rect x="1260" y="509" width="110.0" height="12" rx="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2"/>
+<text x="1205" y="545" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">M-06</text>
+<rect x="1260" y="533" width="44.0" height="12" rx="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2"/>
+<text x="1205" y="569" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">M-07</text>
+<rect x="1260" y="557" width="154.0" height="12" rx="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2"/>
+<rect x="1190" y="610" width="150" height="44" rx="10" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="1265" y="638" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">CSV aktar</text>
+<rect x="1360" y="610" width="150" height="44" rx="10" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="1435" y="638" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">JSON aktar</text>
+<rect x="1190" y="670" width="320" height="170" rx="10" fill="none" stroke="#1f2937" stroke-width="2"/>
+<line x1="1190" y1="700" x2="1510" y2="700" stroke="#9ca3af" stroke-width="1.5"/>
+<line x1="1190" y1="728" x2="1510" y2="728" stroke="#9ca3af" stroke-width="1.5"/>
+<line x1="1190" y1="756" x2="1510" y2="756" stroke="#9ca3af" stroke-width="1.5"/>
+<line x1="1190" y1="784" x2="1510" y2="784" stroke="#9ca3af" stroke-width="1.5"/>
+<line x1="1190" y1="812" x2="1510" y2="812" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="1200" y="692" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">zaman · ANON-… · olay · masa</text>
+<path d="M440 620 C520 620 540 520 640 520" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="470" y="600" font-size="15" font-weight="400" fill="#374151" text-anchor="start">masaya dokun</text>
+<path d="M440 418 C520 418 560 300 640 300" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="470" y="380" font-size="15" font-weight="400" fill="#374151" text-anchor="start">QR okut (?desk=)</text>
+<path d="M60 860 L28 860 L28 965 L1572 965 L1572 860 L1545 860" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="560" y="992" font-size="15" font-weight="400" fill="#374151" text-anchor="start">*başlığa 5 dokunuş → gizli sekme açılır</text>
+</svg>

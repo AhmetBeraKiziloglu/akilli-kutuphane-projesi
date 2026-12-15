@@ -42,7 +42,7 @@
   <p>Her etiket, uygulamanın yayın adresine <code>?desk=M-01</code> eklenmiş bağlantıyı taşır. Kamera kullanamayan öğrenciler için altta 4 haneli masa kodu yer alır. PVC etikete ya da A4 yapışkanlı kâğıda basabilirsin.</p>
   <div class="row">
     <label>Uygulama adresi<input id="base"></label>
-    <label>Masa sayısı<input id="count" type="number" min="1" max="99" value="24" style="width:90px"></label>
+    <label>Masa sayısı<input id="count" type="number" min="1" max="99" value="12" style="width:90px"></label>
     <button id="go">Etiketleri oluştur</button>
     <button id="print" onclick="window.print()">Yazdır</button>
   </div>
@@ -53,7 +53,7 @@
 <script>
   // index.html içindeki CONFIG ile aynı olmalıdır.
   const CODE_SALT = "dijital-duzen-2026";
-  const ZONES = [{ name: "Sessiz Salon", from: 1, to: 12 }, { name: "Grup Çalışma Alanı", from: 13, to: 24 }];
+  const ZONES = [{ name: "Sessiz Salon", from: 1, to: 6 }, { name: "Grup Çalışma Alanı", from: 7, to: 12 }];
   const pad = n => String(n).padStart(2, "0");
   function deskCode(id) {
     let h = 0x811c9dc5; const s = CODE_SALT + ":" + id;
@@ -68,7 +68,7 @@
   base.value = params.get("base") || new URL("./", location.href).href;
 
   function build() {
-    const n = Math.max(1, Math.min(99, parseInt(document.getElementById("count").value, 10) || 24));
+    const n = Math.max(1, Math.min(99, parseInt(document.getElementById("count").value, 10) || 12));
     let url = base.value.trim(); if (!/\/$|\.html$/.test(url)) url += "/";
     const out = [];
     for (let i = 1; i <= n; i++) {
