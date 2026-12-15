@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Düzen · Masa QR Etiketleri</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { --brand: #0f766e; --ink: #0f1f1c; --muted: #5b6b68; --line: #dfe7e5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: #f3f6f5; }
+  .controls { max-width: 900px; margin: 0 auto; padding: 24px 18px; }
+  .controls h1 { margin: 0 0 6px; font-size: 28px; }
+  .controls p { color: var(--muted); margin: 0 0 16px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+  input { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+  #base { width: min(520px, 100%); }
+  button { font: inherit; font-weight: 600; border: 0; background: var(--brand); color: #fff; padding: 11px 18px; border-radius: 10px; cursor: pointer; }
+  .sheet { max-width: 210mm; margin: 0 auto 40px; background: #fff; padding: 10mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .label { border: 1.5px dashed #9fb3ae; border-radius: 4mm; padding: 4mm; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+  .label .top { display: flex; align-items: center; justify-content: center; gap: 2mm; font-weight: 700; color: var(--brand); font-size: 10pt; }
+  .label .top svg { width: 5mm; height: 5mm; }
+  .label .id { font-size: 24pt; font-weight: 800; margin: 1mm 0 0; letter-spacing: -.02em; }
+  .label .zone { font-size: 8pt; color: var(--muted); }
+  .label .qr { width: 38mm; height: 38mm; margin: 2mm auto; }
+  .label .qr svg { width: 100%; height: 100%; display: block; }
+  .label .code { font-size: 9pt; color: var(--muted); }
+  .label .code b { font-size: 13pt; color: var(--ink); letter-spacing: .2em; }
+  .label .how { font-size: 7.5pt; color: var(--muted); margin-top: 1.5mm; line-height: 1.3; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; }
+    .controls { display: none; }
+    .sheet { margin: 0; max-width: none; width: 210mm; }
+  }
+</style>
+</head>
+<body>
+<div class="controls">
+  <h1>Masa QR etiketleri</h1>
+  <p>Her etiket, uygulamanın yayın adresine <code>?desk=M-01</code> eklenmiş bağlantıyı taşır. Kamera kullanamayan öğrenciler için altta 4 haneli masa kodu yer alır. PVC etikete ya da A4 yapışkanlı kâğıda basabilirsin.</p>
+  <div class="row">
+    <label>Uygulama adresi<input id="base"></label>
+    <label>Masa sayısı<input id="count" type="number" min="1" max="99" value="24" style="width:90px"></label>
+    <button id="go">Etiketleri oluştur</button>
+    <button id="print" onclick="window.print()">Yazdır</button>
+  </div>
+</div>
+<div class="sheet" id="sheet"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script>
+  // index.html içindeki CONFIG ile aynı olmalıdır.
+  const CODE_SALT = "dijital-duzen-2026";
+  const ZONES = [{ name: "Sessiz Salon", from: 1, to: 12 }, { name: "Grup Çalışma Alanı", from: 13, to: 24 }];
+  const pad = n => String(n).padStart(2, "0");
+  function deskCode(id) {
+    let h = 0x811c9dc5; const s = CODE_SALT + ":" + id;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return String(1000 + (h % 9000));
+  }
+  const zoneOf = n => (ZONES.find(z => n >= z.from && n <= z.to) || { name: "Çalışma masası" }).name;
+  const book = '<svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5.3 8.3 4.5 5 4.5v13c3.3 0 5.5.8 7 2 1.5-1.2 3.7-2 7-2v-13c-3.3 0-5.5.8-7 2z"/><path d="M12 6.5v13"/></svg>';
+
+  const params = new URLSearchParams(location.search);
+  const base = document.getElementById("base");
+  base.value = params.get("base") || new URL("./", location.href).href;
+
+  function build() {
+    const n = Math.max(1, Math.min(99, parseInt(document.getElementById("count").value, 10) || 24));
+    let url = base.value.trim(); if (!/\/$|\.html$/.test(url)) url += "/";
+    const out = [];
+    for (let i = 1; i <= n; i++) {
+      const id = "M-" + pad(i);
+      const link = url + "?desk=" + id;
+      const qr = qrcode(0, "M"); qr.addData(link); qr.make();
+      out.push(`<div class="label">
+        <div class="top">${book} Dijital Düzen</div>
+        <div class="id">${id}</div>
+        <div class="zone">${zoneOf(i)}</div>
+        <div class="qr">${qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>
+        <div class="code">Masa kodu: <b>${deskCode(id)}</b></div>
+        <div class="how">Telefon kameranla okut, oturumunu başlat. Molada 15 dk içinde dönmezsen masa boşalır.</div>
+      </div>`);
+    }
+    document.getElementById("sheet").innerHTML = out.join("");
+  }
+  document.getElementById("go").onclick = build;
+  build();
+</script>
+</body>
+</html>
