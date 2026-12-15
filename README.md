@@ -62,6 +62,7 @@ python3 -m http.server 8000
 | Belge | İçerik |
 | --- | --- |
 | [Prototip planı (Ödev1001)](docs/prototip-plani.md) · [PDF](docs/pdf/DijitalDuzen_Odev1001.pdf) | Ödevin 8 adımı: özet, prototip tipi, BOM, teknik plan, test planı, görseller, Gantt, iterasyon planı |
+| [Prototip raporu](docs/prototip-raporu.md) · [PDF](docs/pdf/DijitalDuzen_Prototip_Raporu.pdf) | Ekran ekran prototip tanıtımı: her ekranın işlevi ve karşıladığı ihtiyaç, wireframe ve sistem diyagramı açıklamaları, gereksinim izlenebilirlik tablosu, geliştirici testleri, sınırlılıklar |
 | [Araştırma raporu ve yöntem planı](docs/arastirma-raporu.md) · [PDF](docs/pdf/DijitalDuzen_Arastirma_Raporu.pdf) | Araştırmanın şu anki aşaması, araştırma soruları, DBR yöntem planı, veri toplama ve analiz, sunum akışı |
 | [TÜBİTAK 2209-A araştırma önerisi taslağı](docs/tubitak-2209a-arastirma-onerisi.md) · [PDF](docs/pdf/DijitalDuzen_TUBITAK_2209A_Taslak.pdf) | Özet, özgün değer, yöntem, iş-zaman çizelgesi, risk yönetimi, yaygın etki, bütçe |
 | [6 haftalık çalışma planı](docs/alti-haftalik-calisma-plani.md) | Çarşamba başlangıçlı haftalık görev tablosu ve Gantt şeması |
