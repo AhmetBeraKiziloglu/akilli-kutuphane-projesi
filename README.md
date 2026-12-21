@@ -149,11 +149,11 @@ Ankara Üniversitesi Etik Kurulu'na sunulacak doldurulmuş belgeler. İletişim 
 
 ### 13. Dijital Düzen 2.0 prototipi
 
-Benzer uygulamalar listesinden Dijital Düzen'e en çok benzeyen sistemler (Samsun KOHA pilotu, BEUN Cep Kütüphanem, Shenzhen Ü., LibCal Seats, Chope@NUS, Affluences) seçildi ve 12 yeni özellik eklendi: 15 dakikalık “yoldayım” ayırması, günlük 6 kısa + 2 uzun mola hakkı, 5 dk tolerans, boş görünen masayı bildirme, adil kullanım puanı, konum doğrulama, tercihe göre masa önerisi, favoriler, süre uzatma, yoğunluk tahmini ve giriş tabelası. Her özelliğin hangi sistemden alındığı belgede ve uygulamanın Kaynaklar sekmesinde yazılı. 1.2 sürümü `v1/` altında olduğu gibi duruyor.
+Benzer uygulamalar listesinden Dijital Düzen'e en çok benzeyen sistemler (Samsun KOHA pilotu, BEUN Cep Kütüphanem, Shenzhen Ü., LibCal Seats, Chope@NUS, Affluences) seçildi ve 12 yeni özellik eklendi: 15 dakikalık “yoldayım” ayırması, günlük 6 kısa + 2 uzun mola hakkı, 5 dk tolerans, boş görünen masayı bildirme, adil kullanım puanı, konum doğrulama, tercihe göre masa önerisi, favoriler, süre uzatma, yoğunluk tahmini ve giriş tabelası. Her özelliğin hangi sistemden alındığı tasarım belgesinde ve Kaynaklar PDF'inde yazılı. 1.2 sürümü `v1/` altında olduğu gibi duruyor.
 
 Ana adreste artık 2.0 açılıyor; eski 1.2 sürümü `v1/` altında.
 
-▶️ [Prototipi aç](./) · ⏪ [1.2 sürümü](v1/) · 📄 [Tasarım belgesi](docs/prototip-v2-tasarim.md) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri/v2/)
+▶️ [Prototipi aç](./) · ⏪ [1.2 sürümü](v1/) · 📄 [Tasarım belgesi](docs/prototip-v2-tasarim.md) · 📥 [Kaynaklar PDF](docs/pdf/DijitalDuzen_2_Kaynaklar.pdf) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri/v2/)
 
 ![Dijital Düzen 2.0 salon ekranı](docs/ekran-goruntuleri/v2/01-salon.png)
 

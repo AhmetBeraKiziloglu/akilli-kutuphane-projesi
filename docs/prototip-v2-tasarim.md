@@ -3,7 +3,7 @@
 Bu belge, [Dünyadaki benzer uygulamalar](pdf/DijitalDuzen_Benzer_Uygulamalar.pdf) listesinden Dijital Düzen'e en çok benzeyen sistemleri seçer, 1.2 sürümünde eksik kalan yerleri belirler ve 2.0 prototipine eklenen her özelliğin **hangi sistemden alındığını** gösterir.
 
 - Çalışan prototip: ana [`index.html`](../index.html) (GitHub Pages: `ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/`)
-- Uygulama içinde aynı bilgi: alt menüdeki **Kaynaklar** sekmesi. Her yeni özelliğin yanında, kaynağı gösteren küçük yeşil bir etiket var; dokununca o özelliğin kaynağına gider.
+- Kaynakların bağlantılı tam listesi: [DijitalDuzen_2_Kaynaklar.pdf](pdf/DijitalDuzen_2_Kaynaklar.pdf). (Uygulamadaki Kaynaklar sekmesi kullanıcı isteğiyle kaldırıldı.)
 - 1.2 sürümü `v1/index.html` altında olduğu gibi duruyor; iki sürüm birbirinin verisine dokunmaz.
 
 ## 1. Bize en çok benzeyen sistemler
@@ -51,7 +51,7 @@ Seçim ölçütleri Dijital Düzen'in dört temel özelliğidir: masada QR ile o
 | **Saatlik yoğunluk tahmini** (örnek profil, 10 günlük veriden sonra tamamen gerçek kayıt) | Affluences (yarım saatlik tahmin); BnF ve Melbourne (canlı doluluk) |
 | **Giriş tabelası ekranı** (`#/tabela` veya `?tabela=1`) | Melbourne Ü. Find a seat (girişte dijital tabela); Groningen UB App (doluluk monitörü) |
 
-Bağlantıların tamamı uygulamadaki Kaynaklar sekmesinde ve Benzer Uygulamalar PDF'inde.
+Bağlantıların tamamı [Kaynaklar PDF'inde](pdf/DijitalDuzen_2_Kaynaklar.pdf) ve Benzer Uygulamalar PDF'inde.
 
 ## 4. Bilerek almadıklarımız
 
@@ -66,8 +66,7 @@ Bağlantıların tamamı uygulamadaki Kaynaklar sekmesinde ve Benzer Uygulamalar
 - **Durum renkleri** bağlam dosyasındaki gibi: Boş `#16a34a`, Dolu `#dc2626`, Molada `#d97706`. Yeni “Ayrıldı” durumu çizgili mor (`#4f46e5`): sahibi yolda.
 - **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “12 masanın 7'si şu an boş.”
 - **Yazı tipleri:** başlıklarda Bricolage Grotesque; gövdede düşük görme için tasarlanmış Atkinson Hyperlegible (Braille Institute).
-- **Kaynak etiketleri:** her yeni özelliğin yanında kaynağını gösteren küçük yeşil etiket var.
-- Masaüstünde plan solda, oturum ve öneri paneli sağda; telefonda alt alta. Alt menü: Salon, Masam, Kaynaklar, (gizli) Araştırma, Ayarlar.
+- Masaüstünde plan solda, oturum ve öneri paneli sağda; telefonda alt alta. Alt menü: Salon, Masam, (gizli) Araştırma, Ayarlar.
 
 ## 6. Durum makinesi
 
