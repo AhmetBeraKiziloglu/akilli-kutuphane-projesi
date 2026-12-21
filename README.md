@@ -71,6 +71,7 @@ Her belgenin hem GitHub'da okunabilen hâli hem de PDF'i vardır.
 - [8. Kullanım kılavuzu](#8-kullanım-kılavuzu)
 - [9. Araştırma ve etik protokolü](#9-araştırma-ve-etik-protokolü)
 - [10. Tasarım odaklı düşünme vaka çalışması](#10-tasarım-odaklı-düşünme-vaka-çalışması)
+- [11. Dünyadaki benzer uygulamalar](#11-dünyadaki-benzer-uygulamalar)
 
 ### 1. Prototip planı (Ödev1001)
 
@@ -131,6 +132,12 @@ Uygulamanın mimarisi, `StorageService` veri katmanı, masa durum makinesi, veri
 Projenin çıkış noktası olan BÖZ405 Design Thinking vaka çalışması ve sunumu.
 
 📄 [Belgeyi oku](docs/tasarim-odakli-dusunme-vaka-calismasi.md) · 📥 [Sunum PDF](Akıllı_Kütüphane.pdf)
+
+### 11. Dünyadaki benzer uygulamalar
+
+Kütüphane masa rezervasyonu ve doluluk takibi yapan 100'den fazla sistemin listesi: ticari ürünler (LibCal, Affluences, Waitz vb.), Avrupa, Kuzey Amerika, Asya-Pasifik ve Türkiye'deki kurum sistemleri, akademik prototipler ve açık kaynak projeler. Her biri için ülke/kurum, özellikler, teknoloji ve bağlantı; sonunda Dijital Düzen ile karşılaştırma tablosu.
+
+📥 [PDF](docs/pdf/DijitalDuzen_Benzer_Uygulamalar.pdf)
 
 ## Dosya yapısı
 
