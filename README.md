@@ -153,7 +153,7 @@ Benzer uygulamalar listesinden Dijital Düzen'e en çok benzeyen sistemler (Sams
 
 Ana adreste artık 2.0 açılıyor; eski 1.2 sürümü `v1/` altında.
 
-▶️ [Prototipi aç](./) · ⏪ [1.2 sürümü](v1/) · 📄 [Tasarım belgesi](docs/prototip-v2-tasarim.md) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri/v2/)
+▶️ [Prototipi aç](./) · ⏪ [1.2 sürümü](v1/) · 📄 [Tasarım belgesi](docs/prototip-v2-tasarim.md) · 📥 [Kaynaklar PDF](docs/pdf/DijitalDuzen_2_Kaynaklar.pdf) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri/v2/)
 
 ![Dijital Düzen 2.0 salon ekranı](docs/ekran-goruntuleri/v2/01-salon.png)
 
