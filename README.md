@@ -72,6 +72,7 @@ Her belgenin hem GitHub'da okunabilen hâli hem de PDF'i vardır.
 - [9. Araştırma ve etik protokolü](#9-araştırma-ve-etik-protokolü)
 - [10. Tasarım odaklı düşünme vaka çalışması](#10-tasarım-odaklı-düşünme-vaka-çalışması)
 - [11. Dünyadaki benzer uygulamalar](#11-dünyadaki-benzer-uygulamalar)
+- [12. Etik kurul başvuru belgeleri](#12-etik-kurul-başvuru-belgeleri)
 
 ### 1. Prototip planı (Ödev1001)
 
@@ -138,6 +139,12 @@ Projenin çıkış noktası olan BÖZ405 Design Thinking vaka çalışması ve s
 Kütüphane masa rezervasyonu ve doluluk takibi yapan 100'den fazla sistemin listesi: ticari ürünler (LibCal, Affluences, Waitz vb.), Avrupa, Kuzey Amerika, Asya-Pasifik ve Türkiye'deki kurum sistemleri, akademik prototipler ve açık kaynak projeler. Her biri için ülke/kurum, özellikler, teknoloji ve bağlantı; sonunda Dijital Düzen ile karşılaştırma tablosu.
 
 📥 [PDF](docs/pdf/DijitalDuzen_Benzer_Uygulamalar.pdf)
+
+### 12. Etik kurul başvuru belgeleri
+
+Ankara Üniversitesi Etik Kurulu'na sunulacak doldurulmuş belgeler. İletişim bilgileri, tarih ve imza alanları boş bırakılmıştır; başvuru öncesinde elle doldurulup imzalanacaktır.
+
+📥 [Başvuru formu](docs/pdf/etik-kurul/1_Etik_Kurul_Basvuru_Formu.pdf) · 📥 [Başvuru dilekçesi](docs/pdf/etik-kurul/2_Basvuru_Dilekcesi.pdf) · 📥 [Aydınlatılmış onam formu](docs/pdf/etik-kurul/3_Aydinlatilmis_Onam_Formu.pdf)
 
 ## Dosya yapısı
 
