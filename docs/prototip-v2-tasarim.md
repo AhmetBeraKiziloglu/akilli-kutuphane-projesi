@@ -2,9 +2,9 @@
 
 Bu belge, [Dünyadaki benzer uygulamalar](pdf/DijitalDuzen_Benzer_Uygulamalar.pdf) listesinden Dijital Düzen'e en çok benzeyen sistemleri seçer, 1.2 sürümünde eksik kalan yerleri belirler ve 2.0 prototipine eklenen her özelliğin **hangi sistemden alındığını** gösterir.
 
-- Çalışan prototip: [`v2/index.html`](../v2/index.html) (GitHub Pages açıksa: `/akilli-kutuphane-projesi/v2/`)
+- Çalışan prototip: ana [`index.html`](../index.html) (GitHub Pages: `ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/`)
 - Uygulama içinde aynı bilgi: alt menüdeki **Kaynaklar** sekmesi. Her yeni özelliğin yanında, kaynağı gösteren küçük yeşil bir etiket var; dokununca o özelliğin kaynağına gider.
-- 1.2 sürümü (`index.html`) olduğu gibi duruyor; iki sürüm birbirinin verisine dokunmaz.
+- 1.2 sürümü `v1/index.html` altında olduğu gibi duruyor; iki sürüm birbirinin verisine dokunmaz.
 
 ## 1. Bize en çok benzeyen sistemler
 
@@ -97,12 +97,12 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 
 ## 8. Nasıl denenir
 
-1. `python3 -m http.server 8000` → `http://localhost:8000/v2/?admin=1`
+1. `python3 -m http.server 8000` → `http://localhost:8000/?admin=1`
 2. Ayarlar'dan **Hızlı test modu**nu aç (1 dk = 1 sn; deneme için masa kodları ekranda görünür).
 3. Bir masada **Yoldayım, 15 dk ayır** → kodu gir → **Çalışmaya başla**.
 4. **15 dk mola** al, 15 saniye bekle: tolerans başlar, masa yanıp söner; 5 saniye daha bekle, masa boşalır ve Masam sekmesinde uyarı puanı görünür.
 5. Başka bir dolu masanın sayfasında kodu girip **Masa boş görünüyor** de; sahibi 10 saniyede dönmezse masa boşalır.
-6. Giriş tabelası için: `http://localhost:8000/v2/?tabela=1`.
+6. Giriş tabelası için: `http://localhost:8000/?tabela=1`.
 
 ## Sınırlılıklar
 

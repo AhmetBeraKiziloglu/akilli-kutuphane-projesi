@@ -1,7 +1,7 @@
 /* Dijital Düzen service worker: uygulama kabuğunu çevrimdışı kullanım için önbelleğe alır.
  * Firebase istekleri (farklı alan adı) önbelleğe alınmaz. */
-const CACHE = "dijital-duzen-v1.2.0";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./vendor/qrcode.js"];
+const CACHE = "dijital-duzen-v2.0.0";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./vendor/qrcode.js", "./v1/", "./v1/index.html"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

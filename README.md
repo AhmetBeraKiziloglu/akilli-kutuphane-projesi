@@ -149,17 +149,20 @@ Ankara Üniversitesi Etik Kurulu'na sunulacak doldurulmuş belgeler. İletişim 
 
 ### 13. Dijital Düzen 2.0 prototipi
 
-Benzer uygulamalar listesinden Dijital Düzen'e en çok benzeyen sistemler (Samsun KOHA pilotu, BEUN Cep Kütüphanem, Shenzhen Ü., LibCal Seats, Chope@NUS, Affluences) seçildi ve 12 yeni özellik eklendi: 15 dakikalık “yoldayım” ayırması, günlük 6 kısa + 2 uzun mola hakkı, 5 dk tolerans, boş görünen masayı bildirme, adil kullanım puanı, konum doğrulama, tercihe göre masa önerisi, favoriler, süre uzatma, yoğunluk tahmini ve giriş tabelası. Her özelliğin hangi sistemden alındığı belgede ve uygulamanın Kaynaklar sekmesinde yazılı. 1.2 sürümü değişmedi.
+Benzer uygulamalar listesinden Dijital Düzen'e en çok benzeyen sistemler (Samsun KOHA pilotu, BEUN Cep Kütüphanem, Shenzhen Ü., LibCal Seats, Chope@NUS, Affluences) seçildi ve 12 yeni özellik eklendi: 15 dakikalık “yoldayım” ayırması, günlük 6 kısa + 2 uzun mola hakkı, 5 dk tolerans, boş görünen masayı bildirme, adil kullanım puanı, konum doğrulama, tercihe göre masa önerisi, favoriler, süre uzatma, yoğunluk tahmini ve giriş tabelası. Her özelliğin hangi sistemden alındığı belgede ve uygulamanın Kaynaklar sekmesinde yazılı. 1.2 sürümü `v1/` altında olduğu gibi duruyor.
 
-▶️ [Prototipi aç](v2/) · 📄 [Tasarım belgesi](docs/prototip-v2-tasarim.md) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri/v2/)
+Ana adreste artık 2.0 açılıyor; eski 1.2 sürümü `v1/` altında.
+
+▶️ [Prototipi aç](./) · ⏪ [1.2 sürümü](v1/) · 📄 [Tasarım belgesi](docs/prototip-v2-tasarim.md) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri/v2/)
 
 ![Dijital Düzen 2.0 salon ekranı](docs/ekran-goruntuleri/v2/01-salon.png)
 
 ## Dosya yapısı
 
 ```
-index.html              Uygulamanın tamamı (HTML + CSS + JS, tek dosya)
-v2/index.html           Dijital Düzen 2.0 prototipi (benzer sistemlerden esinlenen yeni tasarım)
+index.html              Dijital Düzen 2.0: uygulamanın tamamı (HTML + CSS + JS, tek dosya)
+v1/index.html           Önceki 1.2 sürümü
+v2/index.html           Eski v2/ bağlantıları için ana adrese yönlendirme
 qr.html                 Yazdırılabilir masa QR etiketleri ve 4 haneli kodlar
 manifest.webmanifest    PWA tanımı
 sw.js                   Çevrimdışı önbellek (service worker)
