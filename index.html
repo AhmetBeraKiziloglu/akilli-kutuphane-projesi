@@ -65,10 +65,6 @@
   .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
   .d-bos { background: var(--bos); } .d-dolu { background: var(--dolu); } .d-molada { background: var(--mola); } .d-ayrildi { background: var(--ayr); }
 
-  /* Kaynak etiketi: her yeni özelliğin hangi sistemden geldiğini gösterir */
-  .src { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--brand-deep); background: var(--brand-tint); border-radius: 99px; padding: 2px 9px 2px 7px; text-decoration: none; white-space: nowrap; vertical-align: middle; }
-  .src::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
-  .src:hover { background: #c6e1db; }
 
   /* Tahmin şeridi */
   .forecast { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px 12px; }
@@ -278,7 +274,6 @@
 <nav class="tabs" aria-label="Ana menü">
   <button class="tab" data-route="salon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M12 10v10"/></svg>Salon</button>
   <button class="tab" data-route="benim"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Masam</button>
-  <button class="tab" data-route="kaynaklar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Kaynaklar</button>
   <button class="tab" data-route="arastirma" id="tab-arastirma" hidden><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V7M16 16v-8"/></svg>Araştırma</button>
   <button class="tab" data-route="ayarlar" id="tab-ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
 </nav>
@@ -291,8 +286,8 @@
 <script>
 /* =====================================================================
  * Dijital Düzen 2.0 · Benzer sistemlerden esinlenen yeni prototip
- * v1.2'nin (v1/index.html) üzerine; her yeni özelliğin hangi dünya
- * örneğinden alındığı FEATURES dizisinde ve arayüzde yazılıdır.
+ * v1.2'nin (v1/index.html) üzerine. Her yeni özelliğin hangi dünya
+ * örneğinden alındığı docs/pdf/DijitalDuzen_2_Kaynaklar.pdf belgesinde.
  * Kişisel veri toplanmaz: her cihaz ANON-XXXXXX kimliği alır.
  * ===================================================================== */
 
@@ -333,111 +328,6 @@ const CONFIG = {
 };
 const VERSION = "2.0.0";
 if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONFIG);
-
-/* ---------------------------------------------------------------------
- * 2) ÖZELLİKLER VE KAYNAKLARI
- *    Arayüzdeki her "kaynak" etiketi buradaki bir kayda bağlanır.
- * ------------------------------------------------------------------- */
-const FEATURES = [
-  { id: "yoldayim", title: "Yoldayım: 15 dakikalık ön ayırma ve QR ile check-in",
-    what: "Listeden seçilen masa hemen dolmaz; 15 dakikalığına mor renkle ayrılır. Masaya gelince QR okutulur ya da 4 haneli kod girilir. 15 dakikada gelinmezse ayırma kendiliğinden düşer. Masada QR okutan öğrenci ise doğrudan oturum başlatır.",
-    why: "v1.2'de listeden dokunmak masayı 3 saatliğine dolduruyordu; öğrenci masaya hiç gitmeden yer tutabiliyordu.",
-    from: [
-      { name: "LibCal Seats", where: "Springshare, ABD (ULiège, SMU, UNSW…)", detail: "Check-in yapılmazsa rezervasyon otomatik iptal", url: "https://springshare.com/uses/space-bookings.html" },
-      { name: "Chope@NUS", where: "Ulusal Singapur Üniversitesi", detail: "15 dk içinde masadaki QR okutulmazsa iptal", url: "https://nus.edu.sg/nuslibraries/spaces/a-better-way-to-chope-library-seats" },
-      { name: "Cep Kütüphanem", where: "Zonguldak Bülent Ecevit Ü.", detail: "15–25 dk içinde QR okutulmazsa iptal", url: "https://webkutuphane.beun.edu.tr/sikca-sorulan-sorular.html" },
-      { name: "Akıllı Kütüphane sunumu", where: "Bu reponun ilk tasarımı", detail: "“15 dk yoldayım” sarı masa fikri", url: "Akıllı_Kütüphane.pdf" }
-    ] },
-  { id: "mola-haklari", title: "Günlük mola hakları: 6 kısa, 2 uzun mola",
-    what: "Tek tip 15 dakikalık mola yerine her gün 6 kez 15 dakikalık kısa mola ve 2 kez 60 dakikalık uzun mola hakkı var. Kalan haklar ekranda sayılır. Öğle saatlerinde uzun mola “yemek molası” olarak önerilir.",
-    why: "Öğle yemeği 15 dakikaya sığmıyor; öğrenci ya masayı kaybediyor ya da oturumu bitirip yeniden yer arıyordu.",
-    from: [
-      { name: "KOHA masa rezervasyonu (pilot)", where: "Samsun Gazi İl Halk Kütüphanesi, KTB", detail: "6 adet 15 dk kısa, 2 adet 1 saatlik uzun mola", url: "https://www.haberkenti.com/samsun-gazi-il-halk-kutuphanesinde-koha-ile-masa-rezervasyonu-basladi" },
-      { name: "WeChat Seat Selection", where: "Shenzhen Üniversitesi, Çin", detail: "Geçici ayrılma 30 dk, yemek saatinde 1 saat", url: "https://www.lib.szu.edu.cn/en/space-and-facilities/seat" },
-      { name: "Koltuk rezervasyon sistemi", where: "Northwestern Polytechnical U., Çin", detail: "Geçici ayrılma 30 dk, yemekte 120 dk", url: "https://library.nwpu.edu.cn/tushuguanzuoweiyuyuexitongshiyongshuoming20250418.pdf" }
-    ] },
-  { id: "tolerans", title: "Mola bitince 5 dakika tolerans",
-    what: "Mola süresi dolunca masa hemen boşalmaz: bildirim gelir, masa planda yanıp söner ve 5 dakika daha beklenir. Bu sürede de dönülmezse masa boşalır ve bir uyarı puanı yazılır.",
-    why: "Asansörde, sırada birkaç dakika geciken öğrencinin masasını kaybetmesi adalet algısını zedeliyordu.",
-    from: [
-      { name: "KOHA masa rezervasyonu (pilot)", where: "Samsun Gazi İl Halk Kütüphanesi, KTB", detail: "Mola bitince bildirim ve 5 dk tolerans", url: "https://www.haberexpres.com.tr/foto-galeri/samsunda-koha-donemi-kutuphanelerde-masa-kapma-sorunu-tarihe-karisiyor" }
-    ] },
-  { id: "bildir", title: "Boş görünen masayı bildir",
-    what: "Planda dolu görünen ama başında kimse olmayan masanın yanına gelen öğrenci, QR okutup “Masa boş görünüyor” diyebilir. Masanın sahibine bildirim gider; 10 dakika içinde masaya dönüp kodu girerse oturumu sürer, dönmezse masa boşalır.",
-    why: "Hayalet rezervasyonu sensör olmadan yakalamanın tek yolu salondaki öğrencinin gözü.",
-    from: [
-      { name: "WeChat Seat Selection", where: "Shenzhen Üniversitesi, Çin", detail: "Boş görünen masayı başka öğrenci “denetle” der; sahibi 30 dk içinde dönmezse ihlal", url: "https://www.lib.szu.edu.cn/en/space-and-facilities/seat" }
-    ] },
-  { id: "adil-kullanim", title: "Adil kullanım puanı",
-    what: "Ayırıp gelmemek, mola ve toleransı aşmak ya da bildirime yanıt vermemek bir uyarı puanı yazar. 30 gün içinde 3 puan biriken anonim kimlik 7 gün boyunca ön ayırma yapamaz; masada QR okutarak oturum açmaya devam edebilir.",
-    why: "Kural herkese eşit işlerse adalet algısı (Öz-Belirleme Kuramı) güçlenir. Ceza, yalnızca kötüye kullanılan özelliği kapatır.",
-    from: [
-      { name: "WeChat Seat Selection", where: "Shenzhen Üniversitesi, Çin", detail: "3 ihlalde 7 gün yasak", url: "https://www.lib.szu.edu.cn/en/space-and-facilities/seat" },
-      { name: "Cep Kütüphanem", where: "Zonguldak Bülent Ecevit Ü.", detail: "Kural ihlalinde 7 gün askı", url: "https://webkutuphane.beun.edu.tr/sikca-sorulan-sorular.html" },
-      { name: "Koltuk yönetim sistemi", where: "East China Normal University", detail: "5 ihlalde 3 gün yasak", url: "https://lib.ecnu.edu.cn/zwglxtyygz/list.htm" }
-    ] },
-  { id: "konum", title: "Konum doğrulamalı check-in (isteğe bağlı)",
-    what: "Araştırmacı açarsa, QR ile oturum başlatırken telefonun kütüphaneye 200 metreden yakın olduğu kontrol edilir. Konum yalnızca o an karşılaştırılır, kaydedilmez.",
-    why: "QR etiketinin fotoğrafını çekip evden okutmak mümkün. ULiège anketinde öğrencilerin %74,1'i ayırdığı yerde başkasını bulduğunu söylemiş.",
-    from: [
-      { name: "LibCal Seats", where: "Springshare, 2024'ten beri", detail: "Coğrafi konum doğrulamalı check-in", url: "https://blog.springshare.com/2020/07/13/libcal-seats-is-just-around-the-corner" },
-      { name: "Seat reservation", where: "Singapore Management University", detail: "Check-in için konum izni zorunlu", url: "https://library.smu.edu.sg/news/your-seat-reserved" },
-      { name: "QR + konum sistemi", where: "Málaga Üniversitesi, İspanya", detail: "QR ve telefon konumu birlikte", url: "https://casadomo.com/2023/04/13/universidad-malaga-patenta-sistema-gestion-ocupacion-espacios-basado-codigos-qr" }
-    ] },
-  { id: "tercih", title: "Tercihe göre masa bul ve öner",
-    what: "Masaların prizli, pencere kenarı, masa lambalı ya da erişilebilir olduğu planda simgeyle görünür. Bu özelliklere göre süzülebilir; “Bana masa öner” tercihlerine ve favorilerine en uygun boş masayı planda işaretler.",
-    why: "Boş masa aramanın yarattığı harici bilişsel yükü (Sweller, 2020) azaltır: öğrenci tek tek bakmak yerine doğrudan uygun masaya gider.",
-    from: [
-      { name: "Spacefinder", where: "Cambridge Üniversitesi (Leeds'te de)", detail: "Gürültü, ışık, priz gibi tercihlere göre çalışma yeri önerir", url: "https://spacefinder.lib.cam.ac.uk/" }
-    ] },
-  { id: "erisilebilir", title: "Erişilebilir masa işareti",
-    what: "Girişe yakın, tekerlekli sandalyeye uygun masalar planda işaretli. Masa detayında “öncelik erişim ihtiyacı olan öğrencide” notu çıkar.",
-    why: "Pilot salonda engelli öğrencilerin masaya erişimi ayrıca düşünülmemişti.",
-    from: [
-      { name: "yoU@B PRO", where: "Bocconi Üniversitesi, İtalya", detail: "Engelli öğrencilere ayrılmış ve öncelikli masalar", url: "https://www.unibocconi.it/it/studenti-iscritti/biblioteca-archivi/news/nuovi-reserved-seats" }
-    ] },
-  { id: "favori", title: "Favori masalar (en fazla 3)",
-    what: "Sık kullanılan 3 masa yıldızlanır; ana ekranda durumları ve “Bana masa öner” sıralaması bunlara göre gelir.",
-    why: "Çoğu öğrenci hep aynı köşeyi tercih ediyor; her seferinde planı taramasına gerek yok.",
-    from: [
-      { name: "Mobile seat allocation", where: "Dong-A Üniversitesi, Güney Kore", detail: "3 favori koltuk", url: "https://library.donga.ac.kr/en/libaray-services/mobile-service/mobile-seat-allocation/" }
-    ] },
-  { id: "uzatma", title: "Süre uzatma ve günlük 6 saat sınırı",
-    what: "Oturumun son 30 dakikasında bir kez +1 saat uzatılabilir. Bir anonim kimlik günde toplam en fazla 6 saat masa kullanabilir; oturum süresi kalan günlük hakka göre kısalır.",
-    why: "Uzun çalışan öğrenci 3 saat dolunca masayı kaybetmesin, ama kimse bütün günü tek başına tutamasın.",
-    from: [
-      { name: "Clicker", where: "Güney Kore halk kütüphaneleri", detail: "Uygulamadan süre uzatma ve iade", url: "https://www.bsbukgu.go.kr/images/library/hmlib/Clicker.pdf" },
-      { name: "Mobile seat allocation", where: "Dong-A Üniversitesi, Güney Kore", detail: "Süre uzatma", url: "https://library.donga.ac.kr/en/libaray-services/mobile-service/mobile-seat-allocation/" },
-      { name: "Chope@NUS ve SMU", where: "Singapur", detail: "Günde en fazla 6 saat", url: "https://nus.edu.sg/nuslibraries/spaces/a-better-way-to-chope-library-seats" },
-      { name: "Akıllı Kütüphane sunumu", where: "Bu reponun ilk tasarımı", detail: "“+1 saat uzat” düğmesi", url: "Akıllı_Kütüphane.pdf" }
-    ] },
-  { id: "tahmin", title: "Saatlik yoğunluk tahmini",
-    what: "Ana ekranda 08:00–22:00 arası her saatin ne kadar dolu olduğu çubuklarla gösterilir. Başlangıçta örnek bir profil kullanılır; oturum kayıtları biriktikçe tahmin gerçek veriye kayar.",
-    why: "Öğrenci kütüphaneye gelmeden önce ne zaman yer bulacağını bilirse boşuna gelip dönmez.",
-    from: [
-      { name: "Affluences", where: "Fransa (BnF, ULB, Bologna…)", detail: "Anlık doluluk oranı ve yarım saatlik tahmin", url: "https://affluences.com/en/faq" },
-      { name: "Find a seat / BnF", where: "Melbourne Ü., Fransa Ulusal Kütüphanesi", detail: "Kat başına canlı doluluk", url: "https://bnf.fr/en/find-seat-bnf" }
-    ] },
-  { id: "tabela", title: "Giriş tabelası ekranı",
-    what: "Kütüphane girişindeki bir ekranda (eski bir tablet ya da monitör yeterli) bölge bölge boş masa sayısı, renkli masa şeridi ve uygulamaya giden QR gösterilir. Adres: tabela modu.",
-    why: "Telefonunu açmayan öğrenci de kapıdan girer girmez nereye gideceğini görür. Ek donanım yerine mevcut ekran kullanılır.",
-    from: [
-      { name: "Find a seat", where: "Melbourne Üniversitesi, Avustralya", detail: "Girişte dijital tabela, kat başına kişi sayısı", url: "https://library.unimelb.edu.au/services/find-a-seat" },
-      { name: "UB App", where: "Groningen Üniversitesi, Hollanda", detail: "Canlı doluluk monitörü", url: "https://www.rug.nl/library/study-work/ub-app/faq?lang=en" }
-    ] }
-];
-const FEAT = Object.fromEntries(FEATURES.map(f => [f.id, f]));
-const srcTag = id => { const f = FEAT[id]; if (!f) return ""; return `<a class="src" href="#/kaynaklar/${id}" title="Bu özellik nereden geldi?">${esc(f.from[0].name)}${f.from.length > 1 ? " +" + (f.from.length - 1) : ""}</a>`; };
-
-/* Dijital Düzen'e en çok benzeyen sistemler (Benzer Uygulamalar listesinden) */
-const SIMILAR = [
-  { name: "Samsun Gazi İl Halk Kütüphanesi · KOHA pilotu", why: "Türkiye'de en yakın örnek: masada QR, tanımlı mola hakları, donanım yok. Mola hakları ve tolerans buradan alındı.", qr: "Evet", mola: "6×15 dk + 2×60 dk", auto: "Bildirim + 5 dk tolerans", hw: "Yok" },
-  { name: "Zonguldak BEUN · Cep Kütüphanem", why: "Ön ayırma, 15–25 dk check-in, toplam 90 dk mola ve 7 gün askı. Yoldayım akışı ve adil kullanım buradan.", qr: "Turnikede", mola: "Toplam 90 dk", auto: "Evet", hw: "Turnike, mola cihazı" },
-  { name: "Shenzhen Üniversitesi · WeChat Seat Selection", why: "Masada QR, yemek saatinde uzayan mola ve öğrencinin boş masayı denetlemesi. Bildir düğmesi buradan.", qr: "Evet", mola: "30 dk, yemekte 60 dk", auto: "İhlal puanı", hw: "Giriş ekranı" },
-  { name: "LibCal Seats (ULiège, SMU, UNSW)", why: "Dünyada en yaygın ürün: QR check-in, gelinmezse iptal, konum doğrulama.", qr: "Evet", mola: "Yok", auto: "15–30 dk'da iptal", hw: "Yok" },
-  { name: "Chope@NUS", why: "15 dk QR check-in ve günlük 6 saat sınırı.", qr: "Evet", mola: "Yok", auto: "15 dk'da iptal", hw: "Yok" },
-  { name: "Affluences", why: "Yoğunluk tahmini ve doluluk oranı gösterimi.", qr: "Evet", mola: "Yok", auto: "Yaklaşık 20 dk", hw: "Doluluk için sensör" }
-];
 
 /* ---------------------------------------------------------------------
  * 3) YARDIMCILAR
@@ -832,7 +722,7 @@ function forecastStrip() {
   const all = store.get("desks"); const now = Date.now();
   const busy = DESKS.filter(id => statusOf(all[id], now) !== "bos").length;
   return `<section class="forecast" aria-label="Saatlik yoğunluk tahmini">
-    <div class="fc-head"><h3>Bugün ne kadar dolu?</h3>${srcTag("tahmin")}</div>
+    <div class="fc-head"><h3>Bugün ne kadar dolu?</h3></div>
     <p class="small muted" style="margin:4px 0 0">Şu an ${DESKS.length} masadan ${busy} tanesi kullanımda. Genelde en yoğun saat ${pad(f.hours[peakI])}:00.</p>
     <div class="fc-bars" role="img" aria-label="Saatlere göre tahmini doluluk">${f.vals.map((v, i) => `<i class="${f.hours[i] === h ? "now" : f.hours[i] < h ? "past" : ""}" style="height:${Math.max(4, v * 100)}%" title="${pad(f.hours[i])}:00 · %${Math.round(v * 100)}"></i>`).join("")}</div>
     <div class="fc-axis" aria-hidden="true">${f.hours.map(x => `<span>${x % 2 === 0 ? x : ""}</span>`).join("")}</div>
@@ -844,7 +734,7 @@ function sessionPanel(id, compact) {
   const d = store.get("desks")[id]; const now = Date.now(); const s = statusOf(d, now); const u = userOf();
   if (s === "ayrildi") {
     const pct = (d.holdEnd - now) / (d.holdEnd - d.holdStart) * 100;
-    return `<section class="panel session st-ayrildi"><h3>${id} senin için ayrıldı ${srcTag("yoldayim")}</h3>
+    return `<section class="panel session st-ayrildi"><h3>${id} senin için ayrıldı</h3>
       <div class="clock" data-tick="${id}">${fmtMS(d.holdEnd - now)}</div><div class="bar a"><i data-prog="${id}" style="width:${pct}%"></i></div>
       <p class="small">Masaya gelince QR'ı okut ya da etiketin altındaki 4 haneli kodu gir. Süre dolarsa ayırma düşer ve bir uyarı puanı yazılır.</p>
       ${codeEntry(id, "checkin")}
@@ -857,15 +747,15 @@ function sessionPanel(id, compact) {
     const meal = isMealTime();
     return `<section class="panel session"><h3>${id} · çalışıyorsun</h3>
       <div class="clock" data-tick="${id}">${fmtClock(left)}</div><div class="bar"><i data-prog="${id}" style="width:${pct}%"></i></div>
-      ${d.report ? `<div class="box bad"><b>Masan boş görünüyor diye bildirildi.</b> <span data-rep="${id}">${fmtMS(d.report.deadline - now)}</span> içinde masaya dönüp kodu gir, yoksa masa boşalır. ${srcTag("bildir")}</div>${codeEntry(id, "presence")}${atDesk(id) ? `<button class="btn b-primary b-block" data-act="presence" data-id="${id}">Buradayım</button>` : ""}` : ""}
+      ${d.report ? `<div class="box bad"><b>Masan boş görünüyor diye bildirildi.</b> <span data-rep="${id}">${fmtMS(d.report.deadline - now)}</span> içinde masaya dönüp kodu gir, yoksa masa boşalır.</div>${codeEntry(id, "presence")}${atDesk(id) ? `<button class="btn b-primary b-block" data-act="presence" data-id="${id}">Buradayım</button>` : ""}` : ""}
       <div class="two" style="margin-top:6px">
         <button class="btn b-warn" data-act="break" data-type="kisa" data-id="${id}" ${u.kisa >= CONFIG.shortBreak.perDay ? "disabled" : ""}>${CONFIG.shortBreak.minutes} dk mola</button>
         <button class="btn b-warn" data-act="break" data-type="uzun" data-id="${id}" ${u.uzun >= CONFIG.longBreak.perDay ? "disabled" : ""}>${meal ? "Yemek molası" : CONFIG.longBreak.minutes + " dk mola"}</button>
       </div>
-      <p class="small muted" style="margin:6px 0 0">Kalan haklar: ${CONFIG.shortBreak.perDay - u.kisa} kısa, ${CONFIG.longBreak.perDay - u.uzun} uzun ${srcTag("mola-haklari")}</p>
+      <p class="small muted" style="margin:6px 0 0">Kalan haklar: ${CONFIG.shortBreak.perDay - u.kisa} kısa, ${CONFIG.longBreak.perDay - u.uzun} uzun</p>
       <div class="stack">
         <button class="btn b-soft" data-act="extend" data-id="${id}" ${canExt ? "" : "disabled"}>+1 saat uzat</button>
-        <p class="small muted" style="margin:-2px 0 0">${d.extended ? "Bu oturumu zaten uzattın." : canExt ? "Bir kez uzatabilirsin." : "Son 30 dakikada bir kez uzatabilirsin."} ${srcTag("uzatma")}</p>
+        <p class="small muted" style="margin:-2px 0 0">${d.extended ? "Bu oturumu zaten uzattın." : canExt ? "Bir kez uzatabilirsin." : "Son 30 dakikada bir kez uzatabilirsin."}</p>
         <button class="btn b-danger" data-act="end" data-id="${id}">Süreyi bitir ve masadan ayrıl</button>
       </div></section>`;
   }
@@ -874,7 +764,7 @@ function sessionPanel(id, compact) {
     const pct = g ? left / d.graceMs * 100 : left / (d.breakEnd - d.breakStart) * 100;
     return `<section class="panel session st-molada"><h3>${id} · ${d.breakType === "uzun" ? "uzun moladasın" : "moladasın"}</h3>
       <div class="clock" data-tick="${id}" style="color:var(--mola)">${fmtMS(left)}</div><div class="bar m"><i data-prog="${id}" style="width:${pct}%"></i></div>
-      ${g ? `<div class="box bad"><b>Molan bitti.</b> Tolerans süresindesin: dönmezsen masa boşalır ve uyarı puanı yazılır. ${srcTag("tolerans")}</div>` : `<div class="box warn">Mola bitince ${CONFIG.graceMinutes} dakika tolerans var. Sonra masa boşalır.</div>`}
+      ${g ? `<div class="box bad"><b>Molan bitti.</b> Tolerans süresindesin: dönmezsen masa boşalır ve uyarı puanı yazılır.</div>` : `<div class="box warn">Mola bitince ${CONFIG.graceMinutes} dakika tolerans var. Sonra masa boşalır.</div>`}
       <div class="stack"><button class="btn b-primary" data-act="resume" data-id="${id}">Moladan döndüm</button><button class="btn b-danger" data-act="end" data-id="${id}">Süreyi bitir ve masadan ayrıl</button></div></section>`;
   }
   return "";
@@ -906,18 +796,18 @@ function viewSalon() {
       ${plan(st, shown, now)}
       <div class="filters" role="group" aria-label="Durum">${chip("data-filter", "tumu", "Tümü", ui.filter === "tumu")}${chip("data-filter", "bos", "Boş", ui.filter === "bos")}${chip("data-filter", "ayrildi", "Ayrıldı", ui.filter === "ayrildi")}${chip("data-filter", "dolu", "Dolu", ui.filter === "dolu")}${chip("data-filter", "molada", "Molada", ui.filter === "molada")}</div>
       <div class="filters" role="group" aria-label="Bölge">${chip("data-zone", "tumu", "Tüm bölgeler", ui.zone === "tumu")}${CONFIG.zones.map(z => chip("data-zone", z.id, z.name, ui.zone === z.id)).join("")}</div>
-      <div class="filters" role="group" aria-label="Masa özellikleri">${Object.entries(ATTR).map(([k, a]) => chip("data-pref", k, a.t, settings.prefs.includes(k), a.i)).join("")} ${srcTag("tercih")}</div>
+      <div class="filters" role="group" aria-label="Masa özellikleri">${Object.entries(ATTR).map(([k, a]) => chip("data-pref", k, a.t, settings.prefs.includes(k), a.i)).join("")}</div>
       <label class="search"><span class="sr-only">Masa kodu ara</span>${ICON.search}<input id="q" inputmode="search" placeholder="Masa kodu ara (ör. M-05)" value="${esc(ui.q)}" autocomplete="off"></label>
       <p class="small muted" style="margin-top:8px">${shown.length} masa gösteriliyor.</p>
     </div>
     <aside class="side">
-      ${mine ? sessionPanel(mine) : `<section class="panel"><h3>Bana masa öner ${srcTag("tercih")}</h3>
+      ${mine ? sessionPanel(mine) : `<section class="panel"><h3>Bana masa öner</h3>
         <p class="small muted">Seçtiğin özelliklere, bölgeye ve favorilerine göre en uygun boş masayı planda yeşil çerçeveyle gösterir.</p>
         <button class="btn b-primary b-block" data-act="recommend">${ICON.spark}<span>Bana masa öner</span></button>
         ${ui.rec ? `<div class="box info">Önerim: <b>${ui.rec}</b> (${esc(zoneOf(ui.rec)?.name)}${CONFIG.desks[ui.rec].length ? ", " + CONFIG.desks[ui.rec].map(a => ATTR[a].t.toLowerCase()).join(", ") : ""}). <button class="linkbtn" data-open="${ui.rec}">Masayı aç</button></div>` : ""}
         ${isBanned() ? `<div class="box bad">Ön ayırma ${fmtDate(userOf().banUntil)} tarihine kadar kapalı. Masada QR okutarak çalışabilirsin.</div>` : ""}
       </section>`}
-      <section class="panel"><h3>Favorilerim ${srcTag("favori")}</h3>
+      <section class="panel"><h3>Favorilerim</h3>
         ${favs.length ? `<div class="favrow">${favs.map(id => { const s = statusOf(all[id], now); return `<button class="favitem" data-open="${id}"><span><b>${id}</b> <span class="small muted">${esc(zoneOf(id)?.name)}</span></span>${pill(s)}</button>`; }).join("")}</div>` : `<p class="small muted">Masa detayında yıldıza dokunarak en fazla ${CONFIG.maxFavorites} masa ekleyebilirsin.</p>`}
       </section>
       <div style="margin-top:14px">${forecastStrip()}</div>
@@ -937,12 +827,12 @@ function viewDesk(id, via) {
     body = `<section class="panel"><h3>Bu masa boş</h3>
       ${other ? `<div class="box warn">Zaten ${other} masasında ayırman ya da oturumun var. Önce onu bitir.</div><div class="stack"><a class="btn b-soft" href="#/masa/${other}">${other} masama git</a></div>` :
       here ? `<p class="small">Masada olduğun doğrulandı. Oturum ${fmtMin(Math.min(CONFIG.sessionMinutes, CONFIG.dailyLimitMinutes - userOf().dakika))} sürer.</p>
-        <button class="btn b-primary b-block" data-act="start" data-id="${id}" data-via="${esc(via || "kod")}">Çalışmaya başla</button>${settings.geo ? `<p class="small muted">Konum doğrulama açık. ${srcTag("konum")}</p>` : ""}` :
+        <button class="btn b-primary b-block" data-act="start" data-id="${id}" data-via="${esc(via || "kod")}">Çalışmaya başla</button>${settings.geo ? `<p class="small muted">Konum doğrulama açık.</p>` : ""}` :
       `<p class="small">Masaya doğru gidiyorsan ${CONFIG.holdMinutes} dakikalığına ayır; vardığında QR'ı okut. Zaten masadaysan kodu gir.</p>
         <button class="btn b-ayr b-block" data-act="reserve" data-id="${id}" ${isBanned() ? "disabled" : ""}>Yoldayım, ${CONFIG.holdMinutes} dk ayır</button>
-        <p class="small muted" style="margin:6px 0 0">${isBanned() ? "Ön ayırma uyarı puanların nedeniyle geçici olarak kapalı. " : ""}${srcTag("yoldayim")}</p>
+        <p class="small muted" style="margin:6px 0 0">${isBanned() ? "Ön ayırma uyarı puanların nedeniyle geçici olarak kapalı. " : ""}</p>
         <h3 style="margin-top:16px">Masadayım</h3>${codeEntry(id, "start")}`}
-      ${attrs.includes("erisilebilir") ? `<div class="box info">Bu masa erişilebilir. Öncelik erişim ihtiyacı olan öğrencidedir. ${srcTag("erisilebilir")}</div>` : ""}
+      ${attrs.includes("erisilebilir") ? `<div class="box info">Bu masa erişilebilir. Öncelik erişim ihtiyacı olan öğrencidedir.</div>` : ""}
     </section>`;
   } else {
     const label = s === "ayrildi" ? "Bu masa ayrıldı; sahibi yolda." : s === "molada" ? "Sahibi molada." : "Bu masa kullanımda.";
@@ -950,7 +840,7 @@ function viewDesk(id, via) {
     body = `<section class="panel"><h3>${label}</h3><div class="clock" data-tick="${id}">${t}</div>
       <p class="small muted">${s === "dolu" ? "Masanın en geç boşalacağı süre." : s === "molada" ? "Mola ve tolerans bitince dönülmezse masa boşalır." : "Sahibi bu sürede QR okutmazsa masa boşalır."}</p>
       ${s === "dolu" ? (d.report ? `<div class="box warn">Bu masa bildirildi. Sahibi <span data-rep="${id}">${fmtMS(d.report.deadline - now)}</span> içinde dönmezse boşalacak.</div>` :
-        `<h3 style="margin-top:14px">Masa boş mu görünüyor? ${srcTag("bildir")}</h3><p class="small muted">Başında kimse yoksa ve eşyalar uzun süredir bekliyorsa bildir. Sahibi ${CONFIG.reportMinutes} dakika içinde dönmezse masa boşalır.</p>
+        `<h3 style="margin-top:14px">Masa boş mu görünüyor?</h3><p class="small muted">Başında kimse yoksa ve eşyalar uzun süredir bekliyorsa bildir. Sahibi ${CONFIG.reportMinutes} dakika içinde dönmezse masa boşalır.</p>
         ${codeEntry(id, "report")}${atDesk(id) ? `<button class="btn b-ink b-block" data-act="report" data-id="${id}">Masa boş görünüyor</button>` : ""}`) : ""}
       <div class="stack"><a class="btn b-soft" href="#/">Boş masalara bak</a></div></section>`;
   }
@@ -978,47 +868,23 @@ function viewMine() {
   return header() + `<h1 style="font-size:40px;font-weight:800;margin:16px 0 4px">Masam</h1><p class="lead">Bugünkü hakların ve oturumun.</p>
   <div class="layout"><div>
     ${mine ? sessionPanel(mine) : `<section class="panel"><h3>Aktif oturumun yok</h3><p class="small muted">Salon planından bir masa seç ya da masadaki QR'ı okut.</p><a class="btn b-primary" href="#/">Salona git</a></section>`}
-    <section class="panel"><h3>Bugünkü mola hakların ${srcTag("mola-haklari")}</h3>
+    <section class="panel"><h3>Bugünkü mola hakların</h3>
       <div class="quota">
         <div class="q"><b>${CONFIG.shortBreak.perDay - u.kisa}</b><span>kısa mola kaldı (${CONFIG.shortBreak.minutes} dk)</span><div class="pips">${Array.from({ length: CONFIG.shortBreak.perDay }, (_, i) => `<i class="${i < u.kisa ? "used" : ""}"></i>`).join("")}</div></div>
         <div class="q"><b>${CONFIG.longBreak.perDay - u.uzun}</b><span>uzun mola kaldı (${CONFIG.longBreak.minutes} dk)</span><div class="pips">${Array.from({ length: CONFIG.longBreak.perDay }, (_, i) => `<i class="${i < u.uzun ? "used" : ""}"></i>`).join("")}</div></div>
       </div>
-      <p class="small muted" style="margin-top:10px">Mola bitince ${CONFIG.graceMinutes} dakika tolerans var. Haklar her gün yenilenir. ${srcTag("tolerans")}</p></section>
-    <section class="panel"><h3>Günlük kullanım ${srcTag("uzatma")}</h3>
+      <p class="small muted" style="margin-top:10px">Mola bitince ${CONFIG.graceMinutes} dakika tolerans var. Haklar her gün yenilenir.</p></section>
+    <section class="panel"><h3>Günlük kullanım</h3>
       <div class="bar"><i style="width:${Math.min(100, u.dakika / CONFIG.dailyLimitMinutes * 100)}%"></i></div>
       <p class="small">Bugün tamamlanan oturumlar: <b>${fmtMin(u.dakika)}</b> / ${CONFIG.dailyLimitMinutes / 60} saat.</p></section>
   </div><aside class="side">
-    <section class="panel"><h3>Adil kullanım ${srcTag("adil-kullanim")}</h3>
+    <section class="panel"><h3>Adil kullanım</h3>
       <div class="strikes" aria-label="${rs.length} uyarı puanı">${Array.from({ length: CONFIG.strikeLimit }, (_, i) => `<i class="${i < rs.length ? "on" : ""}"></i>`).join("")}</div>
       <p class="small">${rs.length ? `Son ${CONFIG.strikeWindowDays} günde ${rs.length} uyarı puanın var.` : "Hiç uyarı puanın yok."} ${CONFIG.strikeLimit} puanda ${CONFIG.banDays} gün ön ayırma yapamazsın.</p>
       ${isBanned(u) ? `<div class="box bad">Ön ayırma ${fmtDate(u.banUntil)} tarihine kadar kapalı.</div>` : ""}
       ${rs.length ? `<ul class="small muted" style="padding-left:18px;margin:8px 0 0">${rs.slice().reverse().map(s => `<li>${fmtDate(s.ts)} · ${esc(s.masa)} · ${STRIKE_TXT[s.tur]}</li>`).join("")}</ul>` : ""}
       <p class="small muted" style="margin-top:10px">Puanlar yalnızca anonim kimliğine (<code>${ME}</code>) bağlıdır.</p></section>
   </aside></div>`;
-}
-
-function viewSources(focus) {
-  return header() + `<h1 style="font-size:40px;font-weight:800;margin:16px 0 6px">Neyi nereden aldık?</h1>
-  <p class="lead">Dijital Düzen 2.0'daki her yeni özellik, dünyadaki benzer kütüphane sistemlerinden birinde denenmiş bir çözüme dayanıyor. Liste, reponun <a href="docs/pdf/DijitalDuzen_Benzer_Uygulamalar.pdf">Benzer Uygulamalar</a> belgesindeki 70'ten fazla sistemden seçildi.</p>
-  <h2>Bize en çok benzeyen sistemler</h2>
-  <p class="muted">Seçim ölçütü: masada QR ile oturum, gelinmezse otomatik boşaltma, tanımlı mola ve az donanım. Dijital Düzen'in dört ölçütünü de karşılayanlar üstte.</p>
-  <ol class="rank" style="padding:0">${SIMILAR.map(s => `<li><b>${esc(s.name)}</b><p class="small" style="margin:4px 0 0">${esc(s.why)}</p></li>`).join("")}</ol>
-  <h2>Karşılaştırma</h2>
-  <div class="tablewrap"><table class="cmp"><thead><tr><th>Sistem</th><th>Masada QR</th><th>Mola</th><th>Gelinmezse / aşılırsa</th><th>Ek donanım</th></tr></thead><tbody>
-    <tr><td><b>Dijital Düzen 1.2</b></td><td>Evet</td><td>15 dk, sınırsız</td><td>Mola dolunca hemen boşalır</td><td>Yok</td></tr>
-    <tr><td><b>Dijital Düzen 2.0</b></td><td>Evet + isteğe bağlı konum</td><td>6×15 dk + 2×60 dk</td><td>15 dk ayırma, 5 dk tolerans, bildirim, uyarı puanı</td><td>Yok (tabela için mevcut bir ekran)</td></tr>
-    ${SIMILAR.map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.qr)}</td><td>${esc(s.mola)}</td><td>${esc(s.auto)}</td><td>${esc(s.hw)}</td></tr>`).join("")}
-  </tbody></table></div>
-  <h2>Yeni özellikler ve kaynakları</h2>
-  <div class="feat-list">${FEATURES.map(f => `<article class="feature" id="f-${f.id}"><h3>${esc(f.title)}</h3><p class="small">${esc(f.what)}</p><p class="small muted"><b>Neden:</b> ${esc(f.why)}</p>
-    <div class="from">${f.from.map(s => `<div><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b></a> <span class="where">(${esc(s.where)})</span><br>${esc(s.detail)}</div>`).join("")}</div></article>`).join("")}</div>
-  <h2>Bilerek almadıklarımız</h2>
-  <ul class="small" style="max-width:70ch">
-    <li><b>Turnike, yüz tanıma, mola çıkış cihazı</b> (NWPU, ECNU, BEUN): donanımsız tasarım ilkesine ve KVKK açısından anonimlik ilkesine aykırı.</li>
-    <li><b>Wi-Fi, termal ya da kamera sensörleri</b> (Waitz, Butlr, VACAN): bütçe 2.545 ₺; doluluğu QR beyanı ve tahminle göstermek yeterli.</li>
-    <li><b>Günler önceden rezervasyon</b> (ULB, Utrecht, Wuhan): 12 masalık salonda boş masa kapatmayı artırır; yalnızca 15 dakikalık “yoldayım” ayırması alındı.</li>
-    <li><b>e-Devlet ya da öğrenci kartıyla giriş</b> (Samsun KOHA, BEUN): etik kurul protokolü kişisel veri toplanmamasını şart koşuyor.</li>
-  </ul>`;
 }
 
 function viewSign() {
@@ -1115,13 +981,12 @@ let toastT; function toast(m, ms = 2800) { const t = $("#toast"); t.textContent 
 
 /* ---------------------------------------------------------------------
  * 10) YÖNLENDİRME VE OLAYLAR
- *   #/  #/masa/M-01  #/sec  #/benim  #/kaynaklar[/özellik]  #/tabela  #/arastirma
+ *   #/  #/masa/M-01  #/sec  #/benim  #/tabela  #/arastirma
  *   ?desk=M-01 (QR etiketi)  ?admin=1  ?tabela=1
  * ------------------------------------------------------------------- */
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
   if (h.startsWith("masa/")) { const [id, q] = h.slice(5).split("?"); return { name: "masa", id: decodeURIComponent(id).toUpperCase(), via: new URLSearchParams(q || "").get("via") }; }
-  if (h.startsWith("kaynaklar")) return { name: "kaynaklar", focus: h.split("/")[1] };
   return { name: ["sec", "benim", "tabela", "arastirma"].includes(h) ? h : "salon" };
 }
 let lastKey = "";
@@ -1132,10 +997,10 @@ function render() {
   document.body.classList.toggle("signage", r.name === "tabela");
   $("#scanfab").hidden = ["sec", "tabela"].includes(r.name) || !!myDesk();
   $("#app").className = r.name === "tabela" ? "" : "wrap";
-  $("#app").innerHTML = r.name === "masa" ? viewDesk(r.id, r.via) : r.name === "sec" ? viewSelect() : r.name === "benim" ? viewMine() : r.name === "kaynaklar" ? viewSources(r.focus) : r.name === "tabela" ? viewSign() : r.name === "arastirma" ? viewResearch() : viewSalon();
+  $("#app").innerHTML = r.name === "masa" ? viewDesk(r.id, r.via) : r.name === "sec" ? viewSelect() : r.name === "benim" ? viewMine() : r.name === "tabela" ? viewSign() : r.name === "arastirma" ? viewResearch() : viewSalon();
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-current", t.dataset.route === (r.name === "masa" || r.name === "sec" ? "salon" : r.name) ? "page" : "false"));
-  const key = r.name + (r.id || "") + (r.focus || "");
-  if (key !== lastKey) { lastKey = key; if (r.focus) { const el = document.getElementById("f-" + r.focus); if (el) { el.scrollIntoView({ block: "start" }); location.replace("#/kaynaklar/" + r.focus); } } else scrollTo(0, 0); }
+  const key = r.name + (r.id || "");
+  if (key !== lastKey) { lastKey = key; scrollTo(0, 0); }
   if (keep && keep.id) { const q = $("#q"); if (q) { q.focus(); q.setSelectionRange(keep.c, keep.c); } }
   if (keep && keep.code) { const i = $(`[data-code-for="${keep.code}"] input`); if (i) { i.value = keep.v; i.focus(); } }
   bind();
@@ -1175,7 +1040,7 @@ async function startScan() {
 function stopScan() { if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; } }
 
 document.addEventListener("click", async e => {
-  const o = e.target.closest("[data-open]"); if (o && !e.target.closest(".src")) { location.hash = "#/masa/" + o.dataset.open; return; }
+  const o = e.target.closest("[data-open]"); if (o) { location.hash = "#/masa/" + o.dataset.open; return; }
   const fl = e.target.closest("[data-filter]"); if (fl) { ui.filter = fl.dataset.filter; return render(); }
   const z = e.target.closest("[data-zone]"); if (z) { ui.zone = z.dataset.zone; ui.rec = null; return render(); }
   const p = e.target.closest("[data-pref]"); if (p) { const k = p.dataset.pref; settings.prefs = settings.prefs.includes(k) ? settings.prefs.filter(x => x !== k) : settings.prefs.concat(k); saveSettings(); ui.rec = null; return render(); }
@@ -1184,7 +1049,7 @@ document.addEventListener("click", async e => {
     else if (settings.favs.length >= CONFIG.maxFavorites) return toast(`En fazla ${CONFIG.maxFavorites} favori masa ekleyebilirsin.`);
     else settings.favs.push(id);
     saveSettings(); return render(); }
-  const tab = e.target.closest(".tab"); if (tab) { if (tab.dataset.route === "ayarlar") return openSettings(); location.hash = { salon: "#/", benim: "#/benim", kaynaklar: "#/kaynaklar", arastirma: "#/arastirma" }[tab.dataset.route]; return; }
+  const tab = e.target.closest(".tab"); if (tab) { if (tab.dataset.route === "ayarlar") return openSettings(); location.hash = { salon: "#/", benim: "#/benim", arastirma: "#/arastirma" }[tab.dataset.route]; return; }
   const a = e.target.closest("[data-act]"); if (!a) return;
   a.disabled = true;
   try {
