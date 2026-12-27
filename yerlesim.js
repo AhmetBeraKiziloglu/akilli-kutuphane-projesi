@@ -16,7 +16,7 @@
  * ===================================================================== */
 window.DD_YERLESIM = {
   tarih: "2026-12-27",
-  kapasite: { normal: 2, yogun: 4 },   // masa başına kişi (kullanıcı bilgisi)
+  kapasite: { normal: 2, yogun: 4 },   // masa başına kişi. Hiçbir masada "normal" sayıda yer kalmayınca sınır "yogun" olur
   bolgeler: [
     { id: "acik", name: "Açık çalışma salonu" },
     { id: "duvar", name: "Duvar kenarı" }
@@ -52,7 +52,7 @@ window.DD_YERLESIM = {
 
   /* Uygulamadan ayrılmayan alanlar: planda görünür, QR ile oturum açılmaz. */
   odalar: ["K1", "K2", "K3", "K4", "K5", "K6"].map((kod, i) => ({ kod, x: 60 + 70 * i, y: 890, w: 70, h: 120 })),
-  odaNotu: "6 oda var. İçi görülen iki odada 1 masa ve 2 sandalye var; diğer dördünün içi henüz görülmedi.",
+  odaNotu: "6 oda var, hepsinin içi aynı: 1 masa ve 2 sandalye. Plandaki yerleri temsilidir.",
   salonlar: [
     { ad: "Salon 1", tahmini: true, bilgi: "En az 6 sandalye görüldü.", x: 1202, y: 330, w: 125, h: 160, masa: [1250, 365, 42, 80],
       sandalye: [[1241, 385], [1241, 420], [1301, 385], [1301, 420], [1271, 356], [1271, 454]], kapi: 1208 },

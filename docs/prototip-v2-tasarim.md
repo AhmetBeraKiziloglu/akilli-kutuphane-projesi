@@ -41,7 +41,7 @@ Seçim ölçütleri Dijital Düzen'in dört temel özelliğidir: masada QR ile o
 | **Yoldayım: 15 dk ön ayırma + QR ile check-in** (yeni “Ayrıldı” durumu, mor) | LibCal Seats; Chope@NUS (15 dk); BEUN Cep Kütüphanem (15–25 dk); reponun ilk sunumundaki “15 dk yoldayım” fikri |
 | **Günlük mola hakları: 6 kısa (15 dk), 2 uzun (60 dk)**; öğle saatinde uzun mola “yemek molası” olarak görünür | Samsun KOHA pilotu (6×15 + 2×60); Shenzhen Ü. (yemekte 1 saat); NWPU (yemekte 120 dk) |
 | **Mola bitince 5 dk tolerans**, masa planda yanıp söner | Samsun KOHA pilotu (bildirim + 5 dk tolerans) |
-| **Boş görünen masayı bildir**: bildiren masada olmalı (QR/kod), sahibi 10 dk içinde kodu girmezse masa boşalır | Shenzhen Ü. “denetle” (sahibi 30 dk içinde dönmezse ihlal) |
+| **Boş görünen masayı bildir**: bildiren masada olmalı (QR/kod), masada çalışanlara sorulur, 10 dk içinde yanıt vermeyenin yeri boşalır | Shenzhen Ü. “denetle” (sahibi 30 dk içinde dönmezse ihlal) |
 | **Adil kullanım puanı**: gelmemek, tolerans aşımı, bildirime yanıt vermemek; 30 günde 3 puan → 7 gün ön ayırma kapalı (QR ile oturum açık kalır) | Shenzhen Ü. (3 ihlal → 7 gün); BEUN (7 gün askı); ECNU (5 ihlal → 3 gün) |
 | **Konum doğrulamalı check-in** (araştırmacı açar, varsayılan kapalı, konum kaydedilmez) | LibCal Seats (2024'ten beri); SMU (konum izni zorunlu); Málaga Ü. patenti |
 | **Masa özellikleri ve tercih filtresi, “Bana masa öner”** | Cambridge Spacefinder (gürültü, ışık, priz tercihine göre öneri) |
@@ -64,12 +64,14 @@ Bağlantıların tamamı uygulamadaki Kaynaklar sekmesinde ve Benzer Uygulamalar
 
 - **Odak noktası salon planı.** Plan, EBF Kütüphanesi krokisinden çiziliyor (bkz. bölüm 9). Geniş ekranda sayılar, süzgeçler ve oturum paneli planın iç avlu boşluğunda durur; telefonda salon ve koridor iki ayrı parça olarak gösterilir. Sarı nokta favoriyi gösterir.
 - **Durum renkleri** bağlam dosyasındaki gibi: Boş `#16a34a`, Dolu `#dc2626`, Molada `#d97706`. Yeni “Ayrıldı” durumu çizgili mor (`#4f46e5`): sahibi yolda.
-- **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “35 masanın 22'si şu an boş.”
+- **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “35 masanın 28'inde yer var.”
 - **Yazı tipleri:** başlıklarda Bricolage Grotesque; gövdede düşük görme için tasarlanmış Atkinson Hyperlegible (Braille Institute).
 - **Kaynak etiketleri:** her yeni özelliğin yanında kaynağını gösteren küçük yeşil etiket var.
 - Alt menü: Salon, Masam, Kaynaklar, (gizli) Araştırma, Ayarlar.
 
 ## 6. Durum makinesi
+
+Durumlar masadaki tek bir yer (kişi) içindir. Masa, içindeki kişi sayısı sınıra ulaşınca dolu görünür (bölüm 10).
 
 ```
 BOŞ ──listeden "Yoldayım"──▶ AYRILDI (15 dk) ──masada QR/kod──▶ DOLU
@@ -104,7 +106,7 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 5. Başka bir dolu masanın sayfasında kodu girip **Masa boş görünüyor** de; sahibi 10 saniyede dönmezse masa boşalır.
 6. Giriş tabelası için: `http://localhost:8000/?tabela=1`.
 
-## 9. Gerçek kütüphane yerleşimi (2.1.0)
+## 9. Gerçek kütüphane yerleşimi
 
 27 Aralık 2026'da örnek 12 masalık plan kaldırıldı; yerine fotoğraflardan çizilen EBF Kütüphanesi krokisi kondu.
 
@@ -117,13 +119,20 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 
 - Bütün yerleşim [`yerlesim.js`](../yerlesim.js) dosyasında; uygulama ve `qr.html` aynı dosyayı okur. Yeni masa için gruba bir satır eklemek yeterli.
 - M-01 … M-12 etiketlerinin QR bağlantıları ve 4 haneli kodları değişmedi, ama bu numaralar artık krokideki S1–S4 masalarını gösteriyor.
-- Kesin olmayan bilgiler uygulamada da öyle yazıyor: Salon 1 ve 4'ün numarası, grup alt sınırı (4 mü 6 mı), görülmeyen 4 bireysel oda ve Salon 4'ün içi.
-- 2.0.0 ile 2.1.0 kayıtlarında aynı masa numarası farklı masayı gösterir. Analizde `surum` alanına göre ayır. Yeni `grup` alanı S1, D2 gibi grup kodunu tutar.
+- Kesin olmayan bilgiler uygulamada da öyle yazıyor: Salon 1 ve 4'ün numarası, grup alt sınırı (4 mü 6 mı) ve Salon 4'ün içi.
+- 2.0.0 ile sonraki sürümlerin kayıtlarında aynı masa numarası farklı masayı gösterir. Analizde `surum` alanına göre ayır. Yeni `grup` alanı S1, D2 gibi grup kodunu tutar.
+
+## 10. Masayı paylaşma (2.2.0)
+
+- Her öğrencinin aynı masada kendi süresi, molası ve uzatması var. Biri ayrılınca ya da molası dolunca yalnızca onun yeri boşalır.
+- Masa normalde 2 kişide dolar. Bütün masalarda en az 2 kişi olunca sınır 4'e çıkar; bir masa 2'nin altına inince yeniden 2 olur. Oturanlar etkilenmez. Sayılar `yerlesim.js` içindeki `kapasite` alanındadır.
+- Boş görünen yerin kime ait olduğu bilinemez. Bu yüzden bildirimde masada çalışan herkese sorulur. Paylaşılan masada yanıt vermeyenin yeri boşalır ama uyarı puanı yazılmaz.
+- Yeni kayıt alanları: `masadaki_kisi`, `masa_siniri`, `sorulan_kisi`.
 
 ## Sınırlılıklar
 
 - Konum doğrulamadaki kütüphane koordinatı yaklaşık; pilot öncesi kapıda ölçülüp `CONFIG.geo` güncellenmeli.
 - Yoğunluk tahminindeki başlangıç profili örnektir; gerçek veri biriktikçe kendiliğinden yerini alır.
 - Masa özelliklerinden yalnızca pencere kenarı işaretli (krokiden). Priz, lamba ve erişilebilirlik yerinde bakılınca `yerlesim.js`'e eklenmeli.
-- Bir masa tek oturumla dolu sayılır. Gerçekte her masa normalde 2, yoğunlukta 4 kişi alıyor; aynı masada birden çok oturum henüz desteklenmiyor.
+- “Yoğunluk” kuralı uygulamanın kabulüdür: her masada en az 2 kişi olunca sınır 4'e çıkar. Kütüphanedeki gerçek işleyişle karşılaştırılmalı.
 - Uyarı puanları cihaza atanan anonim kimliğe bağlı. Tarayıcı verisini silen öğrenci puanlarını sıfırlar; bu, anonimlik için bilerek kabul edilen bir ödünleşimdir.
