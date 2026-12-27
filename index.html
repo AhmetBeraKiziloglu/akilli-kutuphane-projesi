@@ -80,9 +80,9 @@
   .fc-axis { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; font-size: 11px; color: var(--muted); text-align: center; }
 
   /* Ana yerleşim */
-  .layout { display: grid; gap: 20px; margin-top: 18px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 18px; }
   @media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); align-items: start; } .side { position: sticky; top: 14px; } }
-  .cards { display: grid; gap: 14px; margin-top: 18px; align-items: start; }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; align-items: start; }
   .cards .panel + .panel { margin-top: 0; }
   @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1080px) { .cards.three { grid-template-columns: repeat(3, 1fr); } }
@@ -190,7 +190,7 @@
   .attrs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
   .attr { font-size: 13px; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; background: var(--surface); display: inline-flex; gap: 5px; align-items: center; }
   .attr svg { width: 14px; height: 14px; }
-  .detail-grid { display: grid; gap: 14px; margin-top: 12px; }
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 12px; }
   @media (min-width: 900px) { .detail-grid { grid-template-columns: 1.3fr 1fr; align-items: start; } }
   .code-entry { display: flex; gap: 8px; margin-top: 8px; }
   .code-entry input { flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 22px; letter-spacing: .35em; text-align: center; font-family: var(--display); font-weight: 700; }
