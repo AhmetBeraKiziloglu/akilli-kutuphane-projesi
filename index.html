@@ -90,15 +90,11 @@
   /* Salon planı: EBF Kütüphanesi krokisinden (yerlesim.js) */
   .plan { position: relative; margin-top: 14px; }
   .plan > svg { display: block; width: 100%; height: auto; font-family: var(--body); }
-  .plan > svg + svg { margin-top: 12px; }
   .plan .floor { fill: #fbfdfc; }
-  .plan .garden { fill: #dfeadb; }
   .plan .wall { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linejoin: miter; stroke-linecap: square; }
-  .plan .thin { stroke: var(--ink); stroke-width: 4; }
   .plan .win-b { stroke: #e9f3f8; stroke-width: 7; } .plan .win { stroke: #4aa3c7; stroke-width: 3; } .plan .glass { stroke: #4aa3c7; stroke-width: 4; }
-  .plan .gap { stroke: #fbfdfc; stroke-width: 7; } .plan .leaf { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+  .plan .open { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 6; }
   .plan .wood { fill: #d9c7a3; stroke: #8f7a4f; stroke-width: 1.4; }
-  .plan .room { fill: #e9efee; }
   .plan .lbl { fill: var(--muted); font-size: 13px; text-anchor: middle; }
   .plan .area { fill: var(--ink); font: 700 17px var(--display); text-anchor: middle; }
   .plan .grp { fill: var(--muted); font-size: 13px; font-weight: 700; text-anchor: middle; }
@@ -123,12 +119,8 @@
   @media (prefers-reduced-motion: reduce) { .t.tol .top-s { animation: none; } .t .top-s { transition: none; } }
   .yard { position: absolute; display: flex; flex-direction: column; gap: 14px; }
   .yard .headline { font-size: clamp(42px, 4.6vw, 54px); }
-  .outside { display: grid; gap: 14px; }
-  .outside svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
   .who { display: flex; align-items: center; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .who b { margin-left: auto; font-variant-numeric: tabular-nums; }
-  .plain { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
-  .plain li + li { margin-top: 3px; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 10px 2px 0; }
 
   /* Filtreler */
@@ -313,7 +305,7 @@
 /* ---------------------------------------------------------------------
  * 1) YAPILANDIRMA
  * ------------------------------------------------------------------- */
-const YERLESIM = window.DD_YERLESIM;   // yerlesim.js: masalar, gruplar, odalar ve plan çizimi
+const YERLESIM = window.DD_YERLESIM;   // yerlesim.js: masalar, gruplar ve plan çizimi
 const CONFIG = {
   firebaseDatabaseURL: "",           // boşsa yerel görünüm
   libraryName: "Eğitim Bilimleri Fakültesi Kütüphanesi",
@@ -335,7 +327,7 @@ const CONFIG = {
   fastScale: 60, adminTapCount: 5,
   codeSalt: "dijital-duzen-2026"     // qr.html ile aynı: etiketlerdeki 4 haneli kodlar geçerli
 };
-const VERSION = "2.2.0";
+const VERSION = "2.2.1";
 if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONFIG);
 
 /* ---------------------------------------------------------------------
@@ -857,19 +849,16 @@ function deskShape(x, vis) {
     ${settings.favs.includes(x.id) ? `<circle class="star" cx="${m.x + m.w - 3}" cy="${m.y + 3}" r="5"/>` : ""}</a>`;
 }
 function drawPlan(viewBox, title, st, vis) {
-  const c = YERLESIM.cizim; const [kx, ky, kr] = c.cocukKapisi; const k = c.kitaplik;
+  const c = YERLESIM.cizim; const k = c.kitaplik;
   // Kırpılan planda görünmeyen masalar sekme sırasına girmesin
   const inView = m => m.x >= viewBox[0] && m.x + m.w <= viewBox[0] + viewBox[2] && m.y >= viewBox[1] && m.y + m.h <= viewBox[1] + viewBox[3];
   return `<svg viewBox="${viewBox.join(" ")}" role="group" aria-label="${title}">
     <polygon class="floor" points="${c.zemin.join(" ")}"/>
     ${box(k, "wood")}${label(k[0] + k[2] / 2, k[1] + 27, "Kitaplık (cam kapıların arkasında)")}
-    ${YERLESIM.odalar.map(o => box([o.x, o.y, o.w, o.h], "room") + box([o.x + 20, o.y + 50, 30, 26], "wood") + `<rect x="${o.x + 7}" y="${o.y + 57}" width="12" height="12" rx="4" fill="#8aa19b"/><rect x="${o.x + 51}" y="${o.y + 57}" width="12" height="12" rx="4" fill="#8aa19b"/>` + label(o.x + o.w / 2, o.y + 100, o.kod, "grp")).join("")}
     ${c.duvar.map(d => `<polyline class="wall" points="${d.join(" ")}"/>`).join("")}
-    ${YERLESIM.odalar.map(o => seg([o.x + o.w, o.y, o.x + o.w, o.y + o.h], "thin") + seg([o.x, o.y, o.x + 20, o.y], "thin") + seg([o.x + 52, o.y, o.x + o.w, o.y], "thin") + `<path class="leaf" d="M${o.x + 20} ${o.y}v32a32 32 0 0 0 32 -32"/>`).join("")}
     ${c.pencere.map(a => seg(a, "win-b") + seg(a, "win")).join("")}${c.cam.map(a => seg(a, "win-b") + seg(a, "glass")).join("")}
-    ${seg([kx, ky, kx + kr, ky], "gap")}<path class="leaf" d="M${kx} ${ky}v-${kr}a${kr} ${kr} 0 0 1 ${kr} ${kr}"/>${label(kx + 26, ky - 60, "Çocuk")}${label(kx + 26, ky - 45, "Kütüphanesi")}
     ${c.banko.map(a => box(a, "wood")).join("")}${label(888, 985, "Görevli")}
-    ${label(840, 196, "Açık çalışma salonu", "area")}${label(270, 850, "Koridor", "area")}${label(150, 832, "Cam kapı (giriş olabilir)")}${label(681, 892, "Duvar kenarı")}
+    ${label(840, 196, "Açık çalışma salonu", "area")}${seg(c.acik, "open")}${label(604, 850, "← Koridor")}${label(681, 892, "Duvar kenarı")}
     ${YERLESIM.gruplar.filter(g => g.bolge !== "duvar").map(g => { const xs = g.masalar.map(m => m.x), xe = g.masalar.map(m => m.x + m.w); return label((Math.min(...xs) + Math.max(...xe)) / 2, Math.min(...g.masalar.map(m => m.y)) - 7, g.kod, "grp"); }).join("")}
     ${YERLESIM.gruplar.filter(g => g.bolge === "duvar").map(g => label(g.masalar[0].x + g.masalar[0].w / 2, g.masalar[0].y - 7, g.kod, "grp")).join("")}
     ${st.filter(x => inView(TABLES[x.id])).map(x => deskShape(x, vis)).join("")}
@@ -877,30 +866,13 @@ function drawPlan(viewBox, title, st, vis) {
 }
 function plan(st, shown, yard) {
   const vis = new Set(shown.map(x => x.id)); const c = YERLESIM.cizim;
-  if (!wide.matches) return `<section class="plan" aria-label="Kütüphane planı">${drawPlan(c.salon, "Çalışma salonu planı", st, vis)}${drawPlan(c.koridor, "Koridor ve bireysel odalar", [], vis)}</section>`;
-  const [vx, vy, vw, vh] = c.tumu, [ax, ay, aw, ah] = c.avlu; const pct = (a, b) => (a / b * 100).toFixed(2) + "%";
-  return `<section class="plan" aria-label="Kütüphane planı">${drawPlan(c.tumu, "Kütüphane planı", st, vis)}
-    <div class="yard" style="left:${pct(40 - vx, vw)};top:${pct(ay - vy, vh)};width:${pct(aw, vw)};height:${pct(ah, vh)}">${yard}</div></section>`;
+  if (!wide.matches) return `<section class="plan" aria-label="Ana salon planı">${drawPlan(c.salon, "Ana salon planı", st, vis)}</section>`;
+  const [vx, vy, vw, vh] = c.tumu, [ax, ay, aw, ah] = c.panel; const pct = (a, b) => (a / b * 100).toFixed(2) + "%";
+  return `<section class="plan" aria-label="Ana salon planı">${drawPlan(c.tumu, "Ana salon planı", st, vis)}
+    <div class="yard" style="left:${pct(ax - vx, vw)};top:${pct(ay - vy, vh)};width:${pct(aw, vw)};height:${pct(ah, vh)}">${yard}</div></section>`;
 }
 const key = k => `<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" class="keypip">${k === "molada" ? '<rect class="pip k-molada" x="2" y="2" width="8" height="8"/>' : `<circle class="pip k-${k}" cx="6" cy="6" r="4"/>`}</svg>`;
 const legend = () => `<div class="legend"><span><i class="dot d-bos"></i>Boş ya da yer var</span><span><i class="dot d-dolu"></i>Dolu</span><span>Masadaki işaretler:</span><span>${key("bos")}boş yer</span><span>${key("dolu")}çalışıyor</span><span>${key("molada")}molada</span><span>${key("ayrildi")}yolda</span>${settings.favs.length ? "<span>Sarı nokta: favorin</span>" : ""}</div>`;
-
-/* Uygulamadan ayrılmayan alanlar: bireysel odalar ve dışarıdaki 4 salon */
-function otherAreas() {
-  const drawn = YERLESIM.salonlar.filter(r => r.masa);
-  const x0 = Math.min(...drawn.map(r => r.x)) - 8, y0 = Math.min(...drawn.map(r => r.y)) - 8, x1 = Math.max(...drawn.map(r => r.x + r.w)) + 8, y1 = Math.max(...drawn.map(r => r.y + r.h)) + 30;
-  const guess = r => r.ad + (r.tahmini ? " (numarası tahmini)" : "");
-  return `<h2>Diğer çalışma alanları</h2><p class="small muted">Bu alanlar uygulamadan ayrılamıyor; yalnızca bilgi için gösteriliyor.</p>
-  <div class="cards">
-    <section class="panel outside"><h3>Kütüphanenin dışında ${YERLESIM.salonlar.length} grup salonu</h3>
-      <div class="plan" style="margin:0"><svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Yan yana duran üç grup salonunun planı">
-        ${drawn.map(r => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" class="floor" style="stroke:var(--ink);stroke-width:5"/>${seg([r.kapi, r.y + r.h, r.kapi + 32, r.y + r.h], "gap")}<path class="leaf" d="M${r.kapi} ${r.y + r.h}v-32a32 32 0 0 1 32 32"/>${box(r.masa, "wood")}${r.sandalye.map(([x, y]) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="4" fill="#8aa19b"/>`).join("")}${label(r.x + r.w / 2, r.y + r.h + 22, r.ad + (r.tahmini ? " ?" : ""), "grp")}`).join("")}
-      </svg></div>
-      <ul class="plain">${YERLESIM.salonlar.map(r => `<li><b>${esc(guess(r))}:</b> ${esc(r.bilgi)}</li>`).join("")}</ul></section>
-    <div style="display:grid;gap:14px"><section class="panel"><h3>Salonları kullanma kuralları</h3><ul class="plain">${YERLESIM.salonKurallari.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>
-    <section class="panel"><h3>Bireysel çalışma odaları (${YERLESIM.odalar[0].kod}–${YERLESIM.odalar.at(-1).kod})</h3><p class="small">${esc(YERLESIM.odaNotu)}</p></section></div>
-  </div>`;
-}
 
 function forecastStrip() {
   const f = forecast(); const h = new Date().getHours();
@@ -985,11 +957,11 @@ function viewSalon() {
         ${ui.rec ? `<div class="box info">Önerim: <b>${ui.rec}</b> (${esc(placeOf(ui.rec))}${attrsOf(ui.rec).length ? ", " + attrsOf(ui.rec).map(a => ATTR[a].t.toLowerCase()).join(", ") : ""}). <button class="linkbtn" data-open="${ui.rec}">Masayı aç</button></div>` : ""}
         ${isBanned() ? `<div class="box bad">Ön ayırma ${fmtDate(userOf().banUntil)} tarihine kadar kapalı. Masada QR okutarak çalışabilirsin.</div>` : ""}
       </section>`;
-  const urgent = mine && all[mySeat()]?.report;   // bildirim kutusu avluya sığmaz, planın üstüne çıkar
+  const urgent = mine && all[mySeat()]?.report;   // bildirim kutusu planın üstüne çıkar
   const favPanel = `<section class="panel"><h3>Favorilerim ${srcTag("favori")}</h3>
         ${favs.length ? `<div class="favrow">${favs.map(id => { const t = tableState(id, now); return `<button class="favitem" data-open="${id}"><span><b>${id}</b> <span class="small muted">${esc(placeOf(id))}</span></span>${tablePill(t)}</button>`; }).join("")}</div>` : `<p class="small muted">Masa detayında yıldıza dokunarak en fazla ${CONFIG.maxFavorites} masa ekleyebilirsin.</p>`}
       </section>`;
-  const note = `<p class="small muted" style="margin:10px 2px 0">Plan, Aralık 2026'da çekilen fotoğraflardan çizildi. Ölçeksizdir; masaların tam yeri yaklaşıktır.</p>`;
+  const note = `<p class="small muted" style="margin:10px 2px 0">Plan kütüphanenin ana salonunu gösterir ve Aralık 2026'da çekilen fotoğraflardan çizildi. Ölçeksizdir; masaların tam yeri yaklaşıktır.</p>`;
   return header() + (wide.matches ? `
   ${urgent ? `<div style="max-width:560px">${next}</div>` : ""}
   ${plan(st, shown, hero + (mine ? "" : filters) + (urgent ? "" : next))}
@@ -1001,7 +973,7 @@ function viewSalon() {
   <div style="margin-top:14px">${filters}</div>
   ${plan(st, shown)}
   ${legend()}${note}
-  <div class="cards">${mine ? "" : next}${favPanel}${forecastStrip()}</div>`) + otherAreas();
+  <div class="cards">${mine ? "" : next}${favPanel}${forecastStrip()}</div>`);
 }
 
 function viewDesk(id, via) {

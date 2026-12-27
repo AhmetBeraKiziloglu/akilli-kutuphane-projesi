@@ -62,7 +62,7 @@ Bağlantıların tamamı uygulamadaki Kaynaklar sekmesinde ve Benzer Uygulamalar
 
 ## 5. Yeni tasarım
 
-- **Odak noktası salon planı.** Plan, EBF Kütüphanesi krokisinden çiziliyor (bkz. bölüm 9). Geniş ekranda sayılar, süzgeçler ve oturum paneli planın iç avlu boşluğunda durur; telefonda salon ve koridor iki ayrı parça olarak gösterilir. Sarı nokta favoriyi gösterir.
+- **Odak noktası salon planı.** Plan, EBF Kütüphanesi krokisinden çiziliyor (bkz. bölüm 9). Geniş ekranda sayılar, süzgeçler ve oturum paneli planın solundaki boşlukta durur; telefonda planın üstünde. Sarı nokta favoriyi gösterir.
 - **Durum renkleri** bağlam dosyasındaki gibi: Boş `#16a34a`, Dolu `#dc2626`, Molada `#d97706`. Yeni “Ayrıldı” durumu çizgili mor (`#4f46e5`): sahibi yolda.
 - **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “35 masanın 28'inde yer var.”
 - **Yazı tipleri:** başlıklarda Bricolage Grotesque; gövdede düşük görme için tasarlanmış Atkinson Hyperlegible (Braille Institute).
@@ -114,12 +114,10 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 |---|---|---|---|
 | Açık çalışma salonu | S1–S11 | M-01 … M-31 | Ayrılabilir |
 | Duvar kenarı | D1–D4 | M-32 … M-35 | Ayrılabilir |
-| Bireysel odalar | K1–K6 | – | Yalnızca bilgi |
-| Dışarıdaki 4 grup salonu | Salon 1–4 | – | Yalnızca bilgi (başvuru kütüphane şefliğine) |
 
 - Bütün yerleşim [`yerlesim.js`](../yerlesim.js) dosyasında; uygulama ve `qr.html` aynı dosyayı okur. Yeni masa için gruba bir satır eklemek yeterli.
 - M-01 … M-12 etiketlerinin QR bağlantıları ve 4 haneli kodları değişmedi, ama bu numaralar artık krokideki S1–S4 masalarını gösteriyor.
-- Kesin olmayan bilgiler uygulamada da öyle yazıyor: Salon 1 ve 4'ün numarası, grup alt sınırı (4 mü 6 mı) ve Salon 4'ün içi.
+- Prototip şimdilik yalnızca ana salonu kapsıyor. Bireysel odalar (K1–K6) ve dışarıdaki 4 çalışma salonu krokide var, uygulamada yok; bilgileri tamamlanınca eklenecek (hazır çizimleri 5f0d635 numaralı commit içinde).
 - 2.0.0 ile sonraki sürümlerin kayıtlarında aynı masa numarası farklı masayı gösterir. Analizde `surum` alanına göre ayır. Yeni `grup` alanı S1, D2 gibi grup kodunu tutar.
 
 ## 10. Masayı paylaşma (2.2.0)
