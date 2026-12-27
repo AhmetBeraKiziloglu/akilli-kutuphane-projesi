@@ -1,6 +1,6 @@
 # Dijital Düzen
 
-**Üniversite kütüphanelerinde QR kod tabanlı akıllı alan yönetimi.** Sensör ve donanım gerektirmeden, masaya yapıştırılan bir QR etiketi ile 3 saatlik adil çalışma oturumu ve 15 dakikalık mola kuralını uygulayan web/mobil prototip (v1.2, 12 masa).
+**Üniversite kütüphanelerinde QR kod tabanlı akıllı alan yönetimi.** Sensör ve donanım gerektirmeden, masaya yapıştırılan bir QR etiketi ile 3 saatlik adil çalışma oturumu ve 15 dakikalık mola kuralını uygulayan web/mobil prototip (güncel sürüm 2.1.0, EBF Kütüphanesi krokisine göre 35 masa).
 
 > Proje: *Dijital Düzen: Üniversite Kütüphanelerinde QR Kod Tabanlı Akıllı Alan Yönetiminin Öğrenme Motivasyonuna Etkisi*
 > Yürütücü: Ahmet Bera Kızıloğlu · Uygulama alanı: Ankara Üniversitesi Eğitim Bilimleri Fakültesi Kütüphanesi çalışma salonları
@@ -29,6 +29,8 @@ Kalan süre ekrandaki sayaca değil, `hedef_zaman − şimdiki_zaman` farkına g
 
 ### Özellikler
 
+Aşağıdaki liste 1.2 sürümünündür; 2.0 ile gelenler [13. bölümde](#13-dijital-düzen-20-prototipi).
+
 - 12 masa (M-01 … M-12), canlı özet kartı (toplam / boş / dolu / molada), durum ve bölge filtreleri (*Sessiz Salon*, *Grup Çalışma Alanı*), masa kodu arama
 - Kart görünümü ve kuşbakışı **salon haritası**
 - Her masanın QR kodunu uygulama içinde görüntüleme ve **PNG / SVG indirme**
@@ -43,7 +45,7 @@ Kalan süre ekrandaki sayaca değil, `hedef_zaman − şimdiki_zaman` farkına g
 
 ## Hızlı başlangıç
 
-Kurulum veya derleme yoktur; uygulama tek bir `index.html` dosyasıdır.
+Kurulum veya derleme yoktur; uygulama `index.html`, masa yerleşimi `yerlesim.js` dosyasındadır.
 
 ```bash
 git clone https://github.com/AhmetBeraKiziloglu/akilli-kutuphane-projesi.git
@@ -158,6 +160,8 @@ Ana adreste artık 2.0 açılıyor; eski 1.2 sürümü `v1/` altında.
 
 ![Dijital Düzen 2.0 salon ekranı](docs/ekran-goruntuleri/v2/01-salon.png)
 
+**Gerçek salon yerleşimi (2.1.0, 27 Aralık 2026):** Plan artık EBF Kütüphanesi krokisinden çiziliyor: açık salonda 31, duvar kenarında 4, toplam 35 masa (M-01 … M-35). Bireysel odalar ve dışarıdaki 4 grup salonu bilgi olarak gösteriliyor, uygulamadan ayrılmıyor. Masalar [`yerlesim.js`](yerlesim.js) dosyasında; salon değişince yalnızca o dosya düzenleniyor. Yukarıdaki raporlar ve 1.2 sürümü 12 masalık ilk düzeni anlatır.
+
 ### 14. Hafta 3 test formları (T1–T3 ve SUS)
 
 23–29 Aralık test haftası için yazdırmaya hazır formlar: T1 görev tabanlı kullanılabilirlik testi (görev kartı, K01–K06 gözlem sayfaları, özet), T2 mola ve otomatik boşaltma testi (20 deneme), T3 QR ve 4 haneli kodla erişim testi (36 okutma + 5 kod girişi) ve Sistem Kullanılabilirlik Ölçeği (SUS) anketi ile puanlama tablosu. Formlarda kişisel veri alanı yoktur, yalnızca katılımcı kodu kullanılır. Her formun Word hâli de aynı klasörde.
@@ -167,7 +171,8 @@ Ana adreste artık 2.0 açılıyor; eski 1.2 sürümü `v1/` altında.
 ## Dosya yapısı
 
 ```
-index.html              Dijital Düzen 2.0: uygulamanın tamamı (HTML + CSS + JS, tek dosya)
+index.html              Dijital Düzen 2.0: uygulama (HTML + CSS + JS)
+yerlesim.js             Kütüphane yerleşimi: masalar, gruplar, odalar ve plan çizimi
 v1/index.html           Önceki 1.2 sürümü
 v2/index.html           Eski v2/ bağlantıları için ana adrese yönlendirme
 qr.html                 Yazdırılabilir masa QR etiketleri ve 4 haneli kodlar

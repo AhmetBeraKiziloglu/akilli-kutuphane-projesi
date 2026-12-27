@@ -82,40 +82,51 @@
   /* Ana yerleşim */
   .layout { display: grid; gap: 20px; margin-top: 18px; }
   @media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); align-items: start; } .side { position: sticky; top: 14px; } }
+  .cards { display: grid; gap: 14px; margin-top: 18px; align-items: start; }
+  .cards .panel + .panel { margin-top: 0; }
+  @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .cards.three { grid-template-columns: repeat(3, 1fr); } }
 
-  /* Salon planı: tasarımın odak noktası */
-  .plan { background: #f7faf9; border: 2px solid var(--ink); border-radius: 6px; padding: 0; position: relative; overflow: hidden; }
-  .rooms { display: grid; grid-template-columns: 1fr; }
-  @media (min-width: 560px) { .rooms { grid-template-columns: 1fr 1fr; } .room + .room { border-left: 2px solid var(--ink); } }
-  @media (max-width: 559px) { .room + .room { border-top: 2px solid var(--ink); } }
-  .room { padding: 0 14px 18px; position: relative; }
-  .window { height: 10px; margin: 0 -14px 12px; background: repeating-linear-gradient(90deg, #9cc9df 0 38px, var(--ink) 38px 40px); border-bottom: 2px solid var(--ink); }
-  .room-name { font-family: var(--display); font-weight: 700; font-size: 15px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
-  .room-name span { font-family: var(--body); font-weight: 400; font-size: 13px; color: var(--muted); }
-  .tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 12px; }
-  .tbl { position: relative; border: 0; background: none; padding: 0 0 14px; text-align: center; }
-  .tbl .top-s { display: block; height: 58px; border-radius: 8px; border: 2px solid var(--ink); background: var(--bos-t); position: relative; transition: background .25s; }
-  .tbl .chair { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 34px; height: 12px; border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 9px 9px; background: #f7faf9; }
-  .tbl b { position: absolute; top: 7px; left: 0; right: 0; font-family: var(--display); font-size: 16px; font-weight: 800; }
-  .tbl small { position: absolute; bottom: 6px; left: 0; right: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
-  .tbl .feat { position: absolute; top: -9px; right: -6px; display: flex; gap: 2px; }
-  .tbl .feat i { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--ink); display: grid; place-items: center; font-style: normal; }
-  .tbl .feat svg { width: 11px; height: 11px; }
-  .tbl .fav { position: absolute; top: -9px; left: -6px; width: 18px; height: 18px; }
-  .s-bos .top-s { background: var(--bos-t); border-color: var(--bos); }
-  .s-dolu .top-s { background: var(--dolu); border-color: var(--dolu); color: #fff; }
-  .s-molada .top-s { background: var(--mola); border-color: var(--mola); color: #fff; }
-  .s-ayrildi .top-s { background: repeating-linear-gradient(135deg, var(--ayr) 0 8px, #6d66ee 8px 16px); border-color: var(--ayr); color: #fff; }
-  .s-bos b { color: var(--bos); }
-  .tbl.mine .top-s { box-shadow: 0 0 0 4px var(--surface), 0 0 0 7px var(--ink); }
-  .tbl.dim { opacity: .28; }
-  .tbl.rec .top-s { box-shadow: 0 0 0 4px var(--surface), 0 0 0 7px var(--bos); }
-  .tbl.tol .top-s { animation: pulse 1s ease-in-out infinite alternate; }
-  @keyframes pulse { to { filter: brightness(1.18); } }
-  @media (prefers-reduced-motion: reduce) { .tbl.tol .top-s { animation: none; } .tbl .top-s { transition: none; } }
-  .door { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); width: 70px; height: 4px; background: #f7faf9; }
-  .door-label { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 8px; border-top: 2px solid var(--ink); position: relative; }
-  .door-label::before { content: ""; position: absolute; top: -3px; left: 50%; transform: translateX(-50%); width: 72px; height: 4px; background: #f7faf9; }
+  /* Salon planı: EBF Kütüphanesi krokisinden (yerlesim.js) */
+  .plan { position: relative; margin-top: 14px; }
+  .plan svg { display: block; width: 100%; height: auto; font-family: var(--body); }
+  .plan svg + svg { margin-top: 12px; }
+  .plan .floor { fill: #fbfdfc; }
+  .plan .garden { fill: #dfeadb; }
+  .plan .wall { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linejoin: miter; stroke-linecap: square; }
+  .plan .thin { stroke: var(--ink); stroke-width: 4; }
+  .plan .win-b { stroke: #e9f3f8; stroke-width: 7; } .plan .win { stroke: #4aa3c7; stroke-width: 3; } .plan .glass { stroke: #4aa3c7; stroke-width: 4; }
+  .plan .gap { stroke: #fbfdfc; stroke-width: 7; } .plan .leaf { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+  .plan .wood { fill: #d9c7a3; stroke: #8f7a4f; stroke-width: 1.4; }
+  .plan .room { fill: #e9efee; }
+  .plan .lbl { fill: var(--muted); font-size: 13px; text-anchor: middle; }
+  .plan .area { fill: var(--ink); font: 700 17px var(--display); text-anchor: middle; }
+  .plan .grp { fill: var(--muted); font-size: 13px; font-weight: 700; text-anchor: middle; }
+  .t { cursor: pointer; outline: none; }
+  .t .hit { fill: transparent; }
+  .t .top-s { stroke-width: 2; stroke: var(--ink); transition: fill .25s; }
+  .t .no { font: 800 17px var(--display); text-anchor: middle; fill: #fff; }
+  .t .when { font-size: 11px; text-anchor: middle; fill: #fff; font-variant-numeric: tabular-nums; }
+  .t .when.sm { font-size: 9px; }
+  .t .ring { fill: none; stroke: none; stroke-width: 3.5; }
+  .t.s-bos .top-s { fill: var(--bos-t); stroke: var(--bos); } .t.s-bos .no { fill: #0f6b31; } .t.s-bos .when { fill: #0f6b31; }
+  .t.s-dolu .top-s { fill: var(--dolu); stroke: var(--dolu); }
+  .t.s-molada .top-s { fill: #b45f04; stroke: #ffe3b8; stroke-dasharray: 5 3; }
+  .t.s-ayrildi .top-s { fill: url(#hatch); stroke: var(--ayr); }
+  .t:hover .ring { stroke: var(--muted); }
+  .t.mine .ring { stroke: var(--ink); } .t.rec .ring { stroke: var(--bos); }
+  .t:focus-visible .ring { stroke: var(--ayr); }
+  .t.dim { opacity: .28; }
+  .t.tol .top-s { animation: pulse 1s ease-in-out infinite alternate; }
+  .t .star { fill: #f5b301; stroke: #7a5600; stroke-width: 1; }
+  @keyframes pulse { to { filter: brightness(1.3); } }
+  @media (prefers-reduced-motion: reduce) { .t.tol .top-s { animation: none; } .t .top-s { transition: none; } }
+  .yard { position: absolute; display: flex; flex-direction: column; gap: 14px; }
+  .yard .headline { font-size: clamp(42px, 4.6vw, 54px); }
+  .outside { display: grid; gap: 14px; }
+  .outside svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+  .plain { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+  .plain li + li { margin-top: 3px; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 10px 2px 0; }
 
   /* Filtreler */
@@ -288,6 +299,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="vendor/qrcode.js"></script>
+<script src="yerlesim.js"></script>
 <script>
 /* =====================================================================
  * Dijital Düzen 2.0 · Benzer sistemlerden esinlenen yeni prototip
@@ -299,20 +311,10 @@
 /* ---------------------------------------------------------------------
  * 1) YAPILANDIRMA
  * ------------------------------------------------------------------- */
+const YERLESIM = window.DD_YERLESIM;   // yerlesim.js: masalar, gruplar, odalar ve plan çizimi
 const CONFIG = {
   firebaseDatabaseURL: "",           // boşsa yerel görünüm
   libraryName: "Eğitim Bilimleri Fakültesi Kütüphanesi",
-  zones: [
-    { id: "sessiz", name: "Sessiz Salon", from: 1, to: 6 },
-    { id: "grup", name: "Grup Çalışma Alanı", from: 7, to: 12 }
-  ],
-  // Masa özellikleri (Spacefinder tarzı tercih filtresi + Bocconi tarzı erişilebilir masa)
-  desks: {
-    "M-01": ["pencere", "priz"], "M-02": ["pencere", "priz", "lamba"], "M-03": ["pencere"],
-    "M-04": ["priz", "lamba"], "M-05": ["erisilebilir", "priz"], "M-06": ["lamba"],
-    "M-07": ["pencere", "priz"], "M-08": ["pencere"], "M-09": ["priz"],
-    "M-10": ["priz", "lamba"], "M-11": ["erisilebilir", "priz"], "M-12": []
-  },
   sessionMinutes: 180,
   holdMinutes: 15,            // "Yoldayım" ön ayırma, QR ile check-in süresi (LibCal / Chope@NUS / BEUN)
   shortBreak: { minutes: 15, perDay: 6 },   // Samsun KOHA pilotu
@@ -331,7 +333,7 @@ const CONFIG = {
   fastScale: 60, adminTapCount: 5,
   codeSalt: "dijital-duzen-2026"     // qr.html ile aynı: etiketlerdeki 4 haneli kodlar geçerli
 };
-const VERSION = "2.0.0";
+const VERSION = "2.1.0";
 if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONFIG);
 
 /* ---------------------------------------------------------------------
@@ -385,13 +387,13 @@ const FEATURES = [
       { name: "QR + konum sistemi", where: "Málaga Üniversitesi, İspanya", detail: "QR ve telefon konumu birlikte", url: "https://casadomo.com/2023/04/13/universidad-malaga-patenta-sistema-gestion-ocupacion-espacios-basado-codigos-qr" }
     ] },
   { id: "tercih", title: "Tercihe göre masa bul ve öner",
-    what: "Masaların prizli, pencere kenarı, masa lambalı ya da erişilebilir olduğu planda simgeyle görünür. Bu özelliklere göre süzülebilir; “Bana masa öner” tercihlerine ve favorilerine en uygun boş masayı planda işaretler.",
+    what: "Masalar bölgeye ve özelliklerine göre süzülebilir. Şu an yalnızca krokiden görülebilen pencere kenarı bilgisi var; priz, lamba ve erişilebilirlik yerinde bakılınca eklenecek. “Bana masa öner” tercihlerine ve favorilerine en uygun boş masayı planda işaretler.",
     why: "Boş masa aramanın yarattığı harici bilişsel yükü (Sweller, 2020) azaltır: öğrenci tek tek bakmak yerine doğrudan uygun masaya gider.",
     from: [
       { name: "Spacefinder", where: "Cambridge Üniversitesi (Leeds'te de)", detail: "Gürültü, ışık, priz gibi tercihlere göre çalışma yeri önerir", url: "https://spacefinder.lib.cam.ac.uk/" }
     ] },
   { id: "erisilebilir", title: "Erişilebilir masa işareti",
-    what: "Girişe yakın, tekerlekli sandalyeye uygun masalar planda işaretli. Masa detayında “öncelik erişim ihtiyacı olan öğrencide” notu çıkar.",
+    what: "Tekerlekli sandalyeye uygun masalar yerinde ölçülünce işaretlenecek. İşaretli masanın detayında “öncelik erişim ihtiyacı olan öğrencide” notu çıkar.",
     why: "Pilot salonda engelli öğrencilerin masaya erişimi ayrıca düşünülmemişti.",
     from: [
       { name: "yoU@B PRO", where: "Bocconi Üniversitesi, İtalya", detail: "Engelli öğrencilere ayrılmış ve öncelikli masalar", url: "https://www.unibocconi.it/it/studenti-iscritti/biblioteca-archivi/news/nuovi-reserved-seats" }
@@ -444,8 +446,12 @@ const SIMILAR = [
  * ------------------------------------------------------------------- */
 const $ = (s, el = document) => el.querySelector(s);
 const pad = n => String(n).padStart(2, "0");
-const DESKS = Object.keys(CONFIG.desks);
-const zoneOf = id => { const n = parseInt(id.slice(2), 10); return CONFIG.zones.find(z => n >= z.from && n <= z.to) || null; };
+const TABLES = {};   // masa kodu -> { x, y, w, h, grup, bolge, ozellik }
+YERLESIM.gruplar.forEach(g => g.masalar.forEach(m => { TABLES[m.id] = Object.assign({ ozellik: [] }, m, { grup: g.kod, bolge: g.bolge }); }));
+const DESKS = Object.keys(TABLES);
+const attrsOf = id => TABLES[id].ozellik;
+const zoneOf = id => YERLESIM.bolgeler.find(z => z.id === TABLES[id]?.bolge) || null;
+const placeOf = id => `${zoneOf(id)?.name}, ${TABLES[id].grup}`;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtClock = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); };
 const fmtMS = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); };
@@ -469,7 +475,7 @@ function deskCode(id) {
 const deskByCode = c => DESKS.find(d => deskCode(d) === c) || null;
 
 const settings = JSON.parse(localStorage.getItem("dd2.settings") || "{}");
-settings.favs = settings.favs || []; settings.prefs = settings.prefs || [];
+settings.favs = settings.favs || []; settings.prefs = (settings.prefs || []).filter(p => DESKS.some(id => attrsOf(id).includes(p)));   // yerleşimde kalmayan tercihler masaları gizlemesin
 const saveSettings = () => localStorage.setItem("dd2.settings", JSON.stringify(settings));
 const scale = () => settings.fast ? CONFIG.fastScale : 1;
 const minMs = m => m * 60000 / scale();
@@ -554,7 +560,7 @@ const EVENT_LABELS = {
 const openedAt = Date.now();
 const newId = () => Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
 function logEvent(type, desk, extra = {}, ts = Date.now(), anon = ME) {
-  return store.addEvent(Object.assign({ id: newId(), ts, zaman: new Date(ts).toISOString(), anon, olay: type, masa: desk || "", bolge: desk ? (zoneOf(desk)?.name || "") : "", hizli_mod: !!settings.fast, surum: VERSION }, extra));
+  return store.addEvent(Object.assign({ id: newId(), ts, zaman: new Date(ts).toISOString(), anon, olay: type, masa: desk || "", bolge: desk ? (zoneOf(desk)?.name || "") : "", grup: TABLES[desk]?.grup || "", hizli_mod: !!settings.fast, surum: VERSION }, extra));
 }
 
 /* ---------------------------------------------------------------------
@@ -770,7 +776,7 @@ function recommend() {
   const all = store.get("desks"); const now = Date.now();
   const free = DESKS.filter(id => statusOf(all[id], now) === "bos");
   if (!free.length) return null;
-  const score = id => { const a = CONFIG.desks[id]; let s = 0; settings.prefs.forEach(p => { if (a.includes(p)) s += 10; }); if (settings.favs.includes(id)) s += 5; if (a.includes("erisilebilir") && !settings.prefs.includes("erisilebilir")) s -= 3; if (ui.zone !== "tumu" && zoneOf(id)?.id === ui.zone) s += 4; return s; };
+  const score = id => { const a = attrsOf(id); let s = 0; settings.prefs.forEach(p => { if (a.includes(p)) s += 10; }); if (settings.favs.includes(id)) s += 5; if (a.includes("erisilebilir") && !settings.prefs.includes("erisilebilir")) s -= 3; if (ui.zone !== "tumu" && zoneOf(id)?.id === ui.zone) s += 4; return s; };
   return free.sort((a, b) => score(b) - score(a))[0];
 }
 /* Saatlik doluluk: örnek profil + kayıtlı oturumlardan hesaplanan gerçek doluluk */
@@ -809,21 +815,66 @@ function shortWhen(d, s, now) {
   if (s === "ayrildi") return fmtMS(d.holdEnd - now);
   return "boş";
 }
-function deskTable(x, vis, now) {
-  const feats = CONFIG.desks[x.id].map(a => `<i title="${ATTR[a].t}">${ATTR[a].i}</i>`).join("");
-  const mine = x.d && x.d.owner === ME && x.s !== "bos";
-  return `<button class="tbl s-${x.s} ${vis.has(x.id) ? "" : "dim"} ${mine ? "mine" : ""} ${ui.rec === x.id ? "rec" : ""} ${inGrace(x.d, now) ? "tol" : ""}" data-open="${x.id}" aria-label="${x.id}, ${STATUS_TXT[x.s]}${CONFIG.desks[x.id].length ? ", " + CONFIG.desks[x.id].map(a => ATTR[a].t).join(", ") : ""}${mine ? ", senin masan" : ""}">
-    <span class="top-s"><b>${x.id.slice(2)}</b><small data-when="${x.id}">${shortWhen(x.d, x.s, now)}</small></span><span class="chair"></span>
-    ${feats ? `<span class="feat">${feats}</span>` : ""}${settings.favs.includes(x.id) ? `<span class="fav">${ICON.star(true)}</span>` : ""}
-  </button>`;
+/* ---- Salon planı (SVG). Koordinatlar yerlesim.js'ten, krokiyle aynı. ---- */
+const wide = matchMedia("(min-width: 1080px)");
+const seg = (a, cls) => `<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" class="${cls}"/>`;
+const box = (a, cls) => `<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="2" class="${cls}"/>`;
+const label = (x, y, t, cls = "lbl") => `<text x="${x}" y="${y}" class="${cls}">${esc(t)}</text>`;
+function deskShape(x, vis, now) {
+  const m = TABLES[x.id]; const mine = x.d && x.d.owner === ME && x.s !== "bos"; const cx = m.x + m.w / 2, cy = m.y + m.h / 2;
+  const cls = ["t", "s-" + x.s, vis.has(x.id) ? "" : "dim", mine ? "mine" : "", ui.rec === x.id ? "rec" : "", inGrace(x.d, now) ? "tol" : ""].filter(Boolean).join(" ");
+  const name = [x.id, m.grup + " grubu", STATUS_TXT[x.s], ...attrsOf(x.id).map(a => ATTR[a].t), mine ? "senin masan" : ""].filter(Boolean).join(", ");
+  return `<a href="#/masa/${x.id}" class="${cls}" aria-label="${name}"><title>${name}</title>
+    <rect class="hit" x="${m.x - 1}" y="${m.y - 9}" width="${m.w + 2}" height="${m.h + 18}"/>
+    <rect class="ring" x="${m.x - 3}" y="${m.y - 3}" width="${m.w + 6}" height="${m.h + 6}" rx="6"/>
+    <rect class="top-s" x="${m.x + 1}" y="${m.y + 1}" width="${m.w - 2}" height="${m.h - 2}" rx="4"/>
+    <text class="no" x="${cx}" y="${wide.matches ? cy : cy + 6}">${x.id.slice(2)}</text>${wide.matches ? `<text class="when${m.w < 40 ? " sm" : ""}" x="${cx}" y="${cy + 13}" data-when="${x.id}">${shortWhen(x.d, x.s, now)}</text>` : ""}
+    ${settings.favs.includes(x.id) ? `<circle class="star" cx="${m.x + m.w - 3}" cy="${m.y + 3}" r="5"/>` : ""}</a>`;
 }
-function plan(st, shown, now) {
-  const vis = new Set(shown.map(x => x.id));
-  return `<section class="plan" aria-label="Salon planı"><div class="rooms">${CONFIG.zones.map(z => {
-    const ds = st.filter(x => x.z?.id === z.id); const free = ds.filter(x => x.s === "bos").length;
-    return `<div class="room"><div class="window" aria-hidden="true"></div><div class="room-name">${esc(z.name)}<span>${free} / ${ds.length} boş</span></div><div class="tables">${ds.map(x => deskTable(x, vis, now)).join("")}</div></div>`;
-  }).join("")}</div><div class="door-label">Giriş</div></section>
-  <div class="legend"><span><i class="dot d-bos"></i>Boş</span><span><i class="dot d-ayrildi"></i>Ayrıldı, yolda</span><span><i class="dot d-dolu"></i>Dolu</span><span><i class="dot d-molada"></i>Molada</span><span>Üst köşedeki simgeler masa özellikleri</span></div>`;
+function drawPlan(viewBox, title, st, vis, now) {
+  const c = YERLESIM.cizim; const [kx, ky, kr] = c.cocukKapisi; const k = c.kitaplik;
+  // Kırpılan planda görünmeyen masalar sekme sırasına girmesin
+  const inView = m => m.x >= viewBox[0] && m.x + m.w <= viewBox[0] + viewBox[2] && m.y >= viewBox[1] && m.y + m.h <= viewBox[1] + viewBox[3];
+  return `<svg viewBox="${viewBox.join(" ")}" role="group" aria-label="${title}">
+    <defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#4f46e5"/><rect width="5" height="12" fill="#7a74f0"/></pattern></defs>
+    <polygon class="floor" points="${c.zemin.join(" ")}"/>
+    ${box(k, "wood")}${label(k[0] + k[2] / 2, k[1] + 27, "Kitaplık (cam kapıların arkasında)")}
+    ${YERLESIM.odalar.map(o => box([o.x, o.y, o.w, o.h], "room") + label(o.x + o.w / 2, o.y + 76, o.kod, "grp")).join("")}
+    ${c.duvar.map(d => `<polyline class="wall" points="${d.join(" ")}"/>`).join("")}
+    ${YERLESIM.odalar.map(o => seg([o.x + o.w, o.y, o.x + o.w, o.y + o.h], "thin") + seg([o.x, o.y, o.x + 20, o.y], "thin") + seg([o.x + 52, o.y, o.x + o.w, o.y], "thin") + `<path class="leaf" d="M${o.x + 20} ${o.y}v32a32 32 0 0 0 32 -32"/>`).join("")}
+    ${c.pencere.map(a => seg(a, "win-b") + seg(a, "win")).join("")}${c.cam.map(a => seg(a, "win-b") + seg(a, "glass")).join("")}
+    ${seg([kx, ky, kx + kr, ky], "gap")}<path class="leaf" d="M${kx} ${ky}v-${kr}a${kr} ${kr} 0 0 1 ${kr} ${kr}"/>${label(kx + 26, ky - 60, "Çocuk")}${label(kx + 26, ky - 45, "Kütüphanesi")}
+    ${c.banko.map(a => box(a, "wood")).join("")}${label(888, 985, "Görevli")}
+    ${label(840, 196, "Açık çalışma salonu", "area")}${label(270, 850, "Koridor", "area")}${label(150, 832, "Cam kapı (giriş olabilir)")}${label(681, 892, "Duvar kenarı")}
+    ${YERLESIM.gruplar.filter(g => g.bolge !== "duvar").map(g => { const xs = g.masalar.map(m => m.x), xe = g.masalar.map(m => m.x + m.w); return label((Math.min(...xs) + Math.max(...xe)) / 2, Math.min(...g.masalar.map(m => m.y)) - 7, g.kod, "grp"); }).join("")}
+    ${YERLESIM.gruplar.filter(g => g.bolge === "duvar").map(g => label(g.masalar[0].x + g.masalar[0].w / 2, g.masalar[0].y - 7, g.kod, "grp")).join("")}
+    ${st.filter(x => inView(TABLES[x.id])).map(x => deskShape(x, vis, now)).join("")}
+  </svg>`;
+}
+function plan(st, shown, now, yard) {
+  const vis = new Set(shown.map(x => x.id)); const c = YERLESIM.cizim;
+  if (!wide.matches) return `<section class="plan" aria-label="Kütüphane planı">${drawPlan(c.salon, "Çalışma salonu planı", st, vis, now)}${drawPlan(c.koridor, "Koridor ve bireysel odalar", [], vis, now)}</section>`;
+  const [vx, vy, vw, vh] = c.tumu, [ax, ay, aw, ah] = c.avlu; const pct = (a, b) => (a / b * 100).toFixed(2) + "%";
+  return `<section class="plan" aria-label="Kütüphane planı">${drawPlan(c.tumu, "Kütüphane planı", st, vis, now)}
+    <div class="yard" style="left:${pct(40 - vx, vw)};top:${pct(ay - vy, vh)};width:${pct(aw, vw)};height:${pct(ah, vh)}">${yard}</div></section>`;
+}
+const legend = () => `<div class="legend"><span><i class="dot d-bos"></i>Boş</span><span><i class="dot d-ayrildi"></i>Ayrıldı, yolda</span><span><i class="dot d-dolu"></i>Dolu</span><span><i class="dot d-molada"></i>Molada (kesik çizgili)</span>${settings.favs.length ? "<span>Sarı nokta: favorin</span>" : ""}</div>`;
+
+/* Uygulamadan ayrılmayan alanlar: bireysel odalar ve dışarıdaki 4 salon */
+function otherAreas() {
+  const drawn = YERLESIM.salonlar.filter(r => r.masa);
+  const x0 = Math.min(...drawn.map(r => r.x)) - 8, y0 = Math.min(...drawn.map(r => r.y)) - 8, x1 = Math.max(...drawn.map(r => r.x + r.w)) + 8, y1 = Math.max(...drawn.map(r => r.y + r.h)) + 30;
+  const guess = r => r.ad + (r.tahmini ? " (numarası tahmini)" : "");
+  return `<h2>Diğer çalışma alanları</h2><p class="small muted">Bu alanlar uygulamadan ayrılamıyor; yalnızca bilgi için gösteriliyor.</p>
+  <div class="cards">
+    <section class="panel outside"><h3>Kütüphanenin dışında ${YERLESIM.salonlar.length} grup salonu</h3>
+      <div class="plan" style="margin:0"><svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Yan yana duran üç grup salonunun planı">
+        ${drawn.map(r => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" class="floor" style="stroke:var(--ink);stroke-width:5"/>${seg([r.kapi, r.y + r.h, r.kapi + 32, r.y + r.h], "gap")}<path class="leaf" d="M${r.kapi} ${r.y + r.h}v-32a32 32 0 0 1 32 32"/>${box(r.masa, "wood")}${r.sandalye.map(([x, y]) => `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="4" fill="#8aa19b"/>`).join("")}${label(r.x + r.w / 2, r.y + r.h + 22, r.ad + (r.tahmini ? " ?" : ""), "grp")}`).join("")}
+      </svg></div>
+      <ul class="plain">${YERLESIM.salonlar.map(r => `<li><b>${esc(guess(r))}:</b> ${esc(r.bilgi)}</li>`).join("")}</ul></section>
+    <div style="display:grid;gap:14px"><section class="panel"><h3>Salonları kullanma kuralları</h3><ul class="plain">${YERLESIM.salonKurallari.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>
+    <section class="panel"><h3>Bireysel çalışma odaları (${YERLESIM.odalar[0].kod}–${YERLESIM.odalar.at(-1).kod})</h3><p class="small">${esc(YERLESIM.odaNotu)}</p></section></div>
+  </div>`;
 }
 
 function forecastStrip() {
@@ -885,51 +936,54 @@ function codeEntry(id, purpose) {
   return `<form class="code-entry" data-code-for="${id}" data-purpose="${purpose}" autocomplete="off"><input inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-label="${id} masasının 4 haneli kodu"><button class="btn b-ink" type="submit">Doğrula</button></form><div class="err" data-err="${id}" role="alert"></div>${hint}`;
 }
 
-/* "12 masanın 7'si" için sayıya göre iyelik eki */
-const numSuffix = n => ["ı", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u", "u", "i", "si"][n] || "i";
+/* "35 masanın 20'si" için sayıya göre iyelik eki */
+const numSuffix = n => n % 10 ? ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"][n % 10] : ({ 10: "u", 20: "si", 30: "u", 40: "ı", 50: "si", 60: "ı", 70: "i", 80: "i", 90: "ı" }[n % 100] || (n ? "ü" : "ı"));
 function viewSalon() {
   const all = store.get("desks"); const now = Date.now();
   const st = DESKS.map(id => ({ id, d: all[id], s: statusOf(all[id], now), z: zoneOf(id) }));
   const c = { bos: 0, dolu: 0, molada: 0, ayrildi: 0 }; st.forEach(x => c[x.s]++);
   const q = ui.q.trim().toUpperCase().replace(/[\s-]/g, "");
-  const shown = st.filter(x => (ui.filter === "tumu" || x.s === ui.filter) && (ui.zone === "tumu" || x.z?.id === ui.zone) && settings.prefs.every(p => CONFIG.desks[x.id].includes(p)) && (!q || x.id.replace("-", "").includes(q)));
+  const shown = st.filter(x => (ui.filter === "tumu" || x.s === ui.filter) && (ui.zone === "tumu" || x.z?.id === ui.zone) && settings.prefs.every(p => attrsOf(x.id).includes(p)) && (!q || x.id.replace("-", "").includes(q) || TABLES[x.id].grup === q));
   const mine = myDesk();
   const chip = (attr, k, t, pressed, extra = "") => `<button class="chip" ${attr}="${k}" aria-pressed="${pressed}">${extra}${t}</button>`;
   const favs = settings.favs.filter(id => DESKS.includes(id));
-  return header() + `
-  <section class="hero">
-    <h1 class="headline">${c.bos ? `<span class="n">${DESKS.length}</span> masanın <span class="n">${c.bos}</span>'${numSuffix(c.bos)} şu an boş.` : "Şu an boş masa yok."}</h1>
-    <div class="counts"><span><i class="dot d-bos"></i>${c.bos} boş</span><span><i class="dot d-ayrildi"></i>${c.ayrildi} ayrıldı</span><span><i class="dot d-dolu"></i>${c.dolu} dolu</span><span><i class="dot d-molada"></i>${c.molada} molada</span></div>
-  </section>
-  <div class="layout">
-    <div>
-      ${plan(st, shown, now)}
-      <div class="filters" role="group" aria-label="Durum">${chip("data-filter", "tumu", "Tümü", ui.filter === "tumu")}${chip("data-filter", "bos", "Boş", ui.filter === "bos")}${chip("data-filter", "ayrildi", "Ayrıldı", ui.filter === "ayrildi")}${chip("data-filter", "dolu", "Dolu", ui.filter === "dolu")}${chip("data-filter", "molada", "Molada", ui.filter === "molada")}</div>
-      <div class="filters" role="group" aria-label="Bölge">${chip("data-zone", "tumu", "Tüm bölgeler", ui.zone === "tumu")}${CONFIG.zones.map(z => chip("data-zone", z.id, z.name, ui.zone === z.id)).join("")}</div>
-      <div class="filters" role="group" aria-label="Masa özellikleri">${Object.entries(ATTR).map(([k, a]) => chip("data-pref", k, a.t, settings.prefs.includes(k), a.i)).join("")} ${srcTag("tercih")}</div>
-      <label class="search"><span class="sr-only">Masa kodu ara</span>${ICON.search}<input id="q" inputmode="search" placeholder="Masa kodu ara (ör. M-05)" value="${esc(ui.q)}" autocomplete="off"></label>
-      <p class="small muted" style="margin-top:8px">${shown.length} masa gösteriliyor.</p>
-    </div>
-    <aside class="side">
-      ${mine ? sessionPanel(mine) : `<section class="panel"><h3>Bana masa öner ${srcTag("tercih")}</h3>
-        <p class="small muted">Seçtiğin özelliklere, bölgeye ve favorilerine göre en uygun boş masayı planda yeşil çerçeveyle gösterir.</p>
+  const attrs = Object.entries(ATTR).filter(([k]) => DESKS.some(id => attrsOf(id).includes(k)));
+  const hero = `<h1 class="headline">${c.bos ? `<span class="n">${DESKS.length}</span> masanın <span class="n">${c.bos}</span>'${numSuffix(c.bos)} şu an boş.` : "Şu an boş masa yok."}</h1>
+    <div class="counts"><span><i class="dot d-bos"></i>${c.bos} boş</span><span><i class="dot d-ayrildi"></i>${c.ayrildi} ayrıldı</span><span><i class="dot d-dolu"></i>${c.dolu} dolu</span><span><i class="dot d-molada"></i>${c.molada} molada</span></div>`;
+  const filters = `<div><div class="filters" style="margin-top:0" role="group" aria-label="Durum">${chip("data-filter", "tumu", "Tümü", ui.filter === "tumu")}${chip("data-filter", "bos", "Boş", ui.filter === "bos")}${chip("data-filter", "ayrildi", "Ayrıldı", ui.filter === "ayrildi")}${chip("data-filter", "dolu", "Dolu", ui.filter === "dolu")}${chip("data-filter", "molada", "Molada", ui.filter === "molada")}</div>
+      <div class="filters" role="group" aria-label="Bölge ve özellik">${chip("data-zone", "tumu", "Tüm bölgeler", ui.zone === "tumu")}${YERLESIM.bolgeler.map(z => chip("data-zone", z.id, z.name, ui.zone === z.id)).join("")}${attrs.map(([k, a]) => chip("data-pref", k, a.t, settings.prefs.includes(k), a.i)).join("")}</div>
+      <label class="search"><span class="sr-only">Masa ya da grup kodu ara</span>${ICON.search}<input id="q" inputmode="search" placeholder="Masa ya da grup ara (M-05, S3)" value="${esc(ui.q)}" autocomplete="off"></label>
+      <p class="small muted" style="margin:8px 0 0">${shown.length} masa gösteriliyor.</p></div>`;
+  const next = mine ? sessionPanel(mine) : `<section class="panel"><h3>Bana masa öner ${srcTag("tercih")}</h3>
+        <p class="small muted">Seçtiğin bölgeye, özelliklere ve favorilerine göre en uygun boş masayı planda yeşil çerçeveyle gösterir.</p>
         <button class="btn b-primary b-block" data-act="recommend">${ICON.spark}<span>Bana masa öner</span></button>
-        ${ui.rec ? `<div class="box info">Önerim: <b>${ui.rec}</b> (${esc(zoneOf(ui.rec)?.name)}${CONFIG.desks[ui.rec].length ? ", " + CONFIG.desks[ui.rec].map(a => ATTR[a].t.toLowerCase()).join(", ") : ""}). <button class="linkbtn" data-open="${ui.rec}">Masayı aç</button></div>` : ""}
+        ${ui.rec ? `<div class="box info">Önerim: <b>${ui.rec}</b> (${esc(placeOf(ui.rec))}${attrsOf(ui.rec).length ? ", " + attrsOf(ui.rec).map(a => ATTR[a].t.toLowerCase()).join(", ") : ""}). <button class="linkbtn" data-open="${ui.rec}">Masayı aç</button></div>` : ""}
         ${isBanned() ? `<div class="box bad">Ön ayırma ${fmtDate(userOf().banUntil)} tarihine kadar kapalı. Masada QR okutarak çalışabilirsin.</div>` : ""}
-      </section>`}
-      <section class="panel"><h3>Favorilerim ${srcTag("favori")}</h3>
-        ${favs.length ? `<div class="favrow">${favs.map(id => { const s = statusOf(all[id], now); return `<button class="favitem" data-open="${id}"><span><b>${id}</b> <span class="small muted">${esc(zoneOf(id)?.name)}</span></span>${pill(s)}</button>`; }).join("")}</div>` : `<p class="small muted">Masa detayında yıldıza dokunarak en fazla ${CONFIG.maxFavorites} masa ekleyebilirsin.</p>`}
-      </section>
-      <div style="margin-top:14px">${forecastStrip()}</div>
-    </aside>
-  </div>`;
+      </section>`;
+  const urgent = mine && all[mine].report;   // bildirim kutusu avluya sığmaz, planın üstüne çıkar
+  const favPanel = `<section class="panel"><h3>Favorilerim ${srcTag("favori")}</h3>
+        ${favs.length ? `<div class="favrow">${favs.map(id => { const s = statusOf(all[id], now); return `<button class="favitem" data-open="${id}"><span><b>${id}</b> <span class="small muted">${esc(placeOf(id))}</span></span>${pill(s)}</button>`; }).join("")}</div>` : `<p class="small muted">Masa detayında yıldıza dokunarak en fazla ${CONFIG.maxFavorites} masa ekleyebilirsin.</p>`}
+      </section>`;
+  const note = `<p class="small muted" style="margin:10px 2px 0">Plan, Aralık 2026'da çekilen fotoğraflardan çizildi. Ölçeksizdir; masaların tam yeri yaklaşıktır.</p>`;
+  return header() + (wide.matches ? `
+  ${urgent ? `<div style="max-width:560px">${next}</div>` : ""}
+  ${plan(st, shown, now, hero + (mine ? "" : filters) + (urgent ? "" : next))}
+  ${legend()}${note}
+  ${mine ? `<div style="margin-top:18px">${filters}</div>` : ""}
+  <div class="cards">${favPanel}${forecastStrip()}</div>` : `
+  <section class="hero">${hero}</section>
+  ${mine ? next : ""}
+  <div style="margin-top:14px">${filters}</div>
+  ${plan(st, shown, now)}
+  ${legend()}${note}
+  <div class="cards">${mine ? "" : next}${favPanel}${forecastStrip()}</div>`) + otherAreas();
 }
 
 function viewDesk(id, via) {
   if (!DESKS.includes(id)) return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Geri">${ICON.back}</a></div><div class="panel empty">“${esc(id)}” adında bir masa yok.</div>`;
   const d = store.get("desks")[id]; const now = Date.now(); const s = statusOf(d, now);
   const mine = d && d.owner === ME && s !== "bos"; const other = myDesk(); const fav = settings.favs.includes(id);
-  const attrs = CONFIG.desks[id];
+  const attrs = attrsOf(id);
   let body = "";
   if (mine) body = sessionPanel(id);
   else if (s === "bos") {
@@ -955,7 +1009,7 @@ function viewDesk(id, via) {
       <div class="stack"><a class="btn b-soft" href="#/">Boş masalara bak</a></div></section>`;
   }
   return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Salona dön">${ICON.back}</a></div>
-    <div class="deskhead"><div><h1>${id}</h1><div class="muted">${esc(zoneOf(id)?.name)}</div></div>
+    <div class="deskhead"><div><h1>${id}</h1><div class="muted">${esc(placeOf(id))} grubu · normalde ${YERLESIM.kapasite.normal}, yoğunlukta ${YERLESIM.kapasite.yogun} kişilik</div></div>
       <div style="display:flex;gap:8px;align-items:center">${pill(s)}<button class="iconbtn" data-fav="${id}" aria-pressed="${fav}" aria-label="${fav ? "Favorilerden çıkar" : "Favorilere ekle"}">${ICON.star(fav)}</button></div></div>
     ${attrs.length ? `<div class="attrs">${attrs.map(a => `<span class="attr">${ATTR[a].i}${ATTR[a].t}</span>`).join("")}</div>` : ""}
     <div class="detail-grid"><div>${body}</div><div>${ui.admin ? qrPanel(id) : ""}</div></div>`;
@@ -1016,7 +1070,7 @@ function viewSources(focus) {
   <ul class="small" style="max-width:70ch">
     <li><b>Turnike, yüz tanıma, mola çıkış cihazı</b> (NWPU, ECNU, BEUN): donanımsız tasarım ilkesine ve KVKK açısından anonimlik ilkesine aykırı.</li>
     <li><b>Wi-Fi, termal ya da kamera sensörleri</b> (Waitz, Butlr, VACAN): bütçe 2.545 ₺; doluluğu QR beyanı ve tahminle göstermek yeterli.</li>
-    <li><b>Günler önceden rezervasyon</b> (ULB, Utrecht, Wuhan): 12 masalık salonda boş masa kapatmayı artırır; yalnızca 15 dakikalık “yoldayım” ayırması alındı.</li>
+    <li><b>Günler önceden rezervasyon</b> (ULB, Utrecht, Wuhan): 35 masalık kütüphanede boş masa kapatmayı artırır; yalnızca 15 dakikalık “yoldayım” ayırması alındı.</li>
     <li><b>e-Devlet ya da öğrenci kartıyla giriş</b> (Samsun KOHA, BEUN): etik kurul protokolü kişisel veri toplanmamasını şart koşuyor.</li>
   </ul>`;
 }
@@ -1027,7 +1081,7 @@ function viewSign() {
   const link = new URL("./", location.href).href;
   let qr = ""; if (typeof qrcode === "function") { const q = qrcode(0, "M"); q.addData(link); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); }
   return `<div class="sign"><div><h1>Boş masalar</h1><p style="font-size:20px;opacity:.8;margin-top:8px">${esc(CONFIG.libraryName)} · ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}</p></div>
-    <div class="sign-zones">${CONFIG.zones.map(z => { const ds = DESKS.filter(id => zoneOf(id).id === z.id); const free = ds.filter(id => statusOf(all[id], now) === "bos").length;
+    <div class="sign-zones">${YERLESIM.bolgeler.map(z => { const ds = DESKS.filter(id => zoneOf(id).id === z.id); const free = ds.filter(id => statusOf(all[id], now) === "bos").length;
       return `<div class="sign-zone"><div style="font-size:26px;font-weight:700">${esc(z.name)}</div><div class="big ${free ? "" : "full"}">${free}</div><div style="font-size:20px;opacity:.8">/ ${ds.length} masa boş</div>
       <div class="sign-row">${ds.map(id => `<i style="background:${col[statusOf(all[id], now)]}">${id.slice(2)}</i>`).join("")}</div></div>`; }).join("")}</div>
     <div class="sign-foot"><span>Masanı seç, masadaki QR'ı okut. Mola hakların: ${CONFIG.shortBreak.perDay} kısa, ${CONFIG.longBreak.perDay} uzun.</span><div class="qr">${qr}</div></div></div>`;
@@ -1068,7 +1122,7 @@ function viewResearch() {
     </tbody></table></div>` : `<div class="panel empty">Henüz kayıt yok.</div>`}
     <p class="note">Turuncu satırlar hızlı test modunda üretildi; analizden çıkarılmalı.</p>`;
 }
-const EXPORT_FIELDS = ["id", "zaman", "anon", "olay", "masa", "bolge", "giris_yolu", "ayirmadan", "masa_bulma_suresi_sn", "oturum_hakki_dk", "oturum_suresi_dk", "mola_turu", "mola_suresi_dk", "yemek_saati", "mola_sayisi", "uzatildi", "uzatma_dk", "tur", "kayit_eden", "hizli_mod", "surum"];
+const EXPORT_FIELDS = ["id", "zaman", "anon", "olay", "masa", "bolge", "grup", "giris_yolu", "ayirmadan", "masa_bulma_suresi_sn", "oturum_hakki_dk", "oturum_suresi_dk", "mola_turu", "mola_suresi_dk", "yemek_saati", "mola_sayisi", "uzatildi", "uzatma_dk", "tur", "kayit_eden", "hizli_mod", "surum"];
 function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function exportCSV() { const q = v => { v = v == null ? "" : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; download(`dijital-duzen-2-olaylar-${today()}.csv`, "\ufeff" + [EXPORT_FIELDS.join(","), ...store.getEvents().map(r => EXPORT_FIELDS.map(f => q(r[f])).join(","))].join("\n"), "text/csv;charset=utf-8"); }
 function exportJSON() { download(`dijital-duzen-2-olaylar-${today()}.json`, JSON.stringify({ veri_seti: "Dijital Düzen 2.0 anonim kullanım olayları", surum: VERSION, olusturulma: new Date().toISOString(), lisans: "CC BY 4.0", olay_turleri: EVENT_LABELS, kurallar: { oturum_dk: CONFIG.sessionMinutes, ayirma_dk: CONFIG.holdMinutes, kisa_mola: CONFIG.shortBreak, uzun_mola: CONFIG.longBreak, tolerans_dk: CONFIG.graceMinutes, gunluk_limit_dk: CONFIG.dailyLimitMinutes, bildirim_dk: CONFIG.reportMinutes }, olaylar: store.getEvents() }, null, 2), "application/json"); }
@@ -1186,7 +1240,7 @@ document.addEventListener("click", async e => {
     saveSettings(); return render(); }
   const tab = e.target.closest(".tab"); if (tab) { if (tab.dataset.route === "ayarlar") return openSettings(); location.hash = { salon: "#/", benim: "#/benim", kaynaklar: "#/kaynaklar", arastirma: "#/arastirma" }[tab.dataset.route]; return; }
   const a = e.target.closest("[data-act]"); if (!a) return;
-  a.disabled = true;
+  a.disabled = true; let scrollPlan = false;
   try {
     const id = a.dataset.id, act = a.dataset.act;
     if (act === "reserve") await reserve(id);
@@ -1198,14 +1252,15 @@ document.addEventListener("click", async e => {
     else if (act === "end") await endSession(id);
     else if (act === "report") await reportDesk(id);
     else if (act === "presence") await confirmPresence(id);
-    else if (act === "recommend") { ui.rec = recommend(); if (ui.rec) await logEvent("oneri_kullanildi", ui.rec, { tercihler: settings.prefs.join("|") }); else toast("Şu an boş masa yok. Tahmin şeridinden daha sakin bir saat seç."); }
+    else if (act === "recommend") { ui.rec = recommend(); if (ui.rec) await logEvent("oneri_kullanildi", ui.rec, { tercihler: settings.prefs.join("|") }), toast(`Önerim: ${ui.rec} (${placeOf(ui.rec)})`), scrollPlan = !wide.matches; else toast("Şu an boş masa yok. Tahmin şeridinden daha sakin bir saat seç."); }
     else if (act === "csv") exportCSV();
     else if (act === "json") exportJSON();
   } catch (err) { console.error(err); toast("Bir hata oluştu: " + err.message); }
-  finally { a.disabled = false; render(); }
+  finally { a.disabled = false; render(); if (scrollPlan) $(".t.rec")?.scrollIntoView({ block: "center" }); }
 });
 $("#sheet-bg").onclick = closeSettings;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSettings(); });
+wide.addEventListener("change", () => render());
 addEventListener("hashchange", () => { stopScan(); render(); });
 
 /* Saniyelik güncelleme */
@@ -1215,7 +1270,7 @@ function tick() {
   document.querySelectorAll("[data-tick]").forEach(el => { const d = all[el.dataset.tick]; const s = statusOf(d, now);
     if (s === "bos") { changed = true; return; }
     el.textContent = s === "dolu" ? fmtClock(d.sessionEnd - now) : s === "ayrildi" ? fmtMS(d.holdEnd - now) : inGrace(d, now) ? fmtMS(d.breakEnd + d.graceMs - now) : fmtMS(d.breakEnd - now);
-    if (s === "molada" && inGrace(d, now) && !document.querySelector(".tbl.tol, .session .box.bad")) changed = true; });
+    if (s === "molada" && inGrace(d, now) && !document.querySelector(".t.tol, .session .box.bad")) changed = true; });
   document.querySelectorAll("[data-when]").forEach(el => { const d = all[el.dataset.when]; el.textContent = shortWhen(d, statusOf(d, now), now); });
   document.querySelectorAll("[data-rep]").forEach(el => { const d = all[el.dataset.rep]; if (d && d.report) el.textContent = fmtMS(d.report.deadline - now); });
   document.querySelectorAll("[data-prog]").forEach(el => { const d = all[el.dataset.prog]; if (!d) return; const s = statusOf(d, now);

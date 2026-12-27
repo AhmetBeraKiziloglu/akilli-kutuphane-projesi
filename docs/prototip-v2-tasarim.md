@@ -57,17 +57,17 @@ Bağlantıların tamamı uygulamadaki Kaynaklar sekmesinde ve Benzer Uygulamalar
 
 - **Turnike, yüz tanıma, mola çıkış cihazı** (NWPU, ECNU, BEUN): donanımsız tasarım ilkesine ve anonimlik ilkesine aykırı.
 - **Wi‑Fi, termal ya da kamera sensörleri** (Waitz, Butlr, VACAN): 2.545 ₺'lik bütçeyi aşar; doluluk QR beyanı ve tahminle gösteriliyor.
-- **Günler önceden rezervasyon** (ULB, Utrecht, Wuhan): 12 masalık salonda masaları boşuna kapatır.
+- **Günler önceden rezervasyon** (ULB, Utrecht, Wuhan): 35 masalık kütüphanede masaları boşuna kapatır.
 - **e-Devlet veya öğrenci kartıyla giriş** (Samsun KOHA, BEUN): etik kurul protokolü kişisel veri toplanmamasını şart koşuyor. Uyarı puanları yalnızca `ANON-XXXXXX` kimliğine bağlı.
 
 ## 5. Yeni tasarım
 
-- **Odak noktası salon planı.** Masalar, üstten bakılmış birer masa ve sandalye olarak çiziliyor; pencere duvarı, iki salon ve giriş kapısı planda. Masanın köşesindeki küçük simgeler özellikleri (priz, pencere, lamba, erişilebilir), yıldız favoriyi gösterir.
+- **Odak noktası salon planı.** Plan, EBF Kütüphanesi krokisinden çiziliyor (bkz. bölüm 9). Geniş ekranda sayılar, süzgeçler ve oturum paneli planın iç avlu boşluğunda durur; telefonda salon ve koridor iki ayrı parça olarak gösterilir. Sarı nokta favoriyi gösterir.
 - **Durum renkleri** bağlam dosyasındaki gibi: Boş `#16a34a`, Dolu `#dc2626`, Molada `#d97706`. Yeni “Ayrıldı” durumu çizgili mor (`#4f46e5`): sahibi yolda.
-- **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “12 masanın 7'si şu an boş.”
+- **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “35 masanın 22'si şu an boş.”
 - **Yazı tipleri:** başlıklarda Bricolage Grotesque; gövdede düşük görme için tasarlanmış Atkinson Hyperlegible (Braille Institute).
 - **Kaynak etiketleri:** her yeni özelliğin yanında kaynağını gösteren küçük yeşil etiket var.
-- Masaüstünde plan solda, oturum ve öneri paneli sağda; telefonda alt alta. Alt menü: Salon, Masam, Kaynaklar, (gizli) Araştırma, Ayarlar.
+- Alt menü: Salon, Masam, Kaynaklar, (gizli) Araştırma, Ayarlar.
 
 ## 6. Durum makinesi
 
@@ -104,9 +104,26 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 5. Başka bir dolu masanın sayfasında kodu girip **Masa boş görünüyor** de; sahibi 10 saniyede dönmezse masa boşalır.
 6. Giriş tabelası için: `http://localhost:8000/?tabela=1`.
 
+## 9. Gerçek kütüphane yerleşimi (2.1.0)
+
+27 Aralık 2026'da örnek 12 masalık plan kaldırıldı; yerine fotoğraflardan çizilen EBF Kütüphanesi krokisi kondu.
+
+| Alan | Gruplar | Masalar | Uygulamada |
+|---|---|---|---|
+| Açık çalışma salonu | S1–S11 | M-01 … M-31 | Ayrılabilir |
+| Duvar kenarı | D1–D4 | M-32 … M-35 | Ayrılabilir |
+| Bireysel odalar | K1–K6 | – | Yalnızca bilgi |
+| Dışarıdaki 4 grup salonu | Salon 1–4 | – | Yalnızca bilgi (başvuru kütüphane şefliğine) |
+
+- Bütün yerleşim [`yerlesim.js`](../yerlesim.js) dosyasında; uygulama ve `qr.html` aynı dosyayı okur. Yeni masa için gruba bir satır eklemek yeterli.
+- M-01 … M-12 etiketlerinin QR bağlantıları ve 4 haneli kodları değişmedi, ama bu numaralar artık krokideki S1–S4 masalarını gösteriyor.
+- Kesin olmayan bilgiler uygulamada da öyle yazıyor: Salon 1 ve 4'ün numarası, grup alt sınırı (4 mü 6 mı), görülmeyen 4 bireysel oda ve Salon 4'ün içi.
+- 2.0.0 ile 2.1.0 kayıtlarında aynı masa numarası farklı masayı gösterir. Analizde `surum` alanına göre ayır. Yeni `grup` alanı S1, D2 gibi grup kodunu tutar.
+
 ## Sınırlılıklar
 
 - Konum doğrulamadaki kütüphane koordinatı yaklaşık; pilot öncesi kapıda ölçülüp `CONFIG.geo` güncellenmeli.
 - Yoğunluk tahminindeki başlangıç profili örnektir; gerçek veri biriktikçe kendiliğinden yerini alır.
-- Masa özellikleri (`CONFIG.desks`) örnektir; salonda yerinde gözlemle düzeltilmeli.
+- Masa özelliklerinden yalnızca pencere kenarı işaretli (krokiden). Priz, lamba ve erişilebilirlik yerinde bakılınca `yerlesim.js`'e eklenmeli.
+- Bir masa tek oturumla dolu sayılır. Gerçekte her masa normalde 2, yoğunlukta 4 kişi alıyor; aynı masada birden çok oturum henüz desteklenmiyor.
 - Uyarı puanları cihaza atanan anonim kimliğe bağlı. Tarayıcı verisini silen öğrenci puanlarını sıfırlar; bu, anonimlik için bilerek kabul edilen bir ödünleşimdir.
