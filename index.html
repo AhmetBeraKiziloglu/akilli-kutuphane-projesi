@@ -322,7 +322,7 @@ const CONFIG = {
   firebaseDatabaseURL: "",           // boşsa yerel görünüm
   libraryName: "Eğitim Bilimleri Fakültesi Kütüphanesi",
   sessionMinutes: 180,
-  holdMinutes: 15,            // "Yoldayım" ön ayırma, QR ile check-in süresi (LibCal / Chope@NUS / BEUN)
+  holdMinutes: 10,            // "Yoldayım" ön ayırma, QR ile check-in süresi (LibCal / Chope@NUS / BEUN)
   shortBreak: { minutes: 15, perDay: 6 },   // Samsun KOHA pilotu
   longBreak: { minutes: 60, perDay: 2 },    // Samsun KOHA pilotu
   graceMinutes: 5,            // Mola bitince tolerans (Samsun KOHA)
@@ -340,7 +340,7 @@ const CONFIG = {
   fastScale: 60, adminTapCount: 5,
   codeSalt: "dijital-duzen-2026"     // qr.html ile aynı: etiketlerdeki 4 haneli kodlar geçerli
 };
-const VERSION = "2.3.1";
+const VERSION = "2.3.2";
 if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONFIG);
 
 /* ---------------------------------------------------------------------
@@ -348,8 +348,8 @@ if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONF
  *    Arayüzdeki her "kaynak" etiketi buradaki bir kayda bağlanır.
  * ------------------------------------------------------------------- */
 const FEATURES = [
-  { id: "yoldayim", title: "Yoldayım: 15 dakikalık ön ayırma ve QR ile check-in",
-    what: "Listeden seçilen masa hemen dolmaz; 15 dakikalığına mor renkle ayrılır. Masaya gelince QR okutulur ya da 4 haneli kod girilir. 15 dakikada gelinmezse ayırma kendiliğinden düşer. Masada QR okutan öğrenci ise doğrudan oturum başlatır.",
+  { id: "yoldayim", title: "Yoldayım: 10 dakikalık ön ayırma ve QR ile check-in",
+    what: "Listeden seçilen masa hemen dolmaz; 10 dakikalığına mor renkle ayrılır. Masaya gelince QR okutulur ya da 4 haneli kod girilir. 10 dakikada gelinmezse ayırma kendiliğinden düşer. Masada QR okutan öğrenci ise doğrudan oturum başlatır.",
     why: "v1.2'de listeden dokunmak masayı 3 saatliğine dolduruyordu; öğrenci masaya hiç gitmeden yer tutabiliyordu.",
     from: [
       { name: "LibCal Seats", where: "Springshare, ABD (ULiège, SMU, UNSW…)", detail: "Check-in yapılmazsa rezervasyon otomatik iptal", url: "https://springshare.com/uses/space-bookings.html" },
@@ -617,7 +617,7 @@ const STRIKE_TXT = { gelinmedi: "ayırdığın yere gelmedin", mola_asimi: "mola
 /* ---------------------------------------------------------------------
  * 7) MASA DURUM MAKİNESİ
  *   Aşağıdaki durumlar masadaki tek bir yer (kişi) içindir.
- *   BOŞ ─listeden─▶ AYRILDI (15 dk) ─QR/kod─▶ DOLU
+ *   BOŞ ─listeden─▶ AYRILDI (10 dk) ─QR/kod─▶ DOLU
  *   BOŞ ─masada QR/kod─▶ DOLU ─kısa/uzun mola─▶ MOLADA (+5 dk tolerans) ─döndüm─▶ DOLU
  *   DOLU ─bildirildi─▶ (10 dk içinde sahibi kod girmezse) BOŞ
  *   Tüm süreler hedef zaman damgası farkından hesaplanır.
@@ -1112,7 +1112,7 @@ function viewSources(focus) {
   <h2>Karşılaştırma</h2>
   <div class="tablewrap"><table class="cmp"><thead><tr><th>Sistem</th><th>Masada QR</th><th>Mola</th><th>Gelinmezse / aşılırsa</th><th>Ek donanım</th></tr></thead><tbody>
     <tr><td><b>Dijital Düzen 1.2</b></td><td>Evet</td><td>15 dk, sınırsız</td><td>Mola dolunca hemen boşalır</td><td>Yok</td></tr>
-    <tr><td><b>Dijital Düzen 2.0</b></td><td>Evet + isteğe bağlı konum</td><td>6×15 dk + 2×60 dk</td><td>15 dk ayırma, 5 dk tolerans, bildirim, uyarı puanı</td><td>Yok (tabela için mevcut bir ekran)</td></tr>
+    <tr><td><b>Dijital Düzen 2.0</b></td><td>Evet + isteğe bağlı konum</td><td>6×15 dk + 2×60 dk</td><td>10 dk ayırma, 5 dk tolerans, bildirim, uyarı puanı</td><td>Yok (tabela için mevcut bir ekran)</td></tr>
     ${SIMILAR.map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.qr)}</td><td>${esc(s.mola)}</td><td>${esc(s.auto)}</td><td>${esc(s.hw)}</td></tr>`).join("")}
   </tbody></table></div>
   <h2>Yeni özellikler ve kaynakları</h2>
@@ -1122,7 +1122,7 @@ function viewSources(focus) {
   <ul class="small" style="max-width:70ch">
     <li><b>Turnike, yüz tanıma, mola çıkış cihazı</b> (NWPU, ECNU, BEUN): donanımsız tasarım ilkesine ve KVKK açısından anonimlik ilkesine aykırı.</li>
     <li><b>Wi-Fi, termal ya da kamera sensörleri</b> (Waitz, Butlr, VACAN): bütçe 2.545 ₺; doluluğu QR beyanı ve tahminle göstermek yeterli.</li>
-    <li><b>Günler önceden rezervasyon</b> (ULB, Utrecht, Wuhan): bu büyüklükte bir kütüphanede boş masa kapatmayı artırır; yalnızca 15 dakikalık “yoldayım” ayırması alındı.</li>
+    <li><b>Günler önceden rezervasyon</b> (ULB, Utrecht, Wuhan): bu büyüklükte bir kütüphanede boş masa kapatmayı artırır; yalnızca 10 dakikalık “yoldayım” ayırması alındı.</li>
     <li><b>e-Devlet ya da öğrenci kartıyla giriş</b> (Samsun KOHA, BEUN): etik kurul protokolü kişisel veri toplanmamasını şart koşuyor.</li>
   </ul>`;
 }

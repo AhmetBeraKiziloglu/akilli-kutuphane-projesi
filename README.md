@@ -1,6 +1,6 @@
 # Dijital Düzen
 
-**Üniversite kütüphanelerinde QR kod tabanlı akıllı alan yönetimi.** Sensör ve donanım gerektirmeden, masaya yapıştırılan bir QR etiketi ile 3 saatlik adil çalışma oturumu ve 15 dakikalık mola kuralını uygulayan web/mobil prototip (güncel sürüm 2.3.1; EBF Kütüphanesi krokisine göre 37 masa, 6 bireysel oda, 4 grup salonu ve 29 bilgisayar).
+**Üniversite kütüphanelerinde QR kod tabanlı akıllı alan yönetimi.** Sensör ve donanım gerektirmeden, masaya yapıştırılan bir QR etiketi ile 3 saatlik adil çalışma oturumu ve 15 dakikalık mola kuralını uygulayan web/mobil prototip (güncel sürüm 2.3.2; EBF Kütüphanesi krokisine göre 37 masa, 6 bireysel oda, 4 grup salonu ve 27 bilgisayar).
 
 > Proje: *Dijital Düzen: Üniversite Kütüphanelerinde QR Kod Tabanlı Akıllı Alan Yönetiminin Öğrenme Motivasyonuna Etkisi*
 > Yürütücü: Ahmet Bera Kızıloğlu · Uygulama alanı: Ankara Üniversitesi Eğitim Bilimleri Fakültesi Kütüphanesi çalışma salonları
@@ -152,7 +152,7 @@ Ankara Üniversitesi Etik Kurulu'na sunulacak doldurulmuş belgeler. İletişim 
 
 ### 13. Dijital Düzen 2.0 prototipi
 
-Benzer uygulamalar listesinden Dijital Düzen'e en çok benzeyen sistemler (Samsun KOHA pilotu, BEUN Cep Kütüphanem, Shenzhen Ü., LibCal Seats, Chope@NUS, Affluences) seçildi ve 12 yeni özellik eklendi: 15 dakikalık “yoldayım” ayırması, günlük 6 kısa + 2 uzun mola hakkı, 5 dk tolerans, boş görünen masayı bildirme, adil kullanım puanı, konum doğrulama, tercihe göre masa önerisi, favoriler, süre uzatma, yoğunluk tahmini ve giriş tabelası. Her özelliğin hangi sistemden alındığı belgede ve uygulamanın Kaynaklar sekmesinde yazılı. 1.2 sürümü `v1/` altında olduğu gibi duruyor.
+Benzer uygulamalar listesinden Dijital Düzen'e en çok benzeyen sistemler (Samsun KOHA pilotu, BEUN Cep Kütüphanem, Shenzhen Ü., LibCal Seats, Chope@NUS, Affluences) seçildi ve 12 yeni özellik eklendi: 10 dakikalık “yoldayım” ayırması, günlük 6 kısa + 2 uzun mola hakkı, 5 dk tolerans, boş görünen masayı bildirme, adil kullanım puanı, konum doğrulama, tercihe göre masa önerisi, favoriler, süre uzatma, yoğunluk tahmini ve giriş tabelası. Her özelliğin hangi sistemden alındığı belgede ve uygulamanın Kaynaklar sekmesinde yazılı. 1.2 sürümü `v1/` altında olduğu gibi duruyor.
 
 Ana adreste artık 2.0 açılıyor; eski 1.2 sürümü `v1/` altında.
 
@@ -160,7 +160,7 @@ Ana adreste artık 2.0 açılıyor; eski 1.2 sürümü `v1/` altında.
 
 ![Dijital Düzen 2.0 salon ekranı](docs/ekran-goruntuleri/v2/01-salon.png)
 
-**Gerçek kütüphane yerleşimi (29 Aralık 2026):** Plan EBF Kütüphanesi krokisinden çiziliyor ve dört alanı kapsıyor: ana salon (37 masa, M-01 … M-37), 6 bireysel oda (K1–K6), kütüphanenin dışındaki 4 grup salonu ve 29 bilgisayarlı sınıf (B1–B29). Hepsinde ayırma, QR ile oturum, mola, bildirim ve otomatik boşalma çalışıyor. Ana salonda bir masaya birden fazla öğrenci ayrı ayrı oturabiliyor: masa normalde 2 kişide doluyor, hiçbir masada 2 kişilik yer kalmayınca sınır 4'e çıkıyor (bankonun yanındaki masa hep 2 kişilik). Odalar ve grup salonları bütünüyle ayrılıyor; grup salonu en az 4 kişi istiyor ve 09.00–17.30 dışında kapalı. Yerleşim ve bu kurallar [`yerlesim.js`](yerlesim.js) dosyasında; bir şey değişince yalnızca o dosya düzenleniyor. Yukarıdaki raporlar ve 1.2 sürümü 12 masalık ilk düzeni anlatır.
+**Gerçek kütüphane yerleşimi (29 Aralık 2026):** Plan EBF Kütüphanesi krokisinden çiziliyor ve dört alanı kapsıyor: ana salon (37 masa, M-01 … M-37), 6 bireysel oda (K1–K6), kütüphanenin dışındaki 4 grup salonu ve öğrencilere açık 27 bilgisayarlı sınıf (B1–B12, B15–B29). Hepsinde ayırma, QR ile oturum, mola, bildirim ve otomatik boşalma çalışıyor. Ana salonda bir masaya birden fazla öğrenci ayrı ayrı oturabiliyor: masa normalde 2 kişide doluyor, hiçbir masada 2 kişilik yer kalmayınca sınır 4'e çıkıyor (bankonun yanındaki masa hep 2 kişilik). Odalar ve grup salonları bütünüyle ayrılıyor; grup salonu en az 4 kişi istiyor ve 09.00–17.30 dışında kapalı. Yerleşim ve bu kurallar [`yerlesim.js`](yerlesim.js) dosyasında; bir şey değişince yalnızca o dosya düzenleniyor. Yukarıdaki raporlar ve 1.2 sürümü 12 masalık ilk düzeni anlatır.
 
 ### 14. Hafta 3 test formları (T1–T3 ve SUS)
 

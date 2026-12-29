@@ -23,7 +23,7 @@ Seçim ölçütleri Dijital Düzen'in dört temel özelliğidir: masada QR ile o
 
 | 1.2'deki durum | Sorun | 2.0'daki çözüm |
 |---|---|---|
-| Listeden dokunmak masayı 3 saatliğine dolduruyor | Öğrenci masaya gitmeden yer tutabiliyor (hayalet rezervasyon) | Listeden yalnızca 15 dk ayırma; oturum ancak masada QR veya kodla açılıyor |
+| Listeden dokunmak masayı 3 saatliğine dolduruyor | Öğrenci masaya gitmeden yer tutabiliyor (hayalet rezervasyon) | Listeden yalnızca 10 dk ayırma; oturum ancak masada QR veya kodla açılıyor |
 | Tek tip 15 dk mola, sınırsız | Öğle yemeği sığmıyor; mola sayısı kötüye kullanılabiliyor | Günde 6×15 dk + 2×60 dk mola hakkı |
 | Mola dolunca masa anında boşalıyor | Birkaç dakika geç kalan öğrenci masasını kaybediyor | 5 dk tolerans, sonra boşalma |
 | Masanın gerçekten boş olduğu yalnızca sahibinin beyanına bağlı | Sensörsüz sistemde hayalet masa yakalanamıyor | Salondaki öğrenci bildirir, sahibi 10 dk içinde dönmezse masa boşalır |
@@ -38,7 +38,7 @@ Seçim ölçütleri Dijital Düzen'in dört temel özelliğidir: masada QR ile o
 
 | Özellik | Alındığı sistem(ler) |
 |---|---|
-| **Yoldayım: 15 dk ön ayırma + QR ile check-in** (yeni “Ayrıldı” durumu, mor) | LibCal Seats; Chope@NUS (15 dk); BEUN Cep Kütüphanem (15–25 dk); reponun ilk sunumundaki “15 dk yoldayım” fikri |
+| **Yoldayım: 10 dk ön ayırma + QR ile check-in** (yeni “Ayrıldı” durumu, mor) | LibCal Seats; Chope@NUS (15 dk); BEUN Cep Kütüphanem (15–25 dk); reponun ilk sunumundaki “15 dk yoldayım” fikri |
 | **Günlük mola hakları: 6 kısa (15 dk), 2 uzun (60 dk)**; öğle saatinde uzun mola “yemek molası” olarak görünür | Samsun KOHA pilotu (6×15 + 2×60); Shenzhen Ü. (yemekte 1 saat); NWPU (yemekte 120 dk) |
 | **Mola bitince 5 dk tolerans**, masa planda yanıp söner | Samsun KOHA pilotu (bildirim + 5 dk tolerans) |
 | **Boş görünen masayı bildir**: bildiren masada olmalı (QR/kod), masada çalışanlara sorulur, 10 dk içinde yanıt vermeyenin yeri boşalır | Shenzhen Ü. “denetle” (sahibi 30 dk içinde dönmezse ihlal) |
@@ -74,12 +74,12 @@ Bağlantıların tamamı uygulamadaki Kaynaklar sekmesinde ve Benzer Uygulamalar
 Durumlar masadaki tek bir yer (kişi) içindir. Masa, içindeki kişi sayısı sınıra ulaşınca dolu görünür (bölüm 10).
 
 ```
-BOŞ ──listeden "Yoldayım"──▶ AYRILDI (15 dk) ──masada QR/kod──▶ DOLU
+BOŞ ──listeden "Yoldayım"──▶ AYRILDI (10 dk) ──masada QR/kod──▶ DOLU
 BOŞ ──masada QR/kod──────────────────────────────────────────▶ DOLU
 DOLU ──kısa/uzun mola──▶ MOLADA ──süre bitti──▶ TOLERANS (5 dk) ──dönmedi──▶ BOŞ + uyarı puanı
 MOLADA/TOLERANS ──"Moladan döndüm"──▶ DOLU
 DOLU ──başkası bildirdi──▶ (10 dk) ──sahibi kodu girdi──▶ DOLU / ──girmedi──▶ BOŞ + uyarı puanı
-AYRILDI ──15 dk geçti──▶ BOŞ + uyarı puanı
+AYRILDI ──10 dk geçti──▶ BOŞ + uyarı puanı
 DOLU ──süre doldu / bitir──▶ BOŞ
 ```
 
@@ -101,7 +101,7 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 
 1. `python3 -m http.server 8000` → `http://localhost:8000/?admin=1`
 2. Ayarlar'dan **Hızlı test modu**nu aç (1 dk = 1 sn; deneme için masa kodları ekranda görünür).
-3. Bir masada **Yoldayım, 15 dk ayır** → kodu gir → **Çalışmaya başla**.
+3. Bir masada **Yoldayım, 10 dk ayır** → kodu gir → **Çalışmaya başla**.
 4. **15 dk mola** al, 15 saniye bekle: tolerans başlar, masa yanıp söner; 5 saniye daha bekle, masa boşalır ve Masam sekmesinde uyarı puanı görünür.
 5. Başka bir dolu masanın sayfasında kodu girip **Masa boş görünüyor** de; sahibi 10 saniyede dönmezse masa boşalır.
 6. Giriş tabelası için: `http://localhost:8000/?tabela=1`.
@@ -117,7 +117,7 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 | Ana salon, banko yanı (G) | M-37 | Kişi başına yer | 2 |
 | Bireysel odalar | K1 … K6 | Oda bütünüyle | 1 ya da 2 kişi |
 | Grup salonları | Salon 1 … Salon 4 | Salon bütünüyle | En az 4; en çok 6, 12, 7 ve 7 |
-| Bilgisayar sınıfı | B1 … B29 | Bilgisayar başına | 1 kişi |
+| Bilgisayar sınıfı | B1 … B12, B15 … B29 (27 tane) | Bilgisayar başına | 1 kişi |
 
 - Ana salonda sol ve sağ sıralar simetrik ve eşit aralıklı çizildi. Bilgisayar sınıfının sıra düzeni krokideki gibi; telefonda dokunulabilsin diye aralıklar daraltıldı.
 - Oda ya da salon ayırırken kişi sayısı seçilir. Tek oturum açılır; süre, mola ve uyarı puanı oturumu açana yazılır.
@@ -142,6 +142,6 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 - Masa özelliklerinden yalnızca pencere kenarı işaretli (krokiden). Priz, lamba ve erişilebilirlik yerinde bakılınca `yerlesim.js`'e eklenmeli.
 - Grup salonlarının en az kişi sayısı (4) kesin değil; duyuruda yazmıyor. `yerlesim.js` içindeki `enAzKisi` ile değişir. En çok kişi sayısı fotoğrafta görülen sandalye kadardır.
 - Bireysel odanın en çok 2 kişiye verilmesi, içindeki 2 sandalyeye dayanan bir kabuldür.
-- Salon 4'ün diğer salonlara göre yeri tahminidir. Bilgisayar sınıfının adı ve binadaki yeri bilinmiyor; fotoğraflarda en az 29 bilgisayar sayıldı.
+- Salon 4'ün diğer salonlara göre yeri tahminidir. Bilgisayar sınıfının adı ve binadaki yeri bilinmiyor; fotoğraflarda en az 29 bilgisayar sayıldı. Bunların 2'si girişteki görevli masasında ve öğrenciye kapalı.
 - “Yoğunluk” kuralı uygulamanın kabulüdür: her masada en az 2 kişi olunca sınır 4'e çıkar. Kütüphanedeki gerçek işleyişle karşılaştırılmalı.
 - Uyarı puanları cihaza atanan anonim kimliğe bağlı. Tarayıcı verisini silen öğrenci puanlarını sıfırlar; bu, anonimlik için bilerek kabul edilen bir ödünleşimdir.

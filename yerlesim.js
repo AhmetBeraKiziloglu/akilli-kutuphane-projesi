@@ -81,9 +81,9 @@ window.DD_YERLESIM = {
         { id: "SALON1", ad: "Salon 1", x: 1250, y: 365, w: 42, h: 80, oda: [1202, 330, 125, 181], enCokKisi: 6, kapi: [1290, 511, 1322, 511],
           sandalye: [[1241, 378], [1241, 405], [1241, 432], [1301, 378], [1301, 405], [1301, 432]] },
         { id: "SALON2", ad: "Salon 2", x: 1383, y: 250, w: 48, h: 165, oda: [1327, 215, 160, 255], enCokKisi: 12, kapi: [1450, 470, 1482, 470],
-          sandalye: [[1374, 268], [1374, 300], [1374, 332], [1374, 364], [1374, 396], [1440, 274], [1440, 312], [1440, 350], [1440, 388], [1396, 241], [1418, 241], [1407, 424]] },
+          sandalye: [[1374, 268], [1374, 300], [1374, 332], [1374, 364], [1374, 396], [1440, 268], [1440, 311], [1440, 353], [1440, 396], [1396, 241], [1418, 241], [1407, 424]] },
         { id: "SALON3", ad: "Salon 3", x: 1530, y: 365, w: 42, h: 80, oda: [1487, 330, 125, 181], enCokKisi: 7, kapi: [1540, 511, 1572, 511],
-          sandalye: [[1521, 385], [1521, 425], [1581, 378], [1581, 405], [1581, 432], [1551, 356], [1528, 350]] },
+          sandalye: [[1521, 378], [1521, 405], [1521, 432], [1581, 378], [1581, 405], [1581, 432], [1551, 356]] },
         { id: "SALON4", ad: "Salon 4", x: 1262, y: 620, w: 46, h: 66, oda: [1202, 589, 150, 146], enCokKisi: 7, kapi: [1210, 735, 1242, 735],
           sandalye: [[1253, 638], [1253, 668], [1275, 611], [1296, 611], [1317, 638], [1317, 668], [1285, 695]] }
       ] }],
@@ -94,7 +94,7 @@ window.DD_YERLESIM = {
     },
     {
       id: "bilgisayar", ad: "Bilgisayar sınıfı", birim: "bilgisayar", kapasite: { normal: 1, yogun: 1 },
-      not: "Fotoğraflarda 29 bilgisayar sayıldı. Sınıfın adı ve kütüphaneye göre yeri henüz bilinmiyor.",
+      not: "Fotoğraflarda 29 bilgisayar sayıldı; ikisi görevlinin masasında (B13 ve B14 kodları bu yüzden yok). Sınıfın adı ve kütüphaneye göre yeri henüz bilinmiyor.",
       // Krokideki sıra düzeni aynı; telefonda dokunulabilsin diye aralıklar daraltıldı. tik: dokunma alanı
       gruplar: [{ kod: "B", masalar: [
         { id: "B1", x: 140, y: 73, w: 44, h: 54, sandalye: [[194, 100]], tik: [139, 72, 63, 56] },
@@ -109,8 +109,6 @@ window.DD_YERLESIM = {
         { id: "B10", x: 560, y: 129, w: 44, h: 54, sandalye: [[614, 156]], tik: [559, 128, 63, 56] },
         { id: "B11", x: 665, y: 73, w: 44, h: 54, sandalye: [[719, 100]], tik: [664, 72, 63, 56] },
         { id: "B12", x: 665, y: 129, w: 44, h: 54, sandalye: [[719, 156]], tik: [664, 128, 63, 56] },
-        { id: "B13", x: 110, y: 262, w: 44, h: 54, sandalye: [[100, 289]], tik: [92, 261, 63, 56] },
-        { id: "B14", x: 110, y: 318, w: 44, h: 54, sandalye: [[100, 345]], tik: [92, 317, 63, 56] },
         { id: "B15", x: 215, y: 321, w: 44, h: 54, sandalye: [[205, 348]], tik: [197, 320, 63, 56] },
         { id: "B16", x: 315, y: 321, w: 44, h: 54, sandalye: [[305, 348]], tik: [297, 320, 63, 56] },
         { id: "B17", x: 315, y: 377, w: 44, h: 54, sandalye: [[305, 404]], tik: [297, 376, 63, 56] },
@@ -129,8 +127,8 @@ window.DD_YERLESIM = {
       ] }],
       cizim: { tumu: [28, 14, 774, 564], zemin: [40, 60, 790, 60, 790, 436, 585, 436, 585, 566, 275, 566, 275, 436, 40, 436], duvar: [[40, 60, 790, 60, 790, 436, 585, 436, 585, 566, 275, 566, 275, 436, 40, 436, 40, 60]],
         pencere: [[55, 436, 210, 436], [645, 436, 765, 436]],
-        cam: [[70, 60, 790, 60]], esya: [],
-        yazi: [[415, 42, "Koridor"], [76, 84, "Kapı"], [400, 266, "Orta geçit"]] }
+        cam: [[70, 60, 790, 60]], esya: [[110, 262, 44, 110]],   // görevli masası: öğrenciye kapalı
+        yazi: [[415, 42, "Koridor"], [76, 84, "Kapı"], [132, 390, "Görevli"], [400, 266, "Orta geçit"]] }
     }
   ]
 };

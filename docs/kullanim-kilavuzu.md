@@ -52,7 +52,7 @@ Uygulama adresi: **https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi
 
 1. **Etiketleri bas.** `…/qr.html` sayfasını aç, *Uygulama adresi* alanının doğru olduğunu kontrol et, *Yazdır*'a bas. Her etikette masa kodu, QR kod ve 4 haneli yedek kod bulunur. PVC etikete veya laminasyonlu yapışkanlı kâğıda bas.
    ![QR etiketleri](ekran-goruntuleri/10-qr-etiketleri.png)
-2. **Etiketleri yapıştır.** Masa yüzeyini temizle; etiketi oturan kişinin rahatça okutabileceği köşeye yapıştır. Oda ve grup salonu etiketi kapıya, bilgisayar etiketi masasına yapıştırılır. M ile başlayanlar ana salonun masaları, K1–K6 bireysel odalar, B1–B29 bilgisayarlardır; hangi kodun neresi olduğu uygulamadaki planda görünür. Tek bir masanın QR kodunu uygulamada masa detayının altındaki *Masanın QR kodu* bölümünden PNG veya SVG olarak da indirebilirsin.
+2. **Etiketleri yapıştır.** Masa yüzeyini temizle; etiketi oturan kişinin rahatça okutabileceği köşeye yapıştır. Oda ve grup salonu etiketi kapıya, bilgisayar etiketi masasına yapıştırılır. M ile başlayanlar ana salonun masaları, K1–K6 bireysel odalar, B1–B29 bilgisayarlardır (B13 ve B14 yok, orası görevlinin masası); hangi kodun neresi olduğu uygulamadaki planda görünür. Tek bir masanın QR kodunu uygulamada masa detayının altındaki *Masanın QR kodu* bölümünden PNG veya SVG olarak da indirebilirsin.
 3. **Bilgilendirme panolarını as.** Girişe ve salonlara kuralları anlatan A4 panoları, masalara akrilik bilgilendirme standlarını yerleştir.
 4. **Canlı modu aç.** Tüm öğrencilerin aynı masa durumunu görmesi için Firebase kurulumunu yap ([teknik rapor §7](teknik-rapor.md#7-firebase-ile-canlı-senkronizasyon-kurulumu)). Kurulum yapılmazsa uygulama "Yerel görünüm" modunda çalışır ve her telefon yalnızca kendi kaydını görür.
 
