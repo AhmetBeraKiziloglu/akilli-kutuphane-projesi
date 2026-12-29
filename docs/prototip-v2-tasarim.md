@@ -64,7 +64,7 @@ Bağlantıların tamamı uygulamadaki Kaynaklar sekmesinde ve Benzer Uygulamalar
 
 - **Odak noktası salon planı.** Plan, EBF Kütüphanesi krokisinden çiziliyor (bkz. bölüm 9). Geniş ekranda sayılar, süzgeçler ve oturum paneli planın solundaki boşlukta durur; telefonda planın üstünde. Sarı nokta favoriyi gösterir.
 - **Durum renkleri** bağlam dosyasındaki gibi: Boş `#16a34a`, Dolu `#dc2626`, Molada `#d97706`. Yeni “Ayrıldı” durumu çizgili mor (`#4f46e5`): sahibi yolda.
-- **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “38 masanın 31'inde yer var.”
+- **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “37 masanın 31'inde yer var.”
 - **Yazı tipleri:** başlıklarda Bricolage Grotesque; gövdede düşük görme için tasarlanmış Atkinson Hyperlegible (Braille Institute).
 - **Kaynak etiketleri:** her yeni özelliğin yanında kaynağını gösteren küçük yeşil etiket var.
 - Alt menü: Salon, Masam, Kaynaklar, (gizli) Araştırma, Ayarlar.
@@ -114,7 +114,7 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 |---|---|---|---|
 | Ana salon, açık bölüm (S1–S12) | M-01 … M-31, M-36 | Kişi başına yer | 2, yoğunlukta 4 |
 | Ana salon, duvar kenarı (D1–D4) | M-32 … M-35 | Kişi başına yer | 2, yoğunlukta 4 |
-| Ana salon, banko yanı (G) | M-37, M-38 | Kişi başına yer | 2, yoğunlukta 4 |
+| Ana salon, banko yanı (G) | M-37 | Kişi başına yer | 2 |
 | Bireysel odalar | K1 … K6 | Oda bütünüyle | 1 ya da 2 kişi |
 | Grup salonları | Salon 1 … Salon 4 | Salon bütünüyle | En az 4; en çok 6, 12, 7 ve 7 |
 | Bilgisayar sınıfı | B1 … B29 | Bilgisayar başına | 1 kişi |

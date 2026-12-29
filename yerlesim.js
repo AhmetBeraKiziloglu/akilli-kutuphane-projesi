@@ -11,7 +11,7 @@
  *   kapasite  normal: birim başına kişi. Alanın hiçbir yerinde yer kalmayınca "yogun" olur.
  *   butun     true ise oda bir kişi ya da grup adına bütünüyle ayrılır.
  *   enAzKisi  ayıranın girmesi gereken en az kişi sayısı (yalnızca "butun" alanlar)
- *   enCokKisi birim başına en çok kişi; tek bir oda farklıysa kaydına yazılır
+ *   enCokKisi birim başına en çok kişi; tek bir oda ya da masa farklıysa kaydına yazılır
  *   esyaKurali  Dekanlık duyurusu: 15 dakikadan uzun ayrılan eşyasını yanına alır (uzun molada hatırlatılır)
  *   saat      [açılış, kapanış]. Dışında ayırma ve oturum yapılmaz, oturum kapanışı geçmez.
  *
@@ -48,7 +48,7 @@ window.DD_YERLESIM = {
         { kod: "D2", bolge: "duvar", masalar: [{ id: "M-33", x: 632, y: 926, w: 34, h: 78 }] },
         { kod: "D3", bolge: "duvar", masalar: [{ id: "M-34", x: 696, y: 926, w: 34, h: 78 }] },
         { kod: "D4", bolge: "duvar", masalar: [{ id: "M-35", x: 760, y: 926, w: 34, h: 78 }] },
-        { kod: "G", bolge: "banko", masalar: [{ id: "M-37", x: 923, y: 966, w: 26, h: 38 }, { id: "M-38", x: 950, y: 966, w: 26, h: 38 }] }
+        { kod: "G", bolge: "banko", masalar: [{ id: "M-37", x: 930, y: 966, w: 50, h: 38, enCokKisi: 2 }] }
       ],
 
       cizim: {
@@ -60,8 +60,8 @@ window.DD_YERLESIM = {
           [1060, 200, 1060, 305], [1060, 340, 1060, 445], [1060, 475, 1060, 580], [1086, 750, 1106, 750], [1050, 1010, 1072, 1010]],
         cam: [[636, 160, 762, 160], [796, 160, 1045, 160]],
         acik: [556, 806, 556, 1004],           // koridora açılan taraf
-        esya: [[624, 112, 432, 42], [838, 935, 82, 16], [838, 951, 14, 52], [1120, 800, 5, 130]],   // kitaplık, görevli bankosu, dünya haritası
-        yazi: [[840, 139, "Kitaplık (cam kapıların arkasında)"], [886, 985, "Görevli"], [1092, 946, "Harita"], [840, 196, "Açık çalışma salonu", "area"], [604, 850, "← Koridor"], [681, 892, "Duvar kenarı"]],
+        esya: [[624, 112, 432, 42], [838, 935, 82, 16], [906, 951, 14, 52], [1120, 800, 5, 130]],   // kitaplık, görevli bankosu, dünya haritası
+        yazi: [[840, 139, "Kitaplık (cam kapıların arkasında)"], [872, 985, "Görevli"], [1092, 946, "Harita"], [840, 196, "Açık çalışma salonu", "area"], [604, 850, "← Koridor"], [681, 892, "Duvar kenarı"]],
         panel: [40, 118, 490, 890]             // geniş ekranda planın solundaki boşluk
       }
     },

@@ -340,7 +340,7 @@ const CONFIG = {
   fastScale: 60, adminTapCount: 5,
   codeSalt: "dijital-duzen-2026"     // qr.html ile aynı: etiketlerdeki 4 haneli kodlar geçerli
 };
-const VERSION = "2.3.0";
+const VERSION = "2.3.1";
 if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONFIG);
 
 /* ---------------------------------------------------------------------
@@ -641,12 +641,13 @@ const inGrace = (d, now = Date.now()) => d && d.status === "molada" && now >= d.
 const deskOf = key => key.split("_")[0];
 const kapOf = a => a.butun ? { normal: 1, yogun: 1 } : a.kapasite;
 const kisiSiniri = id => { const a = alanOf(id); return { az: a.enAzKisi || 1, cok: TABLES[id].enCokKisi || a.enCokKisi || 1 }; };
-const seatsOf = id => Array.from({ length: kapOf(alanOf(id)).yogun }, (_, i) => i ? `${id}_${i + 1}` : id);
+const masaKap = id => { const k = kapOf(alanOf(id)), m = alanOf(id).butun ? Infinity : TABLES[id].enCokKisi || Infinity; return { normal: Math.min(k.normal, m), yogun: Math.min(k.yogun, m) }; };   // tek masanın sınırı alanınkinden küçük olabilir
+const seatsOf = id => Array.from({ length: masaKap(id).yogun }, (_, i) => i ? `${id}_${i + 1}` : id);
 const sittersOf = (id, now = Date.now()) => { const all = store.get("desks"); return seatsOf(id).filter(k => statusOf(all[k], now) !== "bos").map(k => ({ key: k, d: all[k], s: statusOf(all[k], now) })); };
-const isCrowded = (a, now = Date.now()) => kapOf(a).yogun > kapOf(a).normal && desksIn(a).every(id => sittersOf(id, now).length >= kapOf(a).normal);
+const isCrowded = (a, now = Date.now()) => kapOf(a).yogun > kapOf(a).normal && desksIn(a).every(id => sittersOf(id, now).length >= masaKap(id).normal);
 /* Bir yerin özeti. s: "bos" (kimse yok), "yer" (yer var), "dolu" */
 function tableState(id, now = Date.now(), crowded = isCrowded(alanOf(id), now)) {
-  const k = kapOf(alanOf(id)); const who = sittersOf(id, now); const cap = Math.max(who.length, crowded ? k.yogun : k.normal);
+  const k = masaKap(id); const who = sittersOf(id, now); const cap = Math.max(who.length, crowded ? k.yogun : k.normal);
   return { id, who, n: who.length, cap, free: cap - who.length, s: !who.length ? "bos" : who.length < cap ? "yer" : "dolu", mine: who.some(w => w.d.owner === ME), kisi: who.reduce((t, w) => t + (w.d.kisi || 1), 0) };
 }
 const tableStates = (now, a) => (a ? [a] : ALANLAR).flatMap(a => { const c = isCrowded(a, now); return desksIn(a).map(id => tableState(id, now, c)); });
@@ -847,7 +848,7 @@ function forecast() {
   ev.forEach(e => { const end = e.ts, start = end - e.oturum_suresi_dk * 60000; days.add(new Date(end).toDateString());
     hours.forEach((h, i) => { const d = new Date(end); d.setHours(h, 0, 0, 0); const a = Math.max(start, +d), b = Math.min(end, +d + 3600000); if (b > a) occ[i] += (b - a) / 3600000; }); });
   const n = days.size; const w = Math.min(1, n / 10);  // 10 günlük veriden sonra tamamen gerçek veri
-  return { hours, w, days: n, vals: hours.map((h, i) => (1 - w) * CONFIG.baseline[i] + w * Math.min(1, occ[i] / Math.max(1, n) / ALANLAR.reduce((t, a) => t + desksIn(a).length * kapOf(a).normal, 0))) };
+  return { hours, w, days: n, vals: hours.map((h, i) => (1 - w) * CONFIG.baseline[i] + w * Math.min(1, occ[i] / Math.max(1, n) / ALANLAR.reduce((t, a) => t + desksIn(a).reduce((n, id) => n + masaKap(id).normal, 0), 0))) };
 }
 
 /* ---------------------------------------------------------------------
@@ -993,9 +994,9 @@ function viewSalon() {
   const chip = (attr, k, t, pressed, extra = "") => `<button class="chip" ${attr}="${k}" aria-pressed="${pressed}">${extra}${t}</button>`;
   const favs = settings.favs.filter(id => DESKS.includes(id));
   const tabs = `<nav class="alanlar" aria-label="Alanlar">${ALANLAR.map(x => { const f = tableStates(now, x), n = f.reduce((t, y) => t + y.free, 0); return `<button class="alan" data-alan="${x.id}" aria-pressed="${x === a}"><b>${esc(x.ad)}</b><span>${x.saat && !kapanisaDk(f[0].id) ? "Şu an kapalı" : n ? `${n} boş ${x.butun ? SOZ[x.birim].ad : "yer"}` : "Dolu"}</span></button>`; }).join("")}</nav>`;
-  const hero = `<h1 class="headline">${kapali ? `${esc(a.ad)} şu an kapalı.` : open ? `<span class="n">${N}</span> ${w.in} <span class="n">${open}</span>'${numSuffix(open)}${shared ? "nde yer var." : " boş."}` : shared ? "Şu an boş yer yok." : `Şu an boş ${w.ad} yok.`}</h1>
+  const hero = `<h1 class="headline">${kapali ? `${esc(a.ad)} şu an kapalı.` : open ? `<span class="n">${N}</span> ${w.in} <span class="n">${open}</span>'${numSuffix(open)}${shared ? (/[ıu]$/.test(numSuffix(open)) ? "nda" : "nde") + " yer var." : " boş."}` : shared ? "Şu an boş yer yok." : `Şu an boş ${w.ad} yok.`}</h1>
     <div class="counts">${shared ? `<span><i class="dot d-bos"></i>${seats} boş yer</span>` : ""}<span>${key("dolu")}${c.dolu} çalışan</span><span>${key("molada")}${c.molada} molada</span><span>${key("ayrildi")}${c.ayrildi} yolda</span></div>
-    ${isCrowded(a, now) ? `<p class="box warn" style="margin:0">Kütüphane yoğun: masalar şimdi ${a.kapasite.yogun} kişiye kadar doluyor.</p>` : ""}`;
+    ${isCrowded(a, now) ? `<p class="box warn" style="margin:0">Kütüphane yoğun: masaların çoğu şimdi ${a.kapasite.yogun} kişiye kadar doluyor.</p>` : ""}`;
   const filters = `<div><div class="filters" style="margin-top:0" role="group" aria-label="Durum">${chip("data-filter", "tumu", "Tümü", filter === "tumu")}${chip("data-filter", "yer", shared ? "Yer var" : "Boş", filter === "yer")}${shared ? chip("data-filter", "bos", "Tamamen boş", filter === "bos") : ""}${chip("data-filter", "dolu", "Dolu", filter === "dolu")}</div>
       ${a.bolgeler || attrs.length ? `<div class="filters" role="group" aria-label="Bölge ve özellik">${a.bolgeler ? chip("data-zone", "tumu", "Tüm bölgeler", ui.zone === "tumu") + a.bolgeler.map(z => chip("data-zone", z.id, z.name, ui.zone === z.id)).join("") : ""}${attrs.map(([k, x]) => chip("data-pref", k, x.t, prefs.includes(k), x.i)).join("")}</div>` : ""}
       ${N > 10 ? `<label class="search"><span class="sr-only">Kod ara</span>${ICON.search}<input id="q" inputmode="search" placeholder="${a.bolgeler ? "Masa ya da grup ara (M-05, S3)" : `${buyuk(w.ad)} ara (${adOf(st[4].id)})`}" value="${esc(ui.q)}" autocomplete="off"></label>` : ""}
@@ -1060,7 +1061,7 @@ function viewDesk(id, via) {
         `<h3 style="margin-top:14px">${a.birim === "masa" ? "Boş görünen yer mi var?" : "İçeride kimse yok mu?".replace("İçeride", a.butun ? "İçeride" : "Başında")} ${srcTag("bildir")}</h3><p class="small muted">Dolu görünüyor ama kimse yoksa bildir. Oturumu açan${a.butun ? "a" : "lara"} sorulur; ${CONFIG.reportMinutes} dakika içinde yanıt vermeyenin yeri boşalır.</p>
         ${t.free && !atDesk(id) && !other ? `<p class="small muted">Önce yukarıdan kodu doğrula.</p>` : codeEntry(id, "report")}${atDesk(id) ? `<button class="btn b-ink b-block" data-act="report" data-id="${id}">Boş görünen yer var</button>` : ""}`}</section>` : "";
   return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Salona dön">${ICON.back}</a></div>
-    <div class="deskhead"><div><h1>${adOf(id)}</h1><div class="muted">${esc(placeOf(id))}${a.bolgeler ? " grubu" : ""} · ${a.butun ? (lim.az > 1 ? `${lim.az} ile ${lim.cok} kişi arası` : `en çok ${lim.cok} kişi`) : a.kapasite.yogun > a.kapasite.normal ? `${a.kapasite.normal} kişilik, yoğunlukta ${a.kapasite.yogun}` : `${a.kapasite.normal} kişilik`}</div></div>
+    <div class="deskhead"><div><h1>${adOf(id)}</h1><div class="muted">${esc(placeOf(id))}${a.bolgeler ? " grubu" : ""} · ${a.butun ? (lim.az > 1 ? `${lim.az} ile ${lim.cok} kişi arası` : `en çok ${lim.cok} kişi`) : masaKap(id).yogun > masaKap(id).normal ? `${masaKap(id).normal} kişilik, yoğunlukta ${masaKap(id).yogun}` : `${masaKap(id).normal} kişilik`}</div></div>
       <div style="display:flex;gap:8px;align-items:center">${tablePill(t)}<button class="iconbtn" data-fav="${id}" aria-pressed="${fav}" aria-label="${fav ? "Favorilerden çıkar" : "Favorilere ekle"}">${ICON.star(fav)}</button></div></div>
     ${attrs.length ? `<div class="attrs">${attrs.map(a => `<span class="attr">${ATTR[a].i}${ATTR[a].t}</span>`).join("")}</div>` : ""}
     <div class="detail-grid"><div>${body}${people}</div><div>${a.kurallar ? `<section class="panel"><h3>Kurallar</h3><ul class="kural">${a.kurallar.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>` : ""}${ui.admin ? qrPanel(id) : ""}</div></div>`;
