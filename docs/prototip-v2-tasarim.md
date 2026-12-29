@@ -57,14 +57,14 @@ Bağlantıların tamamı uygulamadaki Kaynaklar sekmesinde ve Benzer Uygulamalar
 
 - **Turnike, yüz tanıma, mola çıkış cihazı** (NWPU, ECNU, BEUN): donanımsız tasarım ilkesine ve anonimlik ilkesine aykırı.
 - **Wi‑Fi, termal ya da kamera sensörleri** (Waitz, Butlr, VACAN): 2.545 ₺'lik bütçeyi aşar; doluluk QR beyanı ve tahminle gösteriliyor.
-- **Günler önceden rezervasyon** (ULB, Utrecht, Wuhan): 35 masalık kütüphanede masaları boşuna kapatır.
+- **Günler önceden rezervasyon** (ULB, Utrecht, Wuhan): bu büyüklükte bir kütüphanede masaları boşuna kapatır.
 - **e-Devlet veya öğrenci kartıyla giriş** (Samsun KOHA, BEUN): etik kurul protokolü kişisel veri toplanmamasını şart koşuyor. Uyarı puanları yalnızca `ANON-XXXXXX` kimliğine bağlı.
 
 ## 5. Yeni tasarım
 
 - **Odak noktası salon planı.** Plan, EBF Kütüphanesi krokisinden çiziliyor (bkz. bölüm 9). Geniş ekranda sayılar, süzgeçler ve oturum paneli planın solundaki boşlukta durur; telefonda planın üstünde. Sarı nokta favoriyi gösterir.
 - **Durum renkleri** bağlam dosyasındaki gibi: Boş `#16a34a`, Dolu `#dc2626`, Molada `#d97706`. Yeni “Ayrıldı” durumu çizgili mor (`#4f46e5`): sahibi yolda.
-- **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “35 masanın 28'inde yer var.”
+- **Ana cümle** sayaçlar yerine doğrudan cevabı verir: “38 masanın 31'inde yer var.”
 - **Yazı tipleri:** başlıklarda Bricolage Grotesque; gövdede düşük görme için tasarlanmış Atkinson Hyperlegible (Braille Institute).
 - **Kaynak etiketleri:** her yeni özelliğin yanında kaynağını gösteren küçük yeşil etiket var.
 - Alt menü: Salon, Masam, Kaynaklar, (gizli) Araştırma, Ayarlar.
@@ -108,19 +108,27 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 
 ## 9. Gerçek kütüphane yerleşimi
 
-27 Aralık 2026'da örnek 12 masalık plan kaldırıldı; yerine fotoğraflardan çizilen EBF Kütüphanesi krokisi kondu.
+27 Aralık 2026'da örnek 12 masalık plan kaldırıldı; yerine fotoğraflardan çizilen EBF Kütüphanesi krokisi kondu. 29 Aralık'ta eksik fotoğraflarla bütün alanlar eklendi (2.3.0).
 
-| Alan | Gruplar | Masalar | Uygulamada |
+| Alan | Kodlar | Nasıl ayrılır | Sınır |
 |---|---|---|---|
-| Açık çalışma salonu | S1–S11 | M-01 … M-31 | Ayrılabilir |
-| Duvar kenarı | D1–D4 | M-32 … M-35 | Ayrılabilir |
+| Ana salon, açık bölüm (S1–S12) | M-01 … M-31, M-36 | Kişi başına yer | 2, yoğunlukta 4 |
+| Ana salon, duvar kenarı (D1–D4) | M-32 … M-35 | Kişi başına yer | 2, yoğunlukta 4 |
+| Ana salon, banko yanı (G) | M-37, M-38 | Kişi başına yer | 2, yoğunlukta 4 |
+| Bireysel odalar | K1 … K6 | Oda bütünüyle | 1 ya da 2 kişi |
+| Grup salonları | Salon 1 … Salon 4 | Salon bütünüyle | En az 4; en çok 6, 12, 7 ve 7 |
+| Bilgisayar sınıfı | B1 … B29 | Bilgisayar başına | 1 kişi |
 
+- Ana salonda sol ve sağ sıralar simetrik ve eşit aralıklı çizildi. Bilgisayar sınıfının sıra düzeni krokideki gibi; telefonda dokunulabilsin diye aralıklar daraltıldı.
+- Oda ya da salon ayırırken kişi sayısı seçilir. Tek oturum açılır; süre, mola ve uyarı puanı oturumu açana yazılır.
+- Grup salonları 09.00–17.30 dışında kapalı görünür. Oturum ve uzatma kapanışı geçmez. Hızlı test modunda saat aranmaz.
+- Kapı duyurusuna göre salon için kütüphane şefliğine başvuruluyor. Uygulama bunu gösterir ve ayırmanın başvurunun yerine geçmediğini yazar.
+- Dekanlık duyurusu, 15 dakikadan uzun ayrılanın eşyasını yanına almasını istiyor. Uygulama bunu uzun molada hatırlatır.
 - Bütün yerleşim [`yerlesim.js`](../yerlesim.js) dosyasında; uygulama ve `qr.html` aynı dosyayı okur. Yeni masa için gruba bir satır eklemek yeterli.
 - M-01 … M-12 etiketlerinin QR bağlantıları ve 4 haneli kodları değişmedi, ama bu numaralar artık krokideki S1–S4 masalarını gösteriyor.
-- Prototip şimdilik yalnızca ana salonu kapsıyor. Bireysel odalar (K1–K6) ve dışarıdaki 4 çalışma salonu krokide var, uygulamada yok; bilgileri tamamlanınca eklenecek (hazır çizimleri 5f0d635 numaralı commit içinde).
-- 2.0.0 ile sonraki sürümlerin kayıtlarında aynı masa numarası farklı masayı gösterir. Analizde `surum` alanına göre ayır. Yeni `grup` alanı S1, D2 gibi grup kodunu tutar.
+- 2.0.0 ile sonraki sürümlerin kayıtlarında aynı masa numarası farklı masayı gösterir. Analizde `surum` alanına göre ayır. `grup` alanı S1, D2 gibi grup kodunu, `alan` alanı ana salon, bireysel odalar gibi bölümü tutar.
 
-## 10. Masayı paylaşma (2.2.0)
+## 10. Ana salonda masayı paylaşma (2.2.0)
 
 - Her öğrencinin aynı masada kendi süresi, molası ve uzatması var. Biri ayrılınca ya da molası dolunca yalnızca onun yeri boşalır.
 - Masa normalde 2 kişide dolar. Bütün masalarda en az 2 kişi olunca sınır 4'e çıkar; bir masa 2'nin altına inince yeniden 2 olur. Oturanlar etkilenmez. Sayılar `yerlesim.js` içindeki `kapasite` alanındadır.
@@ -132,5 +140,8 @@ Bu ölçümler, DBR döngüsünde 1.2 ile 2.0'ı karşılaştırmak için kullan
 - Konum doğrulamadaki kütüphane koordinatı yaklaşık; pilot öncesi kapıda ölçülüp `CONFIG.geo` güncellenmeli.
 - Yoğunluk tahminindeki başlangıç profili örnektir; gerçek veri biriktikçe kendiliğinden yerini alır.
 - Masa özelliklerinden yalnızca pencere kenarı işaretli (krokiden). Priz, lamba ve erişilebilirlik yerinde bakılınca `yerlesim.js`'e eklenmeli.
+- Grup salonlarının en az kişi sayısı (4) kesin değil; duyuruda yazmıyor. `yerlesim.js` içindeki `enAzKisi` ile değişir. En çok kişi sayısı fotoğrafta görülen sandalye kadardır.
+- Bireysel odanın en çok 2 kişiye verilmesi, içindeki 2 sandalyeye dayanan bir kabuldür.
+- Salon 4'ün diğer salonlara göre yeri tahminidir. Bilgisayar sınıfının adı ve binadaki yeri bilinmiyor; fotoğraflarda en az 29 bilgisayar sayıldı.
 - “Yoğunluk” kuralı uygulamanın kabulüdür: her masada en az 2 kişi olunca sınır 4'e çıkar. Kütüphanedeki gerçek işleyişle karşılaştırılmalı.
 - Uyarı puanları cihaza atanan anonim kimliğe bağlı. Tarayıcı verisini silen öğrenci puanlarını sıfırlar; bu, anonimlik için bilerek kabul edilen bir ödünleşimdir.

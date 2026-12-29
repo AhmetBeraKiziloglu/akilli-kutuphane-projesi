@@ -42,7 +42,8 @@
   <p>Her etiket, uygulamanın yayın adresine <code>?desk=M-01</code> eklenmiş bağlantıyı taşır. Kamera kullanamayan öğrenciler için altta 4 haneli masa kodu yer alır. PVC etikete ya da A4 yapışkanlı kâğıda basabilirsin.</p>
   <div class="row">
     <label>Uygulama adresi<input id="base"></label>
-    <label>Masa sayısı<input id="count" type="number" min="1" max="35" value="35" style="width:90px"></label>
+    <label>Alan<select id="area"></select></label>
+    <label>Etiket sayısı<input id="count" type="number" min="1" style="width:90px"></label>
     <button id="go">Etiketleri oluştur</button>
     <button id="print" onclick="window.print()">Yazdır</button>
   </div>
@@ -55,7 +56,8 @@
   // index.html içindeki CONFIG ile aynı olmalıdır.
   const CODE_SALT = "dijital-duzen-2026";
   // Masalar ve grupları yerlesim.js dosyasından gelir.
-  const TABLES = window.DD_YERLESIM.gruplar.flatMap(g => g.masalar.map(m => ({ id: m.id, zone: window.DD_YERLESIM.bolgeler.find(b => b.id === g.bolge).name + " · " + g.kod })));
+  const AREAS = window.DD_YERLESIM.alanlar;
+  const TABLES = AREAS.flatMap(a => a.gruplar.flatMap(g => g.masalar.map(m => ({ id: m.id, ad: m.ad || m.id, area: a.id, birim: a.birim, zone: a.bolgeler ? a.bolgeler.find(b => b.id === g.bolge).name + " · " + g.kod : a.ad }))));
   function deskCode(id) {
     let h = 0x811c9dc5; const s = CODE_SALT + ":" + id;
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
@@ -66,23 +68,28 @@
   const params = new URLSearchParams(location.search);
   const base = document.getElementById("base");
   const count = document.getElementById("count");
-  count.max = count.value = TABLES.length;
+  const area = document.getElementById("area");
+  area.innerHTML = `<option value="">Hepsi (${TABLES.length})</option>` + AREAS.map(a => `<option value="${a.id}">${a.ad} (${TABLES.filter(t => t.area === a.id).length})</option>`).join("");
+  const chosen = () => TABLES.filter(t => !area.value || t.area === area.value);
+  const resetCount = () => { count.max = count.value = chosen().length; };
+  area.onchange = () => { resetCount(); build(); };
+  resetCount();
   base.value = params.get("base") || new URL("./", location.href).href;
 
   function build() {
-    const n = Math.max(1, Math.min(TABLES.length, parseInt(count.value, 10) || TABLES.length));
+    const n = Math.max(1, Math.min(chosen().length, parseInt(count.value, 10) || chosen().length));
     let url = base.value.trim(); if (!/\/$|\.html$/.test(url)) url += "/";
     const out = [];
-    for (const { id, zone } of TABLES.slice(0, n)) {
+    for (const { id, ad, zone, birim } of chosen().slice(0, n)) {
       const link = url + "?desk=" + id;
       const qr = qrcode(0, "M"); qr.addData(link); qr.make();
       out.push(`<div class="label">
         <div class="top">${book} Dijital Düzen</div>
-        <div class="id">${id}</div>
+        <div class="id">${ad}</div>
         <div class="zone">${zone}</div>
         <div class="qr">${qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>
-        <div class="code">Masa kodu: <b>${deskCode(id)}</b></div>
-        <div class="how">Telefon kameranla okut, oturumunu başlat. Molada 15 dk içinde dönmezsen masa boşalır.</div>
+        <div class="code">Kod: <b>${deskCode(id)}</b></div>
+        <div class="how">Telefon kameranla okut, oturumunu başlat. Molada 15 dk içinde dönmezsen ${{ masa: "masadaki yerin", oda: "oda", salon: "salon", bilgisayar: "bilgisayar" }[birim]} boşalır.</div>
       </div>`);
     }
     document.getElementById("sheet").innerHTML = out.join("");

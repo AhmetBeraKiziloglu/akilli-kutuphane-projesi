@@ -97,6 +97,9 @@
   .plan .wood { fill: #d9c7a3; stroke: #8f7a4f; stroke-width: 1.4; }
   .plan .lbl { fill: var(--muted); font-size: 13px; text-anchor: middle; }
   .plan .area { fill: var(--ink); font: 700 17px var(--display); text-anchor: middle; }
+  .plan .room { fill: #fff; stroke: var(--ink); stroke-width: 3; } .plan .gap { stroke: #fbfdfc; stroke-width: 6; } .plan .seat { fill: #c9d6d2; stroke: #8aa19b; }
+  .plan .oname { fill: var(--ink); font: 700 14px var(--display); text-anchor: middle; }
+  .plan .bas { text-anchor: start; }
   .plan .grp { fill: var(--muted); font-size: 13px; font-weight: 700; text-anchor: middle; }
   .t { cursor: pointer; outline: none; }
   .t .hit { fill: transparent; }
@@ -121,6 +124,15 @@
   .yard .headline { font-size: clamp(42px, 4.6vw, 54px); }
   .who { display: flex; align-items: center; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .who b { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .alanlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
+  @media (min-width: 760px) { .alanlar { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .alan { text-align: left; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 9px 12px; min-height: 54px; }
+  .alan b { display: block; font-size: 15px; } .alan span { font-size: 13px; color: var(--muted); }
+  .alan[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; } .alan[aria-pressed="true"] span { color: #d5e2de; }
+  .plan2 { display: grid; gap: 22px; margin-top: 18px; grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); align-items: start; } .plan2 .plan { margin-top: 0; } .plan2 .plan > svg { max-height: 640px; }
+  .plan2 .aside { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); } .plan2 .headline { font-size: 44px; }
+  .kisi { display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; } .kisi b { font: 800 26px var(--display); min-width: 78px; text-align: center; } .kisi button { width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 24px; line-height: 1; } .kisi button:disabled { opacity: .4; }
+  .kural { margin: 6px 0 0; padding-left: 18px; font-size: 14px; } .kural li + li { margin-top: 4px; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 10px 2px 0; }
 
   /* Filtreler */
@@ -236,9 +248,9 @@
   body.signage .tabs, body.signage .fastbar { display: none !important; }
   .sign { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; gap: 24px; padding: 32px; }
   .sign h1 { font-size: clamp(40px, 6vw, 88px); font-weight: 800; letter-spacing: -.03em; }
-  .sign-zones { display: grid; gap: 24px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .sign-zones { display: grid; gap: 20px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
   .sign-zone { border: 2px solid rgba(255,255,255,.25); border-radius: 18px; padding: 24px; }
-  .sign-zone .big { font-family: var(--display); font-weight: 800; font-size: clamp(80px, 12vw, 180px); line-height: .9; color: #6ee7a0; }
+  .sign-zone .big { font-family: var(--display); font-weight: 800; font-size: clamp(72px, 8vw, 150px); line-height: .9; color: #6ee7a0; }
   .sign-zone .big.full { color: #fca5a5; }
   .sign-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
   .sign-row i { width: 46px; height: 34px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; }
@@ -318,6 +330,7 @@ const CONFIG = {
   mealWindow: [11.5, 14],     // Uzun mola bu saatlerde "yemek molası" (Shenzhen / NWPU)
   dailyLimitMinutes: 360,     // Günlük en fazla 6 saat (Chope@NUS, SMU, BEUN)
   extendMinutes: 60, extendWindowMinutes: 30,  // Süre uzatma (Clicker, Dong-A)
+  checkHours: true,           // Grup salonlarının açılış saatini uygula (yerlesim.js > saat)
   reportMinutes: 10,          // Boş görünen masa bildirimi: sahibin dönme süresi (Shenzhen "denetle")
   strikeLimit: 3, strikeWindowDays: 30, banDays: 7,  // Adil kullanım (Shenzhen 3→7 gün, BEUN 7 gün askı)
   maxFavorites: 3,            // Dong-A Üniversitesi
@@ -327,7 +340,7 @@ const CONFIG = {
   fastScale: 60, adminTapCount: 5,
   codeSalt: "dijital-duzen-2026"     // qr.html ile aynı: etiketlerdeki 4 haneli kodlar geçerli
 };
-const VERSION = "2.2.1";
+const VERSION = "2.3.0";
 if (window.DIJITAL_DUZEN_CONFIG) Object.assign(CONFIG, window.DIJITAL_DUZEN_CONFIG);
 
 /* ---------------------------------------------------------------------
@@ -440,12 +453,27 @@ const SIMILAR = [
  * ------------------------------------------------------------------- */
 const $ = (s, el = document) => el.querySelector(s);
 const pad = n => String(n).padStart(2, "0");
-const TABLES = {};   // masa kodu -> { x, y, w, h, grup, bolge, ozellik }
-YERLESIM.gruplar.forEach(g => g.masalar.forEach(m => { TABLES[m.id] = Object.assign({ ozellik: [] }, m, { grup: g.kod, bolge: g.bolge }); }));
+/* Alan: ana salon, bireysel odalar, grup salonları, bilgisayar sınıfı. Kuralları yerlesim.js'te. */
+const ALANLAR = YERLESIM.alanlar;
+const TABLES = {};   // kod -> { x, y, w, h, grup, bolge, ozellik, alan }
+ALANLAR.forEach(a => a.gruplar.forEach(g => g.masalar.forEach(m => { TABLES[m.id] = Object.assign({ ozellik: [], ad: m.id }, m, { grup: g.kod, bolge: g.bolge, alan: a }); })));
 const DESKS = Object.keys(TABLES);
+const alanOf = id => TABLES[id].alan;
+const desksIn = a => DESKS.filter(id => alanOf(id) === a);
 const attrsOf = id => TABLES[id].ozellik;
-const zoneOf = id => YERLESIM.bolgeler.find(z => z.id === TABLES[id]?.bolge) || null;
-const placeOf = id => `${zoneOf(id)?.name}, ${TABLES[id].grup}`;
+const zoneOf = id => TABLES[id]?.alan.bolgeler?.find(z => z.id === TABLES[id].bolge) || null;
+const adOf = id => TABLES[id]?.ad || id;
+const placeOf = id => zoneOf(id) ? `${zoneOf(id).name}, ${TABLES[id].grup}` : alanOf(id).ad;
+/* Ekrandaki sözcükler: masa / oda / salon / bilgisayar */
+const SOZ = {
+  masa: { ad: "masa", i: "masayı", e: "masaya", de: "masada", in: "masanın", yer: "masasında" },
+  oda: { ad: "oda", i: "odayı", e: "odaya", de: "odada", in: "odanın", yer: "odasında" },
+  salon: { ad: "salon", i: "salonu", e: "salona", de: "salonda", in: "salonun" },
+  bilgisayar: { ad: "bilgisayar", i: "bilgisayarı", e: "bilgisayara", de: "bilgisayarda", in: "bilgisayarın", yer: "bilgisayarında" }
+};
+const soz = id => SOZ[alanOf(id).birim];
+const buyuk = t => t.charAt(0).toLocaleUpperCase("tr") + t.slice(1);
+const yerde = id => soz(id).yer ? `${adOf(id)} ${soz(id).yer}` : `${adOf(id)}'${/[345]$/.test(adOf(id)) ? "te" : /[69]$/.test(adOf(id)) ? "da" : "de"}`;   // "M-05 masasında", "Salon 3'te"
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtClock = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); };
 const fmtMS = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); };
@@ -555,7 +583,7 @@ const openedAt = Date.now();
 const newId = () => Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
 function logEvent(type, desk, extra = {}, ts = Date.now(), anon = ME) {
   desk = desk && deskOf(desk);
-  return store.addEvent(Object.assign({ id: newId(), ts, zaman: new Date(ts).toISOString(), anon, olay: type, masa: desk || "", bolge: desk ? (zoneOf(desk)?.name || "") : "", grup: TABLES[desk]?.grup || "", hizli_mod: !!settings.fast, surum: VERSION }, extra));
+  return store.addEvent(Object.assign({ id: newId(), ts, zaman: new Date(ts).toISOString(), anon, olay: type, masa: desk || "", bolge: desk ? (zoneOf(desk)?.name || "") : "", grup: TABLES[desk]?.grup || "", alan: desk ? alanOf(desk).ad : "", hizli_mod: !!settings.fast, surum: VERSION }, extra));
 }
 
 /* ---------------------------------------------------------------------
@@ -584,7 +612,7 @@ async function addStrike(anon, tur, desk, ts) {
   if (banned) await logEvent("askiya_alindi", desk, {}, Date.now(), anon);
   if (anon === ME) notify(banned ? `3 uyarı puanına ulaştın: ${CONFIG.banDays} gün boyunca ön ayırma yapamazsın. Masada QR okutarak çalışmaya devam edebilirsin.` : `Uyarı puanı yazıldı (${STRIKE_TXT[tur]}).`);
 }
-const STRIKE_TXT = { gelinmedi: "ayırdığın masaya gelmedin", mola_asimi: "mola ve tolerans süresi aşıldı", bildirim: "bildirime yanıt vermedin" };
+const STRIKE_TXT = { gelinmedi: "ayırdığın yere gelmedin", mola_asimi: "mola ve tolerans süresi aşıldı", bildirim: "bildirime yanıt vermedin" };
 
 /* ---------------------------------------------------------------------
  * 7) MASA DURUM MAKİNESİ
@@ -608,17 +636,28 @@ function statusOf(d, now = Date.now()) {
 }
 const inGrace = (d, now = Date.now()) => d && d.status === "molada" && now >= d.breakEnd && statusOf(d, now) === "molada";
 /* Yerler: bir masada en çok 4 kişinin ayrı kaydı durur (M-01, M-01_2, M-01_3, M-01_4).
- * Masa normalde 2 kişide dolar. Hiçbir masada 2 kişilik yer kalmayınca sınır 4 olur. */
+ * Masa normalde 2 kişide dolar. Alanda 2 kişilik yer kalmayınca sınır 4 olur.
+ * Oda ve grup salonunda ("butun") tek kayıt vardır; kişi sayısı kaydın "kisi" alanında durur. */
 const deskOf = key => key.split("_")[0];
-const seatsOf = id => Array.from({ length: YERLESIM.kapasite.yogun }, (_, i) => i ? `${id}_${i + 1}` : id);
+const kapOf = a => a.butun ? { normal: 1, yogun: 1 } : a.kapasite;
+const kisiSiniri = id => { const a = alanOf(id); return { az: a.enAzKisi || 1, cok: TABLES[id].enCokKisi || a.enCokKisi || 1 }; };
+const seatsOf = id => Array.from({ length: kapOf(alanOf(id)).yogun }, (_, i) => i ? `${id}_${i + 1}` : id);
 const sittersOf = (id, now = Date.now()) => { const all = store.get("desks"); return seatsOf(id).filter(k => statusOf(all[k], now) !== "bos").map(k => ({ key: k, d: all[k], s: statusOf(all[k], now) })); };
-const isCrowded = (now = Date.now()) => DESKS.every(id => sittersOf(id, now).length >= YERLESIM.kapasite.normal);
-/* Bir masanın özeti. s: "bos" (kimse yok), "yer" (yer var), "dolu" */
-function tableState(id, now = Date.now(), crowded = isCrowded(now)) {
-  const who = sittersOf(id, now); const cap = Math.max(who.length, crowded ? YERLESIM.kapasite.yogun : YERLESIM.kapasite.normal);
-  return { id, who, n: who.length, cap, free: cap - who.length, s: !who.length ? "bos" : who.length < cap ? "yer" : "dolu", mine: who.some(w => w.d.owner === ME), z: zoneOf(id) };
+const isCrowded = (a, now = Date.now()) => kapOf(a).yogun > kapOf(a).normal && desksIn(a).every(id => sittersOf(id, now).length >= kapOf(a).normal);
+/* Bir yerin özeti. s: "bos" (kimse yok), "yer" (yer var), "dolu" */
+function tableState(id, now = Date.now(), crowded = isCrowded(alanOf(id), now)) {
+  const k = kapOf(alanOf(id)); const who = sittersOf(id, now); const cap = Math.max(who.length, crowded ? k.yogun : k.normal);
+  return { id, who, n: who.length, cap, free: cap - who.length, s: !who.length ? "bos" : who.length < cap ? "yer" : "dolu", mine: who.some(w => w.d.owner === ME), kisi: who.reduce((t, w) => t + (w.d.kisi || 1), 0) };
 }
-const tableStates = now => { const c = isCrowded(now); return DESKS.map(id => tableState(id, now, c)); };
+const tableStates = (now, a) => (a ? [a] : ALANLAR).flatMap(a => { const c = isCrowded(a, now); return desksIn(a).map(id => tableState(id, now, c)); });
+/* Açılış saati olan alanlar (grup salonları). Hızlı test modunda ve CONFIG.checkHours kapalıyken saat aranmaz. */
+const saatDk = t => { const [h, m] = t.split(":"); return h * 60 + +m; };
+const kapanisaDk = id => { const a = alanOf(id); if (!a.saat || !CONFIG.checkHours || settings.fast) return Infinity;
+  const d = new Date(), n = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; return n < saatDk(a.saat[0]) ? 0 : Math.max(0, saatDk(a.saat[1]) - n); };
+const saatTxt = a => a.saat.map(t => t.replace(":", ".")).join(" ile ") + " arasında";
+/* Kişi sayısı seçimi: yalnızca bütünüyle ayrılan yerlerde */
+const kisiSec = id => { const { az, cok } = kisiSiniri(id); return Math.min(cok, Math.max(az, ui.kisi[id] || az)); };
+const kisiKaydi = id => alanOf(id).butun ? { kisi: kisiSec(id) } : {};
 const mySeat = (now = Date.now()) => { const all = store.get("desks"); return Object.keys(all).find(k => TABLES[deskOf(k)] && all[k] && all[k].owner === ME && statusOf(all[k], now) !== "bos") || null; };
 const myDesk = () => { const k = mySeat(); return k ? deskOf(k) : null; };
 const seatFor = id => { const k = mySeat(); return k && deskOf(k) === id ? k : id; };
@@ -644,34 +683,36 @@ function geoCheck() {
   });
 }
 
-const crowdInfo = id => { const t = tableState(id); return { masadaki_kisi: t.n, masa_siniri: t.cap }; };
+const crowdInfo = id => { const t = tableState(id), b = alanOf(id).butun; return { masadaki_kisi: t.kisi, masa_siniri: b ? kisiSiniri(id).cok : t.cap }; };
 async function reserve(id) {
-  const mine = myDesk(); if (mine) { toast(`Zaten ${mine} masasında ayırman ya da oturumun var.`); return; }
-  if (isBanned()) { toast("Ön ayırma şu an kapalı. Masada QR okutarak oturum açabilirsin."); return; }
+  const mine = myDesk(); if (mine) { toast(`Zaten ${yerde(mine)} ayırman ya da oturumun var.`); return; }
+  if (isBanned()) { toast("Ön ayırma şu an kapalı. Yerinde QR okutarak oturum açabilirsin."); return; }
+  if (!kapanisaDk(id)) return toast(`${adOf(id)} şu an kapalı. ${saatTxt(alanOf(id))} açık.`);
   const u = userOf(); if (u.dakika >= CONFIG.dailyLimitMinutes) { toast("Bugünkü 6 saatlik hakkını doldurdun."); return; }
   const now = Date.now();
-  const ok = await takeSeat(id, { status: "ayrildi", owner: ME, holdStart: now, holdEnd: now + minMs(CONFIG.holdMinutes), scale: scale() });
-  if (!ok) return toast("Bu masa az önce doldu. Başka bir masa seç.");
+  const ok = await takeSeat(id, { status: "ayrildi", owner: ME, holdStart: now, holdEnd: now + minMs(CONFIG.holdMinutes), scale: scale(), ...kisiKaydi(id) });
+  if (!ok) return toast(`Bu ${soz(id).ad} az önce doldu. Başka bir ${soz(id).ad} seç.`);
   await logEvent("masa_ayrildi", id, { ...crowdInfo(id), masa_bulma_suresi_sn: Math.round((now - openedAt) / 1000) });
-  toast(`${id} masasında yerin ${CONFIG.holdMinutes} dakika ayrıldı. Masaya gelince QR okut.`);
+  toast(`${yerde(id)} yerin ${CONFIG.holdMinutes} dakika ayrıldı. Gelince QR okut.`);
 }
 async function cancelHold(id) {
   const ok = await store.update("desks", seatFor(id), cur => cur && cur.owner === ME && statusOf(cur) === "ayrildi" ? null : undefined);
   if (ok) { await logEvent("ayirma_iptal", id); toast("Ayırma iptal edildi."); }
 }
 async function startSession(id, via) {
-  const mine = myDesk(); if (mine && mine !== id) { toast(`Zaten ${mine} masasında ayırman ya da oturumun var.`); location.hash = "#/masa/" + mine; return; }
-  if (!atDesk(id)) { toast("Önce masadaki QR'ı okut ya da 4 haneli kodu gir."); return; }
-  if (!(await geoCheck())) { await logEvent("konum_reddi", id); toast("Kütüphanede görünmüyorsun. Konum iznini açıp masadan tekrar dene."); return; }
+  const mine = myDesk(); if (mine && mine !== id) { toast(`Zaten ${yerde(mine)} ayırman ya da oturumun var.`); location.hash = "#/masa/" + mine; return; }
+  if (!atDesk(id)) { toast("Önce etiketteki QR'ı okut ya da 4 haneli kodu gir."); return; }
+  if (!(await geoCheck())) { await logEvent("konum_reddi", id); toast("Kütüphanede görünmüyorsun. Konum iznini açıp yerinde tekrar dene."); return; }
   const u = userOf(); const left = CONFIG.dailyLimitMinutes - u.dakika;
   if (left <= 0) return toast("Bugünkü 6 saatlik hakkını doldurdun.");
-  const len = Math.min(CONFIG.sessionMinutes, left);
+  const close = kapanisaDk(id); if (!close) return toast(`${adOf(id)} şu an kapalı. ${saatTxt(alanOf(id))} açık.`);
+  const len = Math.max(1, Math.floor(Math.min(CONFIG.sessionMinutes, left, close)));
   const now = Date.now(); const held = mine ? mySeat() : null;
-  const rec = { status: "dolu", owner: ME, sessionStart: now, sessionEnd: now + minMs(len), extended: false, breaks: 0, breakTotalMs: 0, scale: scale(), graceMs: minMs(CONFIG.graceMinutes) };
+  const rec = { status: "dolu", owner: ME, sessionStart: now, sessionEnd: now + minMs(len), extended: false, breaks: 0, breakTotalMs: 0, scale: scale(), graceMs: minMs(CONFIG.graceMinutes), ...(held && store.get("desks")[held].kisi ? { kisi: store.get("desks")[held].kisi } : kisiKaydi(id)) };
   const ok = held ? await store.update("desks", held, cur => cur && cur.owner === ME && statusOf(cur, now) === "ayrildi" ? rec : undefined) : await takeSeat(id, rec);
-  if (!ok) return toast("Bu masada yer kalmadı. Başka bir masa seç.");
+  if (!ok) return toast(`Bu ${soz(id).de} yer kalmadı. Başka bir ${soz(id).ad} seç.`);
   await logEvent("oturum_basladi", id, { giris_yolu: via || "kod", ayirmadan: !!held, masa_bulma_suresi_sn: Math.round((now - openedAt) / 1000), oturum_hakki_dk: len, ...crowdInfo(id) });
-  toast(len < CONFIG.sessionMinutes ? `${id} masasındasın. Günlük hakkın nedeniyle oturum ${fmtMin(len)}.` : `${id} masasındasın. İyi çalışmalar!`);
+  toast(len < CONFIG.sessionMinutes ? `${yerde(id)} oturumun başladı. ${close < left ? "Kapanış saati" : "Günlük hakkın"} nedeniyle ${fmtMin(len)} sürecek.` : `${yerde(id)} oturumun başladı. İyi çalışmalar!`);
 }
 const isMealTime = () => { const h = new Date().getHours() + new Date().getMinutes() / 60; return h >= CONFIG.mealWindow[0] && h < CONFIG.mealWindow[1]; };
 async function startBreak(id, type) {
@@ -700,10 +741,11 @@ async function extend(id) {
     if (cur.sessionEnd - now > minMs(CONFIG.extendWindowMinutes)) return undefined;
     const used = u.dakika + realMin(cur.sessionEnd - cur.sessionStart, cur.scale);
     if (used + CONFIG.extendMinutes > CONFIG.dailyLimitMinutes) return undefined;
+    if (cur.sessionEnd + minMs(CONFIG.extendMinutes) - now > minMs(kapanisaDk(id))) return undefined;   // kapanışı geçmesin
     ok2 = true; return Object.assign({}, cur, { sessionEnd: cur.sessionEnd + minMs(CONFIG.extendMinutes), extended: true });
   });
   if (ok && ok2) { await logEvent("oturum_uzatildi", id, { uzatma_dk: CONFIG.extendMinutes }); toast("Oturumun 1 saat uzatıldı."); }
-  else toast("Uzatma şu an yapılamıyor: son 30 dakikada ve günlük 6 saati aşmadan bir kez uzatılabilir.");
+  else toast("Uzatma şu an yapılamıyor: son 30 dakikada, günlük 6 saati ve kapanış saatini aşmadan bir kez uzatılabilir.");
 }
 async function endSession(id) {
   const now = Date.now(); let snap;
@@ -716,17 +758,17 @@ async function endSession(id) {
   toast("Oturum bitti, yerin boşaldı. Teşekkürler!");
 }
 async function reportDesk(id) {
-  if (!atDesk(id)) return toast("Bildirmek için masanın yanında olmalısın: QR'ı okut ya da kodu gir.");
+  if (!atDesk(id)) return toast("Bildirmek için orada olmalısın: QR'ı okut ya da kodu gir.");
   const now = Date.now(); const t = tableState(id, now); let n = 0;
   // Boş görünen yerin kimin olduğu bilinmez: masada çalışan herkese sorulur, yanıt vermeyenin yeri boşalır.
   for (const w of t.who.filter(w => w.s === "dolu" && w.d.owner !== ME)) {
     if (await store.update("desks", w.key, cur => !cur || statusOf(cur, now) !== "dolu" || cur.report ? undefined : Object.assign({}, cur, { report: { by: ME, at: now, shared: t.n > 1, deadline: Math.min(cur.sessionEnd, now + minMs(CONFIG.reportMinutes)) } }))) n++;
   }
   if (n) { await logEvent("masa_bildirildi", id, { sorulan_kisi: n, ...crowdInfo(id) }); toast(`Teşekkürler. ${CONFIG.reportMinutes} dakika içinde yanıt vermeyenin yeri boşalacak.`); }
-  else toast("Bu masa şu an bildirilemiyor (zaten bildirilmiş ya da molada olabilir).");
+  else toast(`Bu ${soz(id).ad} şu an bildirilemiyor (zaten bildirilmiş ya da molada olabilir).`);
 }
 async function confirmPresence(id) {
-  if (!atDesk(id)) return toast("Masadaki 4 haneli kodu gir ya da QR'ı okut.");
+  if (!atDesk(id)) return toast("Etiketteki 4 haneli kodu gir ya da QR'ı okut.");
   const ok = await store.update("desks", seatFor(id), cur => cur && cur.owner === ME && cur.report && statusOf(cur) === "dolu" ? Object.assign({}, cur, { report: null }) : undefined);
   if (ok) { await logEvent("bildirim_yanitlandi", id); toast("Teşekkürler, oturumun sürüyor."); }
 }
@@ -738,7 +780,7 @@ async function sweep() {
   try {
     const all = store.get("desks");
     for (const id of Object.keys(all)) {
-      if (statusOf(all[id]) !== "bos") continue;
+      if (!TABLES[deskOf(id)] || statusOf(all[id]) !== "bos") continue;
       let snap;
       const ok = await store.update("desks", id, cur => { if (!cur || statusOf(cur) !== "bos") return undefined; snap = cur; return null; });
       if (!ok || !snap) continue;
@@ -751,8 +793,8 @@ async function sweep() {
       if (dl.why === "mola_asimi") { ex.mola_suresi_dk = realMin(dl.at - snap.breakStart, sc); ex.mola_turu = snap.breakType; await logEvent("mola_suresi_doldu", id, ex, dl.at, snap.owner); await addStrike(snap.owner, "mola_asimi", id, dl.at); }
       else if (dl.why === "bildirim") { await logEvent("bildirim_bosaltti", id, ex, dl.at, snap.owner);
         // Masa paylaşılıyorsa yanıt vermeyen kişi orada da olabilir: yeri boşalır ama puan yazılmaz.
-        if (!snap.report.shared) await addStrike(snap.owner, "bildirim", id, dl.at); else if (snap.owner === ME) notify(`Bildirime yanıt vermediğin için ${deskOf(id)} masasındaki yerin boşaldı.`); }
-      else { await logEvent("oturum_suresi_doldu", id, ex, dl.at, snap.owner); if (snap.owner === ME) notify(`Oturum süren doldu; ${deskOf(id)} masasındaki yerin boşaldı.`); }
+        if (!snap.report.shared) await addStrike(snap.owner, "bildirim", id, dl.at); else if (snap.owner === ME) notify(`Bildirime yanıt vermediğin için ${yerde(deskOf(id))}ki yerin boşaldı.`); }
+      else { await logEvent("oturum_suresi_doldu", id, ex, dl.at, snap.owner); if (snap.owner === ME) notify(`Oturum süren doldu; ${yerde(deskOf(id))}ki yerin boşaldı.`); }
     }
   } finally { sweeping = false; }
 }
@@ -767,12 +809,12 @@ async function ownerAlerts() {
     }
     if (!d.graceNotified && now >= d.breakEnd) {
       await store.update("desks", key, c => c && c.status === "molada" && !c.graceNotified ? Object.assign({}, c, { graceNotified: true }) : undefined);
-      await logEvent("tolerans_basladi", id); notify(`Molan bitti. ${CONFIG.graceMinutes} dakika içinde dönmezsen ${id} masasındaki yerin boşalacak.`);
+      await logEvent("tolerans_basladi", id); notify(`Molan bitti. ${CONFIG.graceMinutes} dakika içinde dönmezsen ${yerde(id)}ki yerin boşalacak.`);
     }
   }
   if (d.status === "dolu" && d.report && sessionStorage.getItem("dd2.rep") !== String(d.report.at)) {
     sessionStorage.setItem("dd2.rep", String(d.report.at));
-    notify(`${id} masasında boş görünen yer bildirildi. Oradaysan ${CONFIG.reportMinutes} dakika içinde “Buradayım”a dokun.`);
+    notify(`${yerde(id)} boş görünen yer bildirildi. Oradaysan ${CONFIG.reportMinutes} dakika içinde “Buradayım”a dokun.`);
   }
 }
 function notify(msg) {
@@ -791,8 +833,8 @@ const ATTR = {
   erisilebilir: { t: "Erişilebilir", i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7.5v6h5l2 5M12 10h4M8.5 11a5.5 5.5 0 1 0 6.8 7.5"/></svg>' }
 };
 function recommend() {
-  const st = Object.fromEntries(tableStates(Date.now()).map(t => [t.id, t]));
-  const free = DESKS.filter(id => st[id].free);
+  const st = Object.fromEntries(tableStates(Date.now(), alanNow()).map(t => [t.id, t]));
+  const free = Object.keys(st).filter(id => st[id].free && kapanisaDk(id));
   if (!free.length) return null;
   const score = id => { const a = attrsOf(id); let s = 0; settings.prefs.forEach(p => { if (a.includes(p)) s += 10; }); if (settings.favs.includes(id)) s += 5; if (!st[id].n) s += 2; if (a.includes("erisilebilir") && !settings.prefs.includes("erisilebilir")) s -= 3; if (ui.zone !== "tumu" && zoneOf(id)?.id === ui.zone) s += 4; return s; };
   return free.sort((a, b) => score(b) - score(a))[0];
@@ -805,7 +847,7 @@ function forecast() {
   ev.forEach(e => { const end = e.ts, start = end - e.oturum_suresi_dk * 60000; days.add(new Date(end).toDateString());
     hours.forEach((h, i) => { const d = new Date(end); d.setHours(h, 0, 0, 0); const a = Math.max(start, +d), b = Math.min(end, +d + 3600000); if (b > a) occ[i] += (b - a) / 3600000; }); });
   const n = days.size; const w = Math.min(1, n / 10);  // 10 günlük veriden sonra tamamen gerçek veri
-  return { hours, w, days: n, vals: hours.map((h, i) => (1 - w) * CONFIG.baseline[i] + w * Math.min(1, occ[i] / Math.max(1, n) / (DESKS.length * YERLESIM.kapasite.normal))) };
+  return { hours, w, days: n, vals: hours.map((h, i) => (1 - w) * CONFIG.baseline[i] + w * Math.min(1, occ[i] / Math.max(1, n) / ALANLAR.reduce((t, a) => t + desksIn(a).length * kapOf(a).normal, 0))) };
 }
 
 /* ---------------------------------------------------------------------
@@ -823,8 +865,9 @@ const TABLE_TXT = { bos: "Boş", yer: "Yer var", dolu: "Dolu" };
 const SEAT_TXT = { dolu: "çalışıyor", molada: "molada", ayrildi: "yolda" };
 const seatTxt = t => t.n ? `${t.n}/${t.cap}` : "boş";
 const tablePill = t => `<span class="pill p-${t.s}">${TABLE_TXT[t.s]}</span>`;
-const ui = { filter: "tumu", zone: "tumu", q: "", rec: null, admin: sessionStorage.getItem("dd2.admin") === "1" };
+const ui = { filter: "tumu", zone: "tumu", q: "", rec: null, kisi: {}, alan: ALANLAR[0].id, admin: sessionStorage.getItem("dd2.admin") === "1" };
 
+const alanNow = () => ALANLAR.find(a => a.id === ui.alan) || ALANLAR[0];
 function header() {
   return `<header class="top"><button class="brand" id="brand" aria-label="Dijital Düzen 2.0"><span class="logo">${ICON.book}</span><span><b>Dijital Düzen</b><small>2.0 prototipi · ${esc(CONFIG.libraryName)}</small></span></button>
     <span class="mode">${esc(store.label)}</span></header>`;
@@ -835,52 +878,57 @@ const seg = (a, cls) => `<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]
 const box = (a, cls) => `<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="2" class="${cls}"/>`;
 const label = (x, y, t, cls = "lbl") => `<text x="${x}" y="${y}" class="${cls}">${esc(t)}</text>`;
 function deskShape(x, vis) {
-  const m = TABLES[x.id]; const cx = m.x + m.w / 2, cy = m.y + m.h / 2;
-  const cls = ["t", "s-" + x.s, vis.has(x.id) ? "" : "dim", x.mine ? "mine" : "", ui.rec === x.id ? "rec" : "", x.who.some(w => inGrace(w.d)) ? "tol" : ""].filter(Boolean).join(" ");
-  const name = [x.id, m.grup + " grubu", `${x.cap} yerin ${x.n} tanesi kullanımda`, ...attrsOf(x.id).map(a => ATTR[a].t), x.mine ? "senin masan" : ""].filter(Boolean).join(", ");
-  const step = x.cap > 2 ? 8 : 12;
-  const pips = Array.from({ length: x.cap }, (_, i) => { const w = x.who[i]; const px = cx + (i - (x.cap - 1) / 2) * step, py = cy + 10, r = x.cap > 2 ? 3.1 : 4;
-    return w?.s === "molada" ? `<rect class="pip k-molada" x="${px - r}" y="${py - r}" width="${2 * r}" height="${2 * r}"/>` : `<circle class="pip k-${w ? w.s : "bos"}" cx="${px}" cy="${py}" r="${r}"/>`; }).join("");
+  const m = TABLES[x.id], a = m.alan; const cx = m.x + m.w / 2, cy = m.y + m.h / 2; const cok = kisiSiniri(x.id).cok;
+  const cls = ["t", "s-" + x.s, a.butun ? "whole" : "", vis.has(x.id) ? "" : "dim", x.mine ? "mine" : "", ui.rec === x.id ? "rec" : "", x.who.some(w => inGrace(w.d)) ? "tol" : ""].filter(Boolean).join(" ");
+  const use = a.butun ? (x.n ? `${x.kisi} kişi, ${SEAT_TXT[x.who[0].s]}` : `boş, en çok ${cok} kişi`) : x.cap === 1 ? (x.n ? SEAT_TXT[x.who[0].s] : "boş") : `${x.cap} yerin ${x.n} tanesi kullanımda`;
+  const name = [m.ad, a.bolgeler ? m.grup + " grubu" : a.ad, use, ...attrsOf(x.id).map(a => ATTR[a].t), x.mine ? "senin yerin" : ""].filter(Boolean).join(", ");
+  const pip = (w, px, py, r) => w?.s === "molada" ? `<rect class="pip k-molada" x="${px - r}" y="${py - r}" width="${2 * r}" height="${2 * r}"/>` : `<circle class="pip k-${w ? w.s : "bos"}" cx="${px}" cy="${py}" r="${r}"/>`;
+  const dar = x.cap > 2 && m.w < 32, step = dar ? 6 : x.cap > 2 ? 8 : 12;
+  // Bütünüyle ayrılan odada işaretler sandalyelerin üstünde durur: kişi sayısı kadarı dolar
+  const chairs = (m.sandalye || []).map(([sx, sy], i) => a.butun ? pip(i < x.kisi ? x.who[0] : null, sx, sy, 5.5) : `<rect class="seat" x="${sx - 5}" y="${sy - 5}" width="10" height="10" rx="3"/>`).join("");
+  const pips = a.butun ? "" : Array.from({ length: x.cap }, (_, i) => pip(x.who[i], cx + (i - (x.cap - 1) / 2) * step, cy + 10, dar ? 2.5 : x.cap > 2 ? 3.1 : 4)).join("");
+  const o = m.oda || m.tik || [m.x - 1, m.y - 9, m.w + 2, m.h + 18]; const no = m.ad.replace(/^M-/, ""), onDesk = !m.oda || m.ad.length < 4;   // "Salon 1" masaya sığmaz, odanın altına yazılır
   return `<a href="#/masa/${x.id}" class="${cls}" aria-label="${name}"><title>${name}</title>
-    <rect class="hit" x="${m.x - 1}" y="${m.y - 9}" width="${m.w + 2}" height="${m.h + 18}"/>
+    <rect class="hit" x="${o[0]}" y="${o[1]}" width="${o[2]}" height="${o[3]}"/>
+    ${!onDesk ? `<text class="oname" x="${o[0] + o[2] / 2}" y="${o[1] + o[3] - 14}">${esc(m.ad)}</text>` : ""}
     <rect class="ring" x="${m.x - 3}" y="${m.y - 3}" width="${m.w + 6}" height="${m.h + 6}" rx="6"/>
     <rect class="top-s" x="${m.x + 1}" y="${m.y + 1}" width="${m.w - 2}" height="${m.h - 2}" rx="4"/>
-    <text class="no" x="${cx}" y="${cy + 1}">${x.id.slice(2)}</text>${pips}
+    ${!onDesk ? "" : `<text class="no" x="${cx}" y="${cy + (a.butun ? 6 : 1)}">${esc(no)}</text>`}${chairs}${pips}
     ${settings.favs.includes(x.id) ? `<circle class="star" cx="${m.x + m.w - 3}" cy="${m.y + 3}" r="5"/>` : ""}</a>`;
 }
-function drawPlan(viewBox, title, st, vis) {
-  const c = YERLESIM.cizim; const k = c.kitaplik;
+function drawPlan(a, viewBox, st, vis) {
+  const c = a.cizim;
   // Kırpılan planda görünmeyen masalar sekme sırasına girmesin
   const inView = m => m.x >= viewBox[0] && m.x + m.w <= viewBox[0] + viewBox[2] && m.y >= viewBox[1] && m.y + m.h <= viewBox[1] + viewBox[3];
-  return `<svg viewBox="${viewBox.join(" ")}" role="group" aria-label="${title}">
-    <polygon class="floor" points="${c.zemin.join(" ")}"/>
-    ${box(k, "wood")}${label(k[0] + k[2] / 2, k[1] + 27, "Kitaplık (cam kapıların arkasında)")}
-    ${c.duvar.map(d => `<polyline class="wall" points="${d.join(" ")}"/>`).join("")}
-    ${c.pencere.map(a => seg(a, "win-b") + seg(a, "win")).join("")}${c.cam.map(a => seg(a, "win-b") + seg(a, "glass")).join("")}
-    ${c.banko.map(a => box(a, "wood")).join("")}${label(888, 985, "Görevli")}
-    ${label(840, 196, "Açık çalışma salonu", "area")}${seg(c.acik, "open")}${label(604, 850, "← Koridor")}${label(681, 892, "Duvar kenarı")}
-    ${YERLESIM.gruplar.filter(g => g.bolge !== "duvar").map(g => { const xs = g.masalar.map(m => m.x), xe = g.masalar.map(m => m.x + m.w); return label((Math.min(...xs) + Math.max(...xe)) / 2, Math.min(...g.masalar.map(m => m.y)) - 7, g.kod, "grp"); }).join("")}
-    ${YERLESIM.gruplar.filter(g => g.bolge === "duvar").map(g => label(g.masalar[0].x + g.masalar[0].w / 2, g.masalar[0].y - 7, g.kod, "grp")).join("")}
+  const rooms = desksIn(a).map(id => TABLES[id]).filter(m => m.oda);
+  return `<svg viewBox="${viewBox.join(" ")}" role="group" aria-label="${esc(a.ad)} planı">
+    ${c.zemin?.length ? `<polygon class="floor" points="${c.zemin.join(" ")}"/>` : ""}
+    ${(c.esya || []).map(b => box(b, "wood")).join("")}
+    ${(c.duvar || []).map(d => `<polyline class="wall" points="${d.join(" ")}"/>`).join("")}
+    ${rooms.map(m => box(m.oda, "room") + (m.kapi ? seg(m.kapi, "gap") : "")).join("")}
+    ${(c.pencere || []).map(p => seg(p, "win-b") + seg(p, "win")).join("")}${(c.cam || []).map(p => seg(p, "win-b") + seg(p, "glass")).join("")}
+    ${c.acik ? seg(c.acik, "open") : ""}${(c.yazi || []).map(t => label(...t)).join("")}
+    ${a.bolgeler ? a.gruplar.map(g => { const xs = g.masalar.map(m => m.x), xe = g.masalar.map(m => m.x + m.w); return label((Math.min(...xs) + Math.max(...xe)) / 2, Math.min(...g.masalar.map(m => m.y)) - 7, g.kod, "grp"); }).join("") : ""}
     ${st.filter(x => inView(TABLES[x.id])).map(x => deskShape(x, vis)).join("")}
   </svg>`;
 }
-function plan(st, shown, yard) {
-  const vis = new Set(shown.map(x => x.id)); const c = YERLESIM.cizim;
-  if (!wide.matches) return `<section class="plan" aria-label="Ana salon planı">${drawPlan(c.salon, "Ana salon planı", st, vis)}</section>`;
+function plan(a, st, shown, yard) {
+  const vis = new Set(shown.map(x => x.id)); const c = a.cizim;
+  if (!wide.matches || !c.panel) return `<section class="plan" aria-label="${esc(a.ad)} planı">${drawPlan(a, !wide.matches && c.dar || c.tumu, st, vis)}</section>`;
   const [vx, vy, vw, vh] = c.tumu, [ax, ay, aw, ah] = c.panel; const pct = (a, b) => (a / b * 100).toFixed(2) + "%";
-  return `<section class="plan" aria-label="Ana salon planı">${drawPlan(c.tumu, "Ana salon planı", st, vis)}
+  return `<section class="plan" aria-label="${esc(a.ad)} planı">${drawPlan(a, c.tumu, st, vis)}
     <div class="yard" style="left:${pct(ax - vx, vw)};top:${pct(ay - vy, vh)};width:${pct(aw, vw)};height:${pct(ah, vh)}">${yard}</div></section>`;
 }
 const key = k => `<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" class="keypip">${k === "molada" ? '<rect class="pip k-molada" x="2" y="2" width="8" height="8"/>' : `<circle class="pip k-${k}" cx="6" cy="6" r="4"/>`}</svg>`;
-const legend = () => `<div class="legend"><span><i class="dot d-bos"></i>Boş ya da yer var</span><span><i class="dot d-dolu"></i>Dolu</span><span>Masadaki işaretler:</span><span>${key("bos")}boş yer</span><span>${key("dolu")}çalışıyor</span><span>${key("molada")}molada</span><span>${key("ayrildi")}yolda</span>${settings.favs.length ? "<span>Sarı nokta: favorin</span>" : ""}</div>`;
+const legend = a => `<div class="legend"><span><i class="dot d-bos"></i>${a.kapasite?.normal > 1 ? "Boş ya da yer var" : "Boş"}</span><span><i class="dot d-dolu"></i>Dolu</span><span>İşaretler:</span><span>${key("bos")}${a.butun ? "boş sandalye" : "boş yer"}</span><span>${key("dolu")}çalışıyor</span><span>${key("molada")}molada</span><span>${key("ayrildi")}yolda</span>${settings.favs.length ? "<span>Sarı nokta: favorin</span>" : ""}</div>`;
 
 function forecastStrip() {
   const f = forecast(); const h = new Date().getHours();
   const peakI = f.vals.indexOf(Math.max(...f.vals));
-  const st = tableStates(Date.now()); const busy = st.reduce((a, t) => a + t.n, 0), cap = st.reduce((a, t) => a + t.cap, 0);
+  const a = alanNow(); const st = tableStates(Date.now(), a); const busy = st.reduce((a, t) => a + t.n, 0), cap = st.reduce((a, t) => a + t.cap, 0);
   return `<section class="forecast" aria-label="Saatlik yoğunluk tahmini">
-    <div class="fc-head"><h3>Bugün ne kadar dolu?</h3>${srcTag("tahmin")}</div>
-    <p class="small muted" style="margin:4px 0 0">Şu an ${cap} yerden ${busy} tanesi kullanımda. Genelde en yoğun saat ${pad(f.hours[peakI])}:00.</p>
+    <div class="fc-head"><h3>Kütüphane bugün ne kadar dolu?</h3>${srcTag("tahmin")}</div>
+    <p class="small muted" style="margin:4px 0 0">${esc(a.ad)}: şu an ${cap} ${a.butun ? SOZ[a.birim].ad + "dan" : "yerden"} ${busy} tanesi kullanımda. Genelde en yoğun saat ${pad(f.hours[peakI])}:00.</p>
     <div class="fc-bars" role="img" aria-label="Saatlere göre tahmini doluluk">${f.vals.map((v, i) => `<i class="${f.hours[i] === h ? "now" : f.hours[i] < h ? "past" : ""}" style="height:${Math.max(4, v * 100)}%" title="${pad(f.hours[i])}:00 · %${Math.round(v * 100)}"></i>`).join("")}</div>
     <div class="fc-axis" aria-hidden="true">${f.hours.map(x => `<span>${x % 2 === 0 ? x : ""}</span>`).join("")}</div>
     <p class="small muted" style="margin:6px 0 0">${f.days ? `${f.days} günlük kayıt ile örnek profil harmanlandı.` : "Henüz kayıt yok: örnek profil gösteriliyor."}</p>
@@ -891,9 +939,9 @@ function sessionPanel(id, compact) {
   const k = seatFor(id); const d = store.get("desks")[k]; const now = Date.now(); const s = statusOf(d, now); const u = userOf();
   if (s === "ayrildi") {
     const pct = (d.holdEnd - now) / (d.holdEnd - d.holdStart) * 100;
-    return `<section class="panel session st-ayrildi"><h3>${id} senin için ayrıldı ${srcTag("yoldayim")}</h3>
+    return `<section class="panel session st-ayrildi"><h3>${adOf(id)} senin için ayrıldı${d.kisi ? ` (${d.kisi} kişi)` : ""} ${srcTag("yoldayim")}</h3>
       <div class="clock" data-tick="${k}">${fmtMS(d.holdEnd - now)}</div><div class="bar a"><i data-prog="${k}" style="width:${pct}%"></i></div>
-      <p class="small">Masaya gelince QR'ı okut ya da etiketin altındaki 4 haneli kodu gir. Süre dolarsa ayırma düşer ve bir uyarı puanı yazılır.</p>
+      <p class="small">${buyuk(soz(id).e)} gelince QR'ı okut ya da etiketin altındaki 4 haneli kodu gir. Süre dolarsa ayırma düşer ve bir uyarı puanı yazılır.</p>
       ${codeEntry(id, "checkin")}
       ${atDesk(id) ? `<button class="btn b-primary b-block" data-act="start" data-id="${id}">Çalışmaya başla</button>` : ""}
       <button class="btn b-danger b-block" style="margin-top:8px" data-act="cancel" data-id="${id}">Ayırmayı iptal et</button></section>`;
@@ -902,9 +950,9 @@ function sessionPanel(id, compact) {
     const left = d.sessionEnd - now; const pct = left / (d.sessionEnd - d.sessionStart) * 100;
     const canExt = !d.extended && left <= minMs(CONFIG.extendWindowMinutes);
     const meal = isMealTime();
-    return `<section class="panel session"><h3>${id} · çalışıyorsun</h3>
+    return `<section class="panel session"><h3>${adOf(id)} · çalışıyorsun${d.kisi > 1 ? ` (${d.kisi} kişi)` : ""}</h3>
       <div class="clock" data-tick="${k}">${fmtClock(left)}</div><div class="bar"><i data-prog="${k}" style="width:${pct}%"></i></div>
-      ${d.report ? `<div class="box bad"><b>Masanda boş görünen bir yer bildirildi.</b> <span data-rep="${k}">${fmtMS(d.report.deadline - now)}</span> içinde masada olduğunu göster, yoksa yerin boşalır. ${srcTag("bildir")}</div>${codeEntry(id, "presence")}${atDesk(id) ? `<button class="btn b-primary b-block" data-act="presence" data-id="${id}">Buradayım</button>` : ""}` : ""}
+      ${d.report ? `<div class="box bad"><b>${buyuk(soz(id).de)} kimse yok diye bildirildi.</b> <span data-rep="${k}">${fmtMS(d.report.deadline - now)}</span> içinde orada olduğunu göster, yoksa yerin boşalır. ${srcTag("bildir")}</div>${codeEntry(id, "presence")}${atDesk(id) ? `<button class="btn b-primary b-block" data-act="presence" data-id="${id}">Buradayım</button>` : ""}` : ""}
       <div class="two" style="margin-top:6px">
         <button class="btn b-warn" data-act="break" data-type="kisa" data-id="${id}" ${u.kisa >= CONFIG.shortBreak.perDay ? "disabled" : ""}>${CONFIG.shortBreak.minutes} dk mola</button>
         <button class="btn b-warn" data-act="break" data-type="uzun" data-id="${id}" ${u.uzun >= CONFIG.longBreak.perDay ? "disabled" : ""}>${meal ? "Yemek molası" : CONFIG.longBreak.minutes + " dk mola"}</button>
@@ -913,121 +961,128 @@ function sessionPanel(id, compact) {
       <div class="stack">
         <button class="btn b-soft" data-act="extend" data-id="${id}" ${canExt ? "" : "disabled"}>+1 saat uzat</button>
         <p class="small muted" style="margin:-2px 0 0">${d.extended ? "Bu oturumu zaten uzattın." : canExt ? "Bir kez uzatabilirsin." : "Son 30 dakikada bir kez uzatabilirsin."} ${srcTag("uzatma")}</p>
-        <button class="btn b-danger" data-act="end" data-id="${id}">Süreyi bitir ve masadan ayrıl</button>
+        <button class="btn b-danger" data-act="end" data-id="${id}">Süreyi bitir ve ayrıl</button>
       </div></section>`;
   }
   if (s === "molada") {
     const g = inGrace(d, now); const left = g ? d.breakEnd + d.graceMs - now : d.breakEnd - now;
     const pct = g ? left / d.graceMs * 100 : left / (d.breakEnd - d.breakStart) * 100;
-    return `<section class="panel session st-molada"><h3>${id} · ${d.breakType === "uzun" ? "uzun moladasın" : "moladasın"}</h3>
+    return `<section class="panel session st-molada"><h3>${adOf(id)} · ${d.breakType === "uzun" ? "uzun moladasın" : "moladasın"}</h3>
       <div class="clock" data-tick="${k}" style="color:var(--mola)">${fmtMS(left)}</div><div class="bar m"><i data-prog="${k}" style="width:${pct}%"></i></div>
-      ${g ? `<div class="box bad"><b>Molan bitti.</b> Tolerans süresindesin: dönmezsen yerin boşalır ve uyarı puanı yazılır. ${srcTag("tolerans")}</div>` : `<div class="box warn">Mola bitince ${CONFIG.graceMinutes} dakika tolerans var. Sonra yerin boşalır.</div>`}
-      <div class="stack"><button class="btn b-primary" data-act="resume" data-id="${id}">Moladan döndüm</button><button class="btn b-danger" data-act="end" data-id="${id}">Süreyi bitir ve masadan ayrıl</button></div></section>`;
+      ${g ? `<div class="box bad"><b>Molan bitti.</b> Tolerans süresindesin: dönmezsen yerin boşalır ve uyarı puanı yazılır. ${srcTag("tolerans")}</div>` : `<div class="box warn">Mola bitince ${CONFIG.graceMinutes} dakika tolerans var. Sonra yerin boşalır.${d.breakType === "uzun" && alanOf(id).esyaKurali ? " <b>Eşyanı yanına al:</b> 15 dakikadan uzun boş kalan yerdeki eşyayı görevli bankoya alıyor." : ""}</div>`}
+      <div class="stack"><button class="btn b-primary" data-act="resume" data-id="${id}">Moladan döndüm</button><button class="btn b-danger" data-act="end" data-id="${id}">Süreyi bitir ve ayrıl</button></div></section>`;
   }
   return "";
 }
 function codeEntry(id, purpose) {
-  if (atDesk(id)) return `<p class="small" style="color:var(--bos);margin:8px 0">Masada olduğun doğrulandı.</p>`;
-  const hint = (settings.fast || ui.admin) ? `<p class="small muted" style="margin:4px 0 0">Deneme için ${id} kodu: <b>${deskCode(id)}</b></p>` : "";
-  return `<form class="code-entry" data-code-for="${id}" data-purpose="${purpose}" autocomplete="off"><input inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-label="${id} masasının 4 haneli kodu"><button class="btn b-ink" type="submit">Doğrula</button></form><div class="err" data-err="${id}" role="alert"></div>${hint}`;
+  if (atDesk(id)) return `<p class="small" style="color:var(--bos);margin:8px 0">Burada olduğun doğrulandı.</p>`;
+  const hint = (settings.fast || ui.admin) ? `<p class="small muted" style="margin:4px 0 0">Deneme için ${adOf(id)} kodu: <b>${deskCode(id)}</b></p>` : "";
+  return `<form class="code-entry" data-code-for="${id}" data-purpose="${purpose}" autocomplete="off"><input inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-label="${adOf(id)} 4 haneli kodu"><button class="btn b-ink" type="submit">Doğrula</button></form><div class="err" data-err="${id}" role="alert"></div>${hint}`;
 }
 
 /* "35 masanın 20'si" için sayıya göre iyelik eki */
 const numSuffix = n => n % 10 ? ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"][n % 10] : ({ 10: "u", 20: "si", 30: "u", 40: "ı", 50: "si", 60: "ı", 70: "i", 80: "i", 90: "ı" }[n % 100] || (n ? "ü" : "ı"));
 function viewSalon() {
-  const all = store.get("desks"); const now = Date.now();
-  const st = tableStates(now); const open = st.filter(t => t.free).length, seats = st.reduce((a, t) => a + t.free, 0);
-  const c = { dolu: 0, molada: 0, ayrildi: 0 }; st.forEach(t => t.who.forEach(w => c[w.s]++));
-  const q = ui.q.trim().toUpperCase().replace(/[\s-]/g, "");
-  const shown = st.filter(x => (ui.filter === "tumu" || (ui.filter === "yer" ? x.free > 0 : x.s === ui.filter)) && (ui.zone === "tumu" || x.z?.id === ui.zone) && settings.prefs.every(p => attrsOf(x.id).includes(p)) && (!q || x.id.replace("-", "").includes(q) || TABLES[x.id].grup === q));
-  const mine = myDesk();
+  const all = store.get("desks"); const now = Date.now(); const a = alanNow(), w = SOZ[a.birim], shared = a.kapasite?.normal > 1; const N = desksIn(a).length;
+  const st = tableStates(now, a); const open = st.filter(t => t.free).length, seats = st.reduce((a, t) => a + t.free, 0);
+  const c = { dolu: 0, molada: 0, ayrildi: 0 }; st.forEach(t => t.who.forEach(w => c[w.s] += w.d.kisi || 1));
+  const attrs = Object.entries(ATTR).filter(([k]) => desksIn(a).some(id => attrsOf(id).includes(k))); const prefs = settings.prefs.filter(p => attrs.some(([k]) => k === p));
+  const norm = t => t.toLocaleUpperCase("tr").replace(/[\s-]/g, ""); const q = norm(ui.q.trim()); const filter = shared || ui.filter !== "bos" ? ui.filter : "yer";
+  const shown = st.filter(x => (filter === "tumu" || (filter === "yer" ? x.free > 0 : x.s === filter)) && (!a.bolgeler || ui.zone === "tumu" || zoneOf(x.id)?.id === ui.zone) && prefs.every(p => attrsOf(x.id).includes(p)) && (!q || norm(x.id).includes(q) || norm(adOf(x.id)).includes(q) || TABLES[x.id].grup === q));
+  const mine = myDesk(); const kapali = a.saat && !kapanisaDk(st[0].id);
   const chip = (attr, k, t, pressed, extra = "") => `<button class="chip" ${attr}="${k}" aria-pressed="${pressed}">${extra}${t}</button>`;
   const favs = settings.favs.filter(id => DESKS.includes(id));
-  const attrs = Object.entries(ATTR).filter(([k]) => DESKS.some(id => attrsOf(id).includes(k)));
-  const hero = `<h1 class="headline">${open ? `<span class="n">${DESKS.length}</span> masanın <span class="n">${open}</span>'${numSuffix(open)}nde yer var.` : "Şu an boş yer yok."}</h1>
-    <div class="counts"><span><i class="dot d-bos"></i>${seats} boş yer</span><span>${key("dolu")}${c.dolu} çalışan</span><span>${key("molada")}${c.molada} molada</span><span>${key("ayrildi")}${c.ayrildi} yolda</span></div>
-    ${isCrowded(now) ? `<p class="box warn" style="margin:0">Kütüphane yoğun: masalar şimdi ${YERLESIM.kapasite.yogun} kişiye kadar doluyor.</p>` : ""}`;
-  const filters = `<div><div class="filters" style="margin-top:0" role="group" aria-label="Durum">${chip("data-filter", "tumu", "Tümü", ui.filter === "tumu")}${chip("data-filter", "yer", "Yer var", ui.filter === "yer")}${chip("data-filter", "bos", "Tamamen boş", ui.filter === "bos")}${chip("data-filter", "dolu", "Dolu", ui.filter === "dolu")}</div>
-      <div class="filters" role="group" aria-label="Bölge ve özellik">${chip("data-zone", "tumu", "Tüm bölgeler", ui.zone === "tumu")}${YERLESIM.bolgeler.map(z => chip("data-zone", z.id, z.name, ui.zone === z.id)).join("")}${attrs.map(([k, a]) => chip("data-pref", k, a.t, settings.prefs.includes(k), a.i)).join("")}</div>
-      <label class="search"><span class="sr-only">Masa ya da grup kodu ara</span>${ICON.search}<input id="q" inputmode="search" placeholder="Masa ya da grup ara (M-05, S3)" value="${esc(ui.q)}" autocomplete="off"></label>
-      ${shown.length < DESKS.length ? `<p class="small muted" style="margin:8px 0 0">${shown.length} masa gösteriliyor.</p>` : ""}</div>`;
-  const next = mine ? sessionPanel(mine) : `<section class="panel"><h3>Bana masa öner ${srcTag("tercih")}</h3>
-        ${ui.rec || isBanned() ? "" : `<p class="small muted">Seçtiğin bölgeye, özelliklere ve favorilerine göre yer olan en uygun masayı planda yeşil çerçeveyle gösterir.</p>`}
-        <button class="btn b-primary b-block" data-act="recommend">${ICON.spark}<span>Bana masa öner</span></button>
-        ${ui.rec ? `<div class="box info">Önerim: <b>${ui.rec}</b> (${esc(placeOf(ui.rec))}${attrsOf(ui.rec).length ? ", " + attrsOf(ui.rec).map(a => ATTR[a].t.toLowerCase()).join(", ") : ""}). <button class="linkbtn" data-open="${ui.rec}">Masayı aç</button></div>` : ""}
-        ${isBanned() ? `<div class="box bad">Ön ayırma ${fmtDate(userOf().banUntil)} tarihine kadar kapalı. Masada QR okutarak çalışabilirsin.</div>` : ""}
+  const tabs = `<nav class="alanlar" aria-label="Alanlar">${ALANLAR.map(x => { const f = tableStates(now, x), n = f.reduce((t, y) => t + y.free, 0); return `<button class="alan" data-alan="${x.id}" aria-pressed="${x === a}"><b>${esc(x.ad)}</b><span>${x.saat && !kapanisaDk(f[0].id) ? "Şu an kapalı" : n ? `${n} boş ${x.butun ? SOZ[x.birim].ad : "yer"}` : "Dolu"}</span></button>`; }).join("")}</nav>`;
+  const hero = `<h1 class="headline">${kapali ? `${esc(a.ad)} şu an kapalı.` : open ? `<span class="n">${N}</span> ${w.in} <span class="n">${open}</span>'${numSuffix(open)}${shared ? "nde yer var." : " boş."}` : shared ? "Şu an boş yer yok." : `Şu an boş ${w.ad} yok.`}</h1>
+    <div class="counts">${shared ? `<span><i class="dot d-bos"></i>${seats} boş yer</span>` : ""}<span>${key("dolu")}${c.dolu} çalışan</span><span>${key("molada")}${c.molada} molada</span><span>${key("ayrildi")}${c.ayrildi} yolda</span></div>
+    ${isCrowded(a, now) ? `<p class="box warn" style="margin:0">Kütüphane yoğun: masalar şimdi ${a.kapasite.yogun} kişiye kadar doluyor.</p>` : ""}`;
+  const filters = `<div><div class="filters" style="margin-top:0" role="group" aria-label="Durum">${chip("data-filter", "tumu", "Tümü", filter === "tumu")}${chip("data-filter", "yer", shared ? "Yer var" : "Boş", filter === "yer")}${shared ? chip("data-filter", "bos", "Tamamen boş", filter === "bos") : ""}${chip("data-filter", "dolu", "Dolu", filter === "dolu")}</div>
+      ${a.bolgeler || attrs.length ? `<div class="filters" role="group" aria-label="Bölge ve özellik">${a.bolgeler ? chip("data-zone", "tumu", "Tüm bölgeler", ui.zone === "tumu") + a.bolgeler.map(z => chip("data-zone", z.id, z.name, ui.zone === z.id)).join("") : ""}${attrs.map(([k, x]) => chip("data-pref", k, x.t, prefs.includes(k), x.i)).join("")}</div>` : ""}
+      ${N > 10 ? `<label class="search"><span class="sr-only">Kod ara</span>${ICON.search}<input id="q" inputmode="search" placeholder="${a.bolgeler ? "Masa ya da grup ara (M-05, S3)" : `${buyuk(w.ad)} ara (${adOf(st[4].id)})`}" value="${esc(ui.q)}" autocomplete="off"></label>` : ""}
+      ${shown.length < N ? `<p class="small muted" style="margin:8px 0 0">${shown.length} ${w.ad} gösteriliyor.</p>` : ""}</div>`;
+  const rules = a.kurallar ? `<section class="panel"><h3>${esc(a.ad)} için kurallar</h3><ul class="kural">${a.kurallar.map(k => `<li>${esc(k)}</li>`).join("")}<li>Salon en az ${a.enAzKisi} kişilik gruplara açılıyor.</li></ul></section>` : "";
+  const next = mine ? sessionPanel(mine) : `<section class="panel"><h3>Bana ${w.ad} öner ${srcTag("tercih")}</h3>
+        ${ui.rec || isBanned() ? "" : `<p class="small muted">${a.bolgeler ? "Seçtiğin bölgeye, özelliklere ve favorilerine göre yer olan en uygun masayı" : `Favorilerine göre boş olan en uygun ${w.i}`} planda yeşil çerçeveyle gösterir.</p>`}
+        <button class="btn b-primary b-block" data-act="recommend">${ICON.spark}<span>Bana ${w.ad} öner</span></button>
+        ${ui.rec ? `<div class="box info">Önerim: <b>${adOf(ui.rec)}</b> (${esc(placeOf(ui.rec))}${attrsOf(ui.rec).length ? ", " + attrsOf(ui.rec).map(a => ATTR[a].t.toLowerCase()).join(", ") : ""}). <button class="linkbtn" data-open="${ui.rec}">${buyuk(w.i)} aç</button></div>` : ""}
+        ${isBanned() ? `<div class="box bad">Ön ayırma ${fmtDate(userOf().banUntil)} tarihine kadar kapalı. Yerinde QR okutarak çalışabilirsin.</div>` : ""}
       </section>`;
   const urgent = mine && all[mySeat()]?.report;   // bildirim kutusu planın üstüne çıkar
   const favPanel = `<section class="panel"><h3>Favorilerim ${srcTag("favori")}</h3>
-        ${favs.length ? `<div class="favrow">${favs.map(id => { const t = tableState(id, now); return `<button class="favitem" data-open="${id}"><span><b>${id}</b> <span class="small muted">${esc(placeOf(id))}</span></span>${tablePill(t)}</button>`; }).join("")}</div>` : `<p class="small muted">Masa detayında yıldıza dokunarak en fazla ${CONFIG.maxFavorites} masa ekleyebilirsin.</p>`}
+        ${favs.length ? `<div class="favrow">${favs.map(id => { const t = tableState(id, now); return `<button class="favitem" data-open="${id}"><span><b>${adOf(id)}</b> <span class="small muted">${esc(placeOf(id))}</span></span>${tablePill(t)}</button>`; }).join("")}</div>` : `<p class="small muted">Bir masanın ya da odanın sayfasında yıldıza dokunarak en fazla ${CONFIG.maxFavorites} favori ekleyebilirsin.</p>`}
       </section>`;
-  const note = `<p class="small muted" style="margin:10px 2px 0">Plan kütüphanenin ana salonunu gösterir ve Aralık 2026'da çekilen fotoğraflardan çizildi. Ölçeksizdir; masaların tam yeri yaklaşıktır.</p>`;
-  return header() + (wide.matches ? `
+  const note = `<p class="small muted" style="margin:10px 2px 0">${a.not ? esc(a.not) + " " : ""}Plan Aralık 2026'da çekilen fotoğraflardan çizildi. Ölçeksizdir, yerler yaklaşıktır.</p>`;
+  const overlay = wide.matches && a.cizim.panel;
+  return header() + tabs + (overlay ? `
   ${urgent ? `<div style="max-width:560px">${next}</div>` : ""}
-  ${plan(st, shown, hero + (mine ? "" : filters) + (urgent ? "" : next))}
-  ${legend()}${note}
+  ${plan(a, st, shown, hero + (mine ? "" : filters) + (urgent ? "" : next))}
+  ${legend(a)}${note}
   ${mine ? `<div style="margin-top:18px">${filters}</div>` : ""}
+  <div class="cards">${favPanel}${forecastStrip()}</div>` : wide.matches ? `
+  <div class="plan2"><div>${plan(a, st, shown)}${legend(a)}${note}</div><div class="aside">${hero}${mine ? next + filters : filters + next}${rules}</div></div>
   <div class="cards">${favPanel}${forecastStrip()}</div>` : `
   <section class="hero">${hero}</section>
   ${mine ? next : ""}
   <div style="margin-top:14px">${filters}</div>
-  ${plan(st, shown)}
-  ${legend()}${note}
-  <div class="cards">${mine ? "" : next}${favPanel}${forecastStrip()}</div>`);
+  ${plan(a, st, shown)}
+  ${legend(a)}${note}
+  <div class="cards">${rules}${mine ? "" : next}${favPanel}${forecastStrip()}</div>`);
 }
 
 function viewDesk(id, via) {
-  if (!DESKS.includes(id)) return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Geri">${ICON.back}</a></div><div class="panel empty">“${esc(id)}” adında bir masa yok.</div>`;
+  if (!DESKS.includes(id)) return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Geri">${ICON.back}</a></div><div class="panel empty">“${esc(id)}” kodlu bir yer yok.</div>`;
   const now = Date.now(); const t = tableState(id, now); const mine = t.mine; const other = myDesk(); const fav = settings.favs.includes(id);
-  const attrs = attrsOf(id);
+  const attrs = attrsOf(id); const a = alanOf(id), w = soz(id), lim = kisiSiniri(id), close = kapanisaDk(id); const n = kisiSec(id);
+  const step = a.butun && lim.cok > lim.az ? `<div class="kisi" role="group" aria-label="Kişi sayısı"><button data-kisi="-1" data-id="${id}" aria-label="Bir kişi azalt" ${n <= lim.az ? "disabled" : ""}>−</button><b aria-live="polite">${n} kişi</b><button data-kisi="1" data-id="${id}" aria-label="Bir kişi artır" ${n >= lim.cok ? "disabled" : ""}>+</button><span class="small muted">En az ${lim.az}, en çok ${lim.cok}</span></div>` : "";
   let body = "";
   if (mine) body = sessionPanel(id);
   else if (t.free) {
     const here = atDesk(id);
-    body = `<section class="panel"><h3>${t.n ? `Bu masada ${t.free} yer daha var` : "Bu masa boş"}</h3>
-      ${other ? `<div class="box warn">Zaten ${other} masasında ayırman ya da oturumun var. Önce onu bitir.</div><div class="stack"><a class="btn b-soft" href="#/masa/${other}">${other} masama git</a></div>` :
-      here ? `<p class="small">Masada olduğun doğrulandı. Oturum ${fmtMin(Math.min(CONFIG.sessionMinutes, CONFIG.dailyLimitMinutes - userOf().dakika))} sürer.</p>
+    body = `<section class="panel"><h3>${!close ? "Şu an kapalı" : t.n ? `Bu masada ${t.free} yer daha var` : `Bu ${w.ad} boş`}</h3>
+      ${other ? `<div class="box warn">Zaten ${yerde(other)} ayırman ya da oturumun var. Önce onu bitir.</div><div class="stack"><a class="btn b-soft" href="#/masa/${other}">Yerime git (${adOf(other)})</a></div>` :
+      !close ? `<p class="small">${buyuk(w.ad)} ${saatTxt(a)} açık. Bu saatler dışında ayırma ve oturum yapılamıyor.</p>` :
+      here ? `${step}<p class="small">Burada olduğun doğrulandı. Oturum ${fmtMin(Math.floor(Math.min(CONFIG.sessionMinutes, CONFIG.dailyLimitMinutes - userOf().dakika, close)))} sürer.</p>
         <button class="btn b-primary b-block" data-act="start" data-id="${id}" data-via="${esc(via || "kod")}">Çalışmaya başla</button>${settings.geo ? `<p class="small muted">Konum doğrulama açık. ${srcTag("konum")}</p>` : ""}` :
-      `<p class="small">Masaya doğru gidiyorsan ${CONFIG.holdMinutes} dakikalığına ayır; vardığında QR'ı okut. Zaten masadaysan kodu gir.</p>
+      `${step}<p class="small">${buyuk(w.e)} doğru gidiyorsan ${CONFIG.holdMinutes} dakikalığına ayır; vardığında QR'ı okut. Zaten oradaysan kodu gir.</p>
         <button class="btn b-ayr b-block" data-act="reserve" data-id="${id}" ${isBanned() ? "disabled" : ""}>Yoldayım, ${CONFIG.holdMinutes} dk ayır</button>
         <p class="small muted" style="margin:6px 0 0">${isBanned() ? "Ön ayırma uyarı puanların nedeniyle geçici olarak kapalı. " : ""}${srcTag("yoldayim")}</p>
-        <h3 style="margin-top:16px">Masadayım</h3>${codeEntry(id, "start")}`}
+        <h3 style="margin-top:16px">${a.birim === "masa" ? "Masadayım" : "Buradayım"}</h3>${codeEntry(id, "start")}`}
       ${attrs.includes("erisilebilir") ? `<div class="box info">Bu masa erişilebilir. Öncelik erişim ihtiyacı olan öğrencidedir. ${srcTag("erisilebilir")}</div>` : ""}
     </section>`;
   } else {
-    body = `<section class="panel"><h3>Bu masada yer yok</h3><p class="small muted">${other ? `Zaten ${other} masasında ayırman ya da oturumun var.` : "Biri ayrılınca ya da molası dolunca yer açılır."}</p>
-      <div class="stack"><a class="btn b-soft" href="#/">Yer olan masalara bak</a></div></section>`;
+    body = `<section class="panel"><h3>Bu ${a.birim === "masa" ? "masada yer yok" : w.ad + " dolu"}</h3><p class="small muted">${other ? `Zaten ${yerde(other)} ayırman ya da oturumun var.` : "Oturum bitince ya da mola aşılınca yer açılır."}</p>
+      <div class="stack"><a class="btn b-soft" href="#/">Boş yerlere bak</a></div></section>`;
   }
   const working = t.who.filter(w => w.s === "dolu" && w.d.owner !== ME), asked = working.find(w => w.d.report);
-  const people = t.n ? `<section class="panel"><h3>Masadakiler <span class="small muted">${t.n} / ${t.cap}</span></h3>
+  const people = t.n ? `<section class="panel"><h3>${a.birim === "masa" ? "Masadakiler" : "Şu an"} <span class="small muted">${a.butun ? `${t.kisi} / ${lim.cok} kişi` : `${t.n} / ${t.cap}`}</span></h3>
       ${t.who.map(w => `<div class="who">${key(w.s)}<span>${w.d.owner === ME ? "Sen, " : ""}${SEAT_TXT[w.s]}${inGrace(w.d, now) ? " (tolerans)" : ""}</span><b data-tick="${w.key}">${w.s === "dolu" ? fmtClock(w.d.sessionEnd - now) : w.s === "ayrildi" ? fmtMS(w.d.holdEnd - now) : fmtMS(w.d.breakEnd + (inGrace(w.d, now) ? w.d.graceMs : 0) - now)}</b></div>`).join("")}
-      ${mine || !working.length ? "" : asked ? `<div class="box warn">Bu masa bildirildi. <span data-rep="${asked.key}">${fmtMS(asked.d.report.deadline - now)}</span> içinde yanıt vermeyenin yeri boşalacak.</div>` :
-        `<h3 style="margin-top:14px">Boş görünen yer mi var? ${srcTag("bildir")}</h3><p class="small muted">Eşya duruyor ama başında kimse yoksa bildir. Masada çalışanlara sorulur; ${CONFIG.reportMinutes} dakika içinde yanıt vermeyenin yeri boşalır.</p>
-        ${t.free && !atDesk(id) && !other ? `<p class="small muted">Önce yukarıdan masanın kodunu doğrula.</p>` : codeEntry(id, "report")}${atDesk(id) ? `<button class="btn b-ink b-block" data-act="report" data-id="${id}">Boş görünen yer var</button>` : ""}`}</section>` : "";
+      ${mine || !working.length ? "" : asked ? `<div class="box warn">Bu ${w.ad} bildirildi. <span data-rep="${asked.key}">${fmtMS(asked.d.report.deadline - now)}</span> içinde yanıt vermeyenin yeri boşalacak.</div>` :
+        `<h3 style="margin-top:14px">${a.birim === "masa" ? "Boş görünen yer mi var?" : "İçeride kimse yok mu?".replace("İçeride", a.butun ? "İçeride" : "Başında")} ${srcTag("bildir")}</h3><p class="small muted">Dolu görünüyor ama kimse yoksa bildir. Oturumu açan${a.butun ? "a" : "lara"} sorulur; ${CONFIG.reportMinutes} dakika içinde yanıt vermeyenin yeri boşalır.</p>
+        ${t.free && !atDesk(id) && !other ? `<p class="small muted">Önce yukarıdan kodu doğrula.</p>` : codeEntry(id, "report")}${atDesk(id) ? `<button class="btn b-ink b-block" data-act="report" data-id="${id}">Boş görünen yer var</button>` : ""}`}</section>` : "";
   return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Salona dön">${ICON.back}</a></div>
-    <div class="deskhead"><div><h1>${id}</h1><div class="muted">${esc(placeOf(id))} grubu · ${YERLESIM.kapasite.normal} kişilik, yoğunlukta ${YERLESIM.kapasite.yogun}</div></div>
+    <div class="deskhead"><div><h1>${adOf(id)}</h1><div class="muted">${esc(placeOf(id))}${a.bolgeler ? " grubu" : ""} · ${a.butun ? (lim.az > 1 ? `${lim.az} ile ${lim.cok} kişi arası` : `en çok ${lim.cok} kişi`) : a.kapasite.yogun > a.kapasite.normal ? `${a.kapasite.normal} kişilik, yoğunlukta ${a.kapasite.yogun}` : `${a.kapasite.normal} kişilik`}</div></div>
       <div style="display:flex;gap:8px;align-items:center">${tablePill(t)}<button class="iconbtn" data-fav="${id}" aria-pressed="${fav}" aria-label="${fav ? "Favorilerden çıkar" : "Favorilere ekle"}">${ICON.star(fav)}</button></div></div>
     ${attrs.length ? `<div class="attrs">${attrs.map(a => `<span class="attr">${ATTR[a].i}${ATTR[a].t}</span>`).join("")}</div>` : ""}
-    <div class="detail-grid"><div>${body}${people}</div><div>${ui.admin ? qrPanel(id) : ""}</div></div>`;
+    <div class="detail-grid"><div>${body}${people}</div><div>${a.kurallar ? `<section class="panel"><h3>Kurallar</h3><ul class="kural">${a.kurallar.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>` : ""}${ui.admin ? qrPanel(id) : ""}</div></div>`;
 }
 
 function viewSelect() {
   const canScan = "BarcodeDetector" in window && navigator.mediaDevices?.getUserMedia;
   return `<div class="subhead"><a class="iconbtn" href="#/" aria-label="Kapat">${ICON.back}</a></div>
-    <h1 style="font-size:40px;font-weight:800;margin:8px 0">Masadaki QR'ı okut</h1>
-    <p class="lead">Telefonunun kamerasıyla masadaki etiketi okut. QR bağlantısı masayı açar ve masada olduğunu doğrular.</p>
+    <h1 style="font-size:40px;font-weight:800;margin:8px 0">QR'ı okut</h1>
+    <p class="lead">Telefonunun kamerasıyla masadaki ya da kapıdaki etiketi okut. QR bağlantısı yeri açar ve orada olduğunu doğrular.</p>
     ${canScan ? `<button class="btn b-primary b-block" id="scan-btn">${ICON.scan}<span>Kamerayla tara</span></button><video id="scan-video" playsinline muted hidden style="width:100%;border-radius:14px;margin-top:10px;background:#000"></video>` : ""}
     <section class="panel" style="margin-top:14px"><h3>Kamera kullanamıyor musun?</h3><p class="small muted">Etiketin altındaki 4 haneli kodu gir.</p>
       <form class="code-entry" id="code-form" autocomplete="off"><input id="code-in" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" aria-label="4 haneli masa kodu"><button class="btn b-ink" type="submit">Doğrula</button></form>
       <div class="err" id="code-err" role="alert"></div>
-      ${(settings.fast || ui.admin) ? `<p class="small muted">Deneme kodları: ${DESKS.slice(0, 4).map(d => `${d} ${deskCode(d)}`).join(", ")}…</p>` : ""}</section>`;
+      ${(settings.fast || ui.admin) ? `<p class="small muted">Deneme kodları: ${ALANLAR.map(a => desksIn(a)[0]).map(d => `${adOf(d)} ${deskCode(d)}`).join(", ")}</p>` : ""}</section>`;
 }
 
 function viewMine() {
   const u = userOf(); const mine = myDesk(); const rs = recentStrikes(u);
   return header() + `<h1 style="font-size:40px;font-weight:800;margin:16px 0 4px">Masam</h1><p class="lead">Bugünkü hakların ve oturumun.</p>
   <div class="layout"><div>
-    ${mine ? sessionPanel(mine) : `<section class="panel"><h3>Aktif oturumun yok</h3><p class="small muted">Salon planından bir masa seç ya da masadaki QR'ı okut.</p><a class="btn b-primary" href="#/">Salona git</a></section>`}
+    ${mine ? sessionPanel(mine) : `<section class="panel"><h3>Aktif oturumun yok</h3><p class="small muted">Plandan bir yer seç ya da etiketteki QR'ı okut.</p><a class="btn b-primary" href="#/">Plana git</a></section>`}
     <section class="panel"><h3>Bugünkü mola hakların ${srcTag("mola-haklari")}</h3>
       <div class="quota">
         <div class="q"><b>${CONFIG.shortBreak.perDay - u.kisa}</b><span>kısa mola kaldı (${CONFIG.shortBreak.minutes} dk)</span><div class="pips">${Array.from({ length: CONFIG.shortBreak.perDay }, (_, i) => `<i class="${i < u.kisa ? "used" : ""}"></i>`).join("")}</div></div>
@@ -1042,7 +1097,7 @@ function viewMine() {
       <div class="strikes" aria-label="${rs.length} uyarı puanı">${Array.from({ length: CONFIG.strikeLimit }, (_, i) => `<i class="${i < rs.length ? "on" : ""}"></i>`).join("")}</div>
       <p class="small">${rs.length ? `Son ${CONFIG.strikeWindowDays} günde ${rs.length} uyarı puanın var.` : "Hiç uyarı puanın yok."} ${CONFIG.strikeLimit} puanda ${CONFIG.banDays} gün ön ayırma yapamazsın.</p>
       ${isBanned(u) ? `<div class="box bad">Ön ayırma ${fmtDate(u.banUntil)} tarihine kadar kapalı.</div>` : ""}
-      ${rs.length ? `<ul class="small muted" style="padding-left:18px;margin:8px 0 0">${rs.slice().reverse().map(s => `<li>${fmtDate(s.ts)} · ${esc(s.masa)} · ${STRIKE_TXT[s.tur]}</li>`).join("")}</ul>` : ""}
+      ${rs.length ? `<ul class="small muted" style="padding-left:18px;margin:8px 0 0">${rs.slice().reverse().map(s => `<li>${fmtDate(s.ts)} · ${esc(adOf(s.masa))} · ${STRIKE_TXT[s.tur]}</li>`).join("")}</ul>` : ""}
       <p class="small muted" style="margin-top:10px">Puanlar yalnızca anonim kimliğine (<code>${ME}</code>) bağlıdır.</p></section>
   </aside></div>`;
 }
@@ -1066,21 +1121,20 @@ function viewSources(focus) {
   <ul class="small" style="max-width:70ch">
     <li><b>Turnike, yüz tanıma, mola çıkış cihazı</b> (NWPU, ECNU, BEUN): donanımsız tasarım ilkesine ve KVKK açısından anonimlik ilkesine aykırı.</li>
     <li><b>Wi-Fi, termal ya da kamera sensörleri</b> (Waitz, Butlr, VACAN): bütçe 2.545 ₺; doluluğu QR beyanı ve tahminle göstermek yeterli.</li>
-    <li><b>Günler önceden rezervasyon</b> (ULB, Utrecht, Wuhan): 35 masalık kütüphanede boş masa kapatmayı artırır; yalnızca 15 dakikalık “yoldayım” ayırması alındı.</li>
+    <li><b>Günler önceden rezervasyon</b> (ULB, Utrecht, Wuhan): bu büyüklükte bir kütüphanede boş masa kapatmayı artırır; yalnızca 15 dakikalık “yoldayım” ayırması alındı.</li>
     <li><b>e-Devlet ya da öğrenci kartıyla giriş</b> (Samsun KOHA, BEUN): etik kurul protokolü kişisel veri toplanmamasını şart koşuyor.</li>
   </ul>`;
 }
 
 function viewSign() {
-  const st = tableStates(Date.now());
   const col = { bos: "var(--bos)", yer: "#0f6b31", dolu: "var(--dolu)" };
   const link = new URL("./", location.href).href;
   let qr = ""; if (typeof qrcode === "function") { const q = qrcode(0, "M"); q.addData(link); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); }
   return `<div class="sign"><div><h1>Boş yerler</h1><p style="font-size:20px;opacity:.8;margin-top:8px">${esc(CONFIG.libraryName)} · ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}</p></div>
-    <div class="sign-zones">${YERLESIM.bolgeler.map(z => { const ds = st.filter(t => t.z.id === z.id); const free = ds.reduce((a, t) => a + t.free, 0);
-      return `<div class="sign-zone"><div style="font-size:26px;font-weight:700">${esc(z.name)}</div><div class="big ${free ? "" : "full"}">${free}</div><div style="font-size:20px;opacity:.8">boş yer · ${ds.filter(t => t.free).length} / ${ds.length} masada yer var</div>
-      <div class="sign-row">${ds.map(t => `<i style="background:${col[t.s]}">${t.id.slice(2)}</i>`).join("")}</div></div>`; }).join("")}</div>
-    <div class="sign-foot"><span>Masanı seç, masadaki QR'ı okut. Mola hakların: ${CONFIG.shortBreak.perDay} kısa, ${CONFIG.longBreak.perDay} uzun.</span><div class="qr">${qr}</div></div></div>`;
+    <div class="sign-zones">${ALANLAR.map(a => { const ds = tableStates(Date.now(), a); const kapali = !kapanisaDk(ds[0].id); const free = kapali ? 0 : ds.reduce((n, t) => n + t.free, 0);
+      return `<div class="sign-zone"><div style="font-size:26px;font-weight:700">${esc(a.ad)}</div><div class="big ${free ? "" : "full"}">${kapali ? "–" : free}</div><div style="font-size:20px;opacity:.8">${kapali ? "şu an kapalı" : `boş ${a.butun ? SOZ[a.birim].ad : "yer"}${a.kapasite?.normal > 1 ? ` · ${ds.filter(t => t.free).length} / ${ds.length} masada yer var` : ` · toplam ${ds.length}`}`}</div>
+      <div class="sign-row">${ds.map(t => `<i style="background:${col[t.s]}">${adOf(t.id).replace(/^M-|^Salon /, "")}</i>`).join("")}</div></div>`; }).join("")}</div>
+    <div class="sign-foot"><span>Yerini seç, etiketteki QR'ı okut. Mola hakların: ${CONFIG.shortBreak.perDay} kısa, ${CONFIG.longBreak.perDay} uzun.</span><div class="qr">${qr}</div></div></div>`;
 }
 
 /* Araştırma paneli */
@@ -1108,26 +1162,26 @@ function viewResearch() {
       <div class="kpi"><b>${s.reports}</b><span>Bildirim · ${s.repFreed} masa boşaldı</span></div>
       <div class="kpi"><b>${s.strikes}</b><span>Uyarı puanı · ${s.ext} uzatma</span></div>
     </div>
-    <section class="panel" style="margin-top:14px"><h3>Masa kullanım dağılımı</h3><p class="small muted">Başlatılan oturum sayısı. Özellikli masaların daha çok seçilip seçilmediğine bak.</p>
-      ${DESKS.map(d => `<div class="hbar"><span>${d}</span><span class="t"><i style="width:${s.perDesk[d] / max * 100}%"></i></span><span>${s.perDesk[d]}</span></div>`).join("")}</section>
+    <section class="panel" style="margin-top:14px"><h3>Kullanım dağılımı</h3><p class="small muted">Başlatılan oturum sayısı. Özellikli masaların daha çok seçilip seçilmediğine bak.</p>
+      ${ALANLAR.map(a => `<h4 style="margin:14px 0 6px">${esc(a.ad)}</h4>` + desksIn(a).map(d => `<div class="hbar"><span>${adOf(d)}</span><span class="t"><i style="width:${s.perDesk[d] / max * 100}%"></i></span><span>${s.perDesk[d]}</span></div>`).join("")).join("")}</section>
     <div class="two" style="margin-top:14px"><button class="btn b-soft" data-act="csv">CSV indir</button><button class="btn b-soft" data-act="json">JSON indir</button></div>
     <div class="stack"><a class="btn b-ink" href="#/tabela">Giriş tabelasını aç</a></div>
     <h2>Olay kayıtları</h2>
     ${recent.length ? `<div class="tablewrap"><table class="log"><thead><tr><th>Zaman</th><th>Kimlik</th><th>Olay</th><th>Masa</th><th>Ayrıntı</th></tr></thead><tbody>
-      ${recent.map(e => `<tr class="${e.hizli_mod ? "fast" : ""}"><td>${fmtDate(e.ts)}</td><td>${esc(e.anon)}</td><td>${esc(EVENT_LABELS[e.olay] || e.olay)}</td><td>${esc(e.masa)}</td><td>${e.oturum_suresi_dk != null ? fmtMin(e.oturum_suresi_dk) : e.mola_suresi_dk != null ? "Mola " + fmtMin(e.mola_suresi_dk) : e.tur ? esc(STRIKE_TXT[e.tur]) : e.mola_turu ? esc(e.mola_turu) : ""}</td></tr>`).join("")}
+      ${recent.map(e => `<tr class="${e.hizli_mod ? "fast" : ""}"><td>${fmtDate(e.ts)}</td><td>${esc(e.anon)}</td><td>${esc(EVENT_LABELS[e.olay] || e.olay)}</td><td>${esc(adOf(e.masa))}</td><td>${e.oturum_suresi_dk != null ? fmtMin(e.oturum_suresi_dk) : e.mola_suresi_dk != null ? "Mola " + fmtMin(e.mola_suresi_dk) : e.tur ? esc(STRIKE_TXT[e.tur]) : e.mola_turu ? esc(e.mola_turu) : ""}</td></tr>`).join("")}
     </tbody></table></div>` : `<div class="panel empty">Henüz kayıt yok.</div>`}
     <p class="note">Turuncu satırlar hızlı test modunda üretildi; analizden çıkarılmalı.</p>`;
 }
-const EXPORT_FIELDS = ["id", "zaman", "anon", "olay", "masa", "bolge", "grup", "giris_yolu", "ayirmadan", "masadaki_kisi", "masa_siniri", "sorulan_kisi", "masa_bulma_suresi_sn", "oturum_hakki_dk", "oturum_suresi_dk", "mola_turu", "mola_suresi_dk", "yemek_saati", "mola_sayisi", "uzatildi", "uzatma_dk", "tur", "kayit_eden", "hizli_mod", "surum"];
+const EXPORT_FIELDS = ["id", "zaman", "anon", "olay", "masa", "alan", "bolge", "grup", "giris_yolu", "ayirmadan", "masadaki_kisi", "masa_siniri", "sorulan_kisi", "masa_bulma_suresi_sn", "oturum_hakki_dk", "oturum_suresi_dk", "mola_turu", "mola_suresi_dk", "yemek_saati", "mola_sayisi", "uzatildi", "uzatma_dk", "tur", "kayit_eden", "hizli_mod", "surum"];
 function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 function exportCSV() { const q = v => { v = v == null ? "" : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; download(`dijital-duzen-2-olaylar-${today()}.csv`, "\ufeff" + [EXPORT_FIELDS.join(","), ...store.getEvents().map(r => EXPORT_FIELDS.map(f => q(r[f])).join(","))].join("\n"), "text/csv;charset=utf-8"); }
-function exportJSON() { download(`dijital-duzen-2-olaylar-${today()}.json`, JSON.stringify({ veri_seti: "Dijital Düzen 2.0 anonim kullanım olayları", surum: VERSION, olusturulma: new Date().toISOString(), lisans: "CC BY 4.0", olay_turleri: EVENT_LABELS, kurallar: { masa_kapasitesi: YERLESIM.kapasite, oturum_dk: CONFIG.sessionMinutes, ayirma_dk: CONFIG.holdMinutes, kisa_mola: CONFIG.shortBreak, uzun_mola: CONFIG.longBreak, tolerans_dk: CONFIG.graceMinutes, gunluk_limit_dk: CONFIG.dailyLimitMinutes, bildirim_dk: CONFIG.reportMinutes }, olaylar: store.getEvents() }, null, 2), "application/json"); }
+function exportJSON() { download(`dijital-duzen-2-olaylar-${today()}.json`, JSON.stringify({ veri_seti: "Dijital Düzen 2.0 anonim kullanım olayları", surum: VERSION, olusturulma: new Date().toISOString(), lisans: "CC BY 4.0", olay_turleri: EVENT_LABELS, kurallar: { alanlar: ALANLAR.map(a => ({ ad: a.ad, birim: a.birim, sayi: desksIn(a).length, kapasite: a.kapasite, en_az_kisi: a.enAzKisi, en_cok_kisi: a.butun ? Math.max(...desksIn(a).map(id => kisiSiniri(id).cok)) : undefined, saat: a.saat })), oturum_dk: CONFIG.sessionMinutes, ayirma_dk: CONFIG.holdMinutes, kisa_mola: CONFIG.shortBreak, uzun_mola: CONFIG.longBreak, tolerans_dk: CONFIG.graceMinutes, gunluk_limit_dk: CONFIG.dailyLimitMinutes, bildirim_dk: CONFIG.reportMinutes }, olaylar: store.getEvents() }, null, 2), "application/json"); }
 
 const deskLink = id => new URL("./", location.href).href + "?desk=" + id;
 function qrPanel(id) {
   if (typeof qrcode !== "function") return "";
   const q = qrcode(0, "M"); q.addData(deskLink(id)); q.make();
-  return `<details class="panel"><summary>Masanın QR etiketi (araştırmacı)</summary><div class="qrimg">${q.createSvgTag({ cellSize: 6, margin: 16, scalable: true })}</div><p class="small muted" style="text-align:center">${id} · kod <b>${deskCode(id)}</b><br><span style="word-break:break-all">${esc(deskLink(id))}</span></p></details>`;
+  return `<details class="panel"><summary>QR etiketi (araştırmacı)</summary><div class="qrimg">${q.createSvgTag({ cellSize: 6, margin: 16, scalable: true })}</div><p class="small muted" style="text-align:center">${adOf(id)} · kod <b>${deskCode(id)}</b><br><span style="word-break:break-all">${esc(deskLink(id))}</span></p></details>`;
 }
 
 /* Ayarlar */
@@ -1165,19 +1219,22 @@ let toastT; function toast(m, ms = 2800) { const t = $("#toast"); t.textContent 
 
 /* ---------------------------------------------------------------------
  * 10) YÖNLENDİRME VE OLAYLAR
- *   #/  #/masa/M-01  #/sec  #/benim  #/kaynaklar[/özellik]  #/tabela  #/arastirma
+ *   #/  #/alan/oda  #/masa/M-01  #/sec  #/benim  #/kaynaklar[/özellik]  #/tabela  #/arastirma
  *   ?desk=M-01 (QR etiketi)  ?admin=1  ?tabela=1
  * ------------------------------------------------------------------- */
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
   if (h.startsWith("masa/")) { const [id, q] = h.slice(5).split("?"); return { name: "masa", id: decodeURIComponent(id).toUpperCase(), via: new URLSearchParams(q || "").get("via") }; }
+  if (h.startsWith("alan/")) return { name: "salon", alan: h.slice(5) };
   if (h.startsWith("kaynaklar")) return { name: "kaynaklar", focus: h.split("/")[1] };
   return { name: ["sec", "benim", "tabela", "arastirma"].includes(h) ? h : "salon" };
 }
+const setAlan = id => { if (ui.alan === id) return; ui.alan = id; ui.rec = null; ui.q = ""; ui.filter = "tumu"; ui.zone = "tumu"; };
 let lastKey = "";
 function render() {
   if (!store) return;
   const r = route(); const a = document.activeElement;
+  const al = r.alan || (r.name === "masa" && TABLES[r.id]?.alan.id); if (al && ALANLAR.some(x => x.id === al)) setAlan(al);
   const keep = a && a.id === "q" ? { id: "q", c: a.selectionStart } : a && a.closest && a.closest("[data-code-for]") ? { code: a.closest("[data-code-for]").dataset.codeFor, v: a.value } : null;
   document.body.classList.toggle("signage", r.name === "tabela");
   $("#scanfab").hidden = ["sec", "tabela"].includes(r.name) || !!myDesk();
@@ -1197,11 +1254,11 @@ function bind() {
   const f = $("#code-form");
   if (f) f.onsubmit = e => { e.preventDefault(); const v = $("#code-in").value.trim(); const id = deskByCode(v);
     if (!/^\d{4}$/.test(v)) return $("#code-err").textContent = "4 haneli kodu gir.";
-    if (!id) return $("#code-err").textContent = "Bu kodla eşleşen masa yok. Etiketteki kodu kontrol et.";
+    if (!id) return $("#code-err").textContent = "Bu kodla eşleşen yer yok. Etiketteki kodu kontrol et.";
     markAtDesk(id); location.hash = "#/masa/" + id + "?via=kod"; };
   document.querySelectorAll("[data-code-for]").forEach(form => form.onsubmit = e => {
     e.preventDefault(); const id = form.dataset.codeFor; const v = form.querySelector("input").value.trim();
-    if (v !== deskCode(id)) { $(`[data-err="${id}"]`).textContent = "Kod bu masaya ait değil. Masadaki etiketi kontrol et."; return; }
+    if (v !== deskCode(id)) { $(`[data-err="${id}"]`).textContent = "Kod buraya ait değil. Etiketi kontrol et."; return; }
     markAtDesk(id);
     const p = form.dataset.purpose;
     if (p === "checkin" || p === "start") startSession(id, "kod").then(render);
@@ -1217,7 +1274,7 @@ async function startScan() {
     scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); v.hidden = false; v.srcObject = scanStream; await v.play();
     const det = new BarcodeDetector({ formats: ["qr_code"] });
     const loop = async () => { if (!scanStream || route().name !== "sec") return stopScan();
-      try { for (const c of await det.detect(v)) { const m = /(?:desk=|masa\/)(M-\d{2})/i.exec(c.rawValue); if (m && DESKS.includes(m[1].toUpperCase())) { const id = m[1].toUpperCase(); stopScan(); markAtDesk(id); location.hash = "#/masa/" + id + "?via=kamera"; return; } } } catch {}
+      try { for (const c of await det.detect(v)) { const m = /(?:desk=|masa\/)([\w-]+)/i.exec(c.rawValue); if (m && DESKS.includes(m[1].toUpperCase())) { const id = m[1].toUpperCase(); stopScan(); markAtDesk(id); location.hash = "#/masa/" + id + "?via=kamera"; return; } } } catch {}
       requestAnimationFrame(loop); };
     loop();
   } catch { toast("Kameraya erişilemedi. 4 haneli kodu kullanabilirsin."); }
@@ -1227,11 +1284,13 @@ function stopScan() { if (scanStream) { scanStream.getTracks().forEach(t => t.st
 document.addEventListener("click", async e => {
   const o = e.target.closest("[data-open]"); if (o && !e.target.closest(".src")) { location.hash = "#/masa/" + o.dataset.open; return; }
   const fl = e.target.closest("[data-filter]"); if (fl) { ui.filter = fl.dataset.filter; return render(); }
+  const al = e.target.closest("[data-alan]"); if (al) { setAlan(al.dataset.alan); if (location.hash !== "#/") location.hash = "#/"; return render(); }
+  const ks = e.target.closest("[data-kisi]"); if (ks) { const id = ks.dataset.id; ui.kisi[id] = kisiSec(id) + +ks.dataset.kisi; return render(); }
   const z = e.target.closest("[data-zone]"); if (z) { ui.zone = z.dataset.zone; ui.rec = null; return render(); }
   const p = e.target.closest("[data-pref]"); if (p) { const k = p.dataset.pref; settings.prefs = settings.prefs.includes(k) ? settings.prefs.filter(x => x !== k) : settings.prefs.concat(k); saveSettings(); ui.rec = null; return render(); }
   const fv = e.target.closest("[data-fav]"); if (fv) { const id = fv.dataset.fav;
     if (settings.favs.includes(id)) settings.favs = settings.favs.filter(x => x !== id);
-    else if (settings.favs.length >= CONFIG.maxFavorites) return toast(`En fazla ${CONFIG.maxFavorites} favori masa ekleyebilirsin.`);
+    else if (settings.favs.length >= CONFIG.maxFavorites) return toast(`En fazla ${CONFIG.maxFavorites} favori ekleyebilirsin.`);
     else settings.favs.push(id);
     saveSettings(); return render(); }
   const tab = e.target.closest(".tab"); if (tab) { if (tab.dataset.route === "ayarlar") return openSettings(); location.hash = { salon: "#/", benim: "#/benim", kaynaklar: "#/kaynaklar", arastirma: "#/arastirma" }[tab.dataset.route]; return; }
@@ -1248,7 +1307,7 @@ document.addEventListener("click", async e => {
     else if (act === "end") await endSession(id);
     else if (act === "report") await reportDesk(id);
     else if (act === "presence") await confirmPresence(id);
-    else if (act === "recommend") { ui.rec = recommend(); if (ui.rec) await logEvent("oneri_kullanildi", ui.rec, { tercihler: settings.prefs.join("|") }), toast(`Önerim: ${ui.rec} (${placeOf(ui.rec)})`), scrollPlan = !wide.matches; else toast("Şu an boş masa yok. Tahmin şeridinden daha sakin bir saat seç."); }
+    else if (act === "recommend") { ui.rec = recommend(); if (ui.rec) await logEvent("oneri_kullanildi", ui.rec, { tercihler: settings.prefs.join("|") }), toast(`Önerim: ${adOf(ui.rec)} (${placeOf(ui.rec)})`), scrollPlan = !wide.matches; else toast("Şu an boş yer yok. Tahmin şeridinden daha sakin bir saat seç."); }
     else if (act === "csv") exportCSV();
     else if (act === "json") exportJSON();
   } catch (err) { console.error(err); toast("Bir hata oluştu: " + err.message); }
