@@ -42,7 +42,8 @@
   <p>Her etiket, uygulamanın yayın adresine <code>?desk=M-01</code> eklenmiş bağlantıyı taşır. Kamera kullanamayan öğrenciler için altta 4 haneli masa kodu yer alır. PVC etikete ya da A4 yapışkanlı kâğıda basabilirsin.</p>
   <div class="row">
     <label>Uygulama adresi<input id="base"></label>
-    <label>Masa sayısı<input id="count" type="number" min="1" max="99" value="12" style="width:90px"></label>
+    <label>Alan<select id="area"></select></label>
+    <label>Etiket sayısı<input id="count" type="number" min="1" style="width:90px"></label>
     <button id="go">Etiketleri oluştur</button>
     <button id="print" onclick="window.print()">Yazdır</button>
   </div>
@@ -50,38 +51,45 @@
 <div class="sheet" id="sheet"></div>
 
 <script src="vendor/qrcode.js"></script>
+<script src="yerlesim.js"></script>
 <script>
   // index.html içindeki CONFIG ile aynı olmalıdır.
   const CODE_SALT = "dijital-duzen-2026";
-  const ZONES = [{ name: "Sessiz Salon", from: 1, to: 6 }, { name: "Grup Çalışma Alanı", from: 7, to: 12 }];
-  const pad = n => String(n).padStart(2, "0");
+  // Masalar ve grupları yerlesim.js dosyasından gelir.
+  const AREAS = window.DD_YERLESIM.alanlar;
+  const TABLES = AREAS.flatMap(a => a.gruplar.flatMap(g => g.masalar.map(m => ({ id: m.id, ad: m.ad || m.id, area: a.id, birim: a.birim, zone: a.bolgeler ? a.bolgeler.find(b => b.id === g.bolge).name + " · " + g.kod : a.ad }))));
   function deskCode(id) {
     let h = 0x811c9dc5; const s = CODE_SALT + ":" + id;
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return String(1000 + (h % 9000));
   }
-  const zoneOf = n => (ZONES.find(z => n >= z.from && n <= z.to) || { name: "Çalışma masası" }).name;
   const book = '<svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5.3 8.3 4.5 5 4.5v13c3.3 0 5.5.8 7 2 1.5-1.2 3.7-2 7-2v-13c-3.3 0-5.5.8-7 2z"/><path d="M12 6.5v13"/></svg>';
 
   const params = new URLSearchParams(location.search);
   const base = document.getElementById("base");
+  const count = document.getElementById("count");
+  const area = document.getElementById("area");
+  area.innerHTML = `<option value="">Hepsi (${TABLES.length})</option>` + AREAS.map(a => `<option value="${a.id}">${a.ad} (${TABLES.filter(t => t.area === a.id).length})</option>`).join("");
+  const chosen = () => TABLES.filter(t => !area.value || t.area === area.value);
+  const resetCount = () => { count.max = count.value = chosen().length; };
+  area.onchange = () => { resetCount(); build(); };
+  resetCount();
   base.value = params.get("base") || new URL("./", location.href).href;
 
   function build() {
-    const n = Math.max(1, Math.min(99, parseInt(document.getElementById("count").value, 10) || 12));
+    const n = Math.max(1, Math.min(chosen().length, parseInt(count.value, 10) || chosen().length));
     let url = base.value.trim(); if (!/\/$|\.html$/.test(url)) url += "/";
     const out = [];
-    for (let i = 1; i <= n; i++) {
-      const id = "M-" + pad(i);
+    for (const { id, ad, zone, birim } of chosen().slice(0, n)) {
       const link = url + "?desk=" + id;
       const qr = qrcode(0, "M"); qr.addData(link); qr.make();
       out.push(`<div class="label">
         <div class="top">${book} Dijital Düzen</div>
-        <div class="id">${id}</div>
-        <div class="zone">${zoneOf(i)}</div>
+        <div class="id">${ad}</div>
+        <div class="zone">${zone}</div>
         <div class="qr">${qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>
-        <div class="code">Masa kodu: <b>${deskCode(id)}</b></div>
-        <div class="how">Telefon kameranla okut, oturumunu başlat. Molada 15 dk içinde dönmezsen masa boşalır.</div>
+        <div class="code">Kod: <b>${deskCode(id)}</b></div>
+        <div class="how">Telefon kameranla okut, oturumunu başlat. Molada 15 dk içinde dönmezsen ${{ masa: "masadaki yerin", oda: "oda", salon: "salon", bilgisayar: "bilgisayar" }[birim]} boşalır.</div>
       </div>`);
     }
     document.getElementById("sheet").innerHTML = out.join("");
