@@ -77,6 +77,7 @@ Her belgenin hem GitHub'da okunabilen hâli hem de PDF'i vardır.
 - [12. Etik kurul başvuru belgeleri](#12-etik-kurul-başvuru-belgeleri)
 - [13. Dijital Düzen 2.0 prototipi](#13-dijital-düzen-20-prototipi)
 - [14. Hafta 3 test formları (T1–T3 ve SUS)](#14-hafta-3-test-formları-t1t3-ve-sus)
+- [15. EBF Kütüphanesi krokisi](#15-ebf-kütüphanesi-krokisi)
 
 ### 1. Prototip planı (Ödev1001)
 
@@ -168,6 +169,14 @@ Ana adreste artık 2.0 açılıyor; eski 1.2 sürümü `v1/` altında.
 
 📥 [Tüm formlar (tek PDF)](docs/pdf/test-formlari/Tum_Test_Formlari_Yazdirma.pdf) · 📥 [T1](docs/pdf/test-formlari/T1_Gorev_Tabanli_Kullanilabilirlik_Formu.pdf) · 📥 [T2](docs/pdf/test-formlari/T2_Mola_ve_Otomatik_Bosaltma_Formu.pdf) · 📥 [T3](docs/pdf/test-formlari/T3_QR_ve_Kod_Erisim_Formu.pdf) · 📥 [SUS anketi](docs/pdf/test-formlari/SUS_Kullanilabilirlik_Anketi.pdf) · 📁 [Klasör (Word dosyaları dahil)](docs/pdf/test-formlari)
 
+### 15. EBF Kütüphanesi krokisi
+
+Uygulamadaki planın dayandığı kroki. İlk sayfada kütüphanenin içi (37 masa, 6 bireysel oda) ve dışındaki 4 çalışma salonu, ikinci sayfada bilgisayar sınıfı (öğrencilere 27 bilgisayar) var. Aralık 2026'da çekilen fotoğraflardan çizildi, ölçeksizdir; kesin olmayan yerler krokinin üzerinde yazılıdır.
+
+📥 [PDF (2 sayfa)](docs/kroki/EBF_Kutuphanesi_Krokisi.pdf) · 🖼️ [Kütüphane](docs/kroki/EBF_Kutuphanesi_Krokisi.png) · 🖼️ [Bilgisayar sınıfı](docs/kroki/EBF_Bilgisayar_Sinifi_Krokisi.png) · 📁 [Klasör (SVG dahil)](docs/kroki)
+
+![EBF Kütüphanesi krokisi](docs/kroki/EBF_Kutuphanesi_Krokisi.png)
+
 ## Dosya yapısı
 
 ```
@@ -180,7 +189,7 @@ manifest.webmanifest    PWA tanımı
 sw.js                   Çevrimdışı önbellek (service worker)
 icon.svg                Uygulama simgesi
 vendor/qrcode.js        QR kod üretici (Kazuhiko Arase, MIT lisansı)
-docs/                   Raporlar, PDF'ler, görseller (wireframe, sistem diyagramı, Gantt) ve ekran görüntüleri
+docs/                   Raporlar, PDF'ler, krokiler, görseller (wireframe, sistem diyagramı, Gantt) ve ekran görüntüleri
 ```
 
 ## Lisans ve teşekkür
