@@ -7,11 +7,13 @@
 > Bağlam: TÜBİTAK 2209-A (2026 çağrısı) · BOZ405u10a01 ÖDEV01001 – Prototip Planı Hazırlama
 
 **Canlı uygulama:** https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/
-**Masa QR etiketleri:** https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/qr.html
+**QR etiketleri:** https://ahmetberakiziloglu.github.io/akilli-kutuphane-projesi/qr.html
 
 | Ana ekran | Aktif oturum | Mola | Araştırmacı paneli |
 | :---: | :---: | :---: | :---: |
-| ![Ana ekran](docs/ekran-goruntuleri/01-ana-ekran.png) | ![Aktif oturum](docs/ekran-goruntuleri/05-aktif-oturum.png) | ![Mola](docs/ekran-goruntuleri/06-mola.png) | ![Araştırma](docs/ekran-goruntuleri/07-arastirma-paneli.png) |
+| ![Ana ekran](docs/ekran-goruntuleri/v2/10-telefon-ana-ekran.png) | ![Aktif oturum](docs/ekran-goruntuleri/v2/11-telefon-oturum.png) | ![Mola](docs/ekran-goruntuleri/v2/12-telefon-mola.png) | ![Araştırma](docs/ekran-goruntuleri/v2/13-telefon-arastirma.png) |
+
+*Ekranlar 2.3.2 sürümünden; doluluklar ve araştırma kayıtları örnek.*
 
 ## Problem
 
@@ -22,26 +24,28 @@ Sınav dönemlerinde kütüphanede "yer yok" sorunu çoğu zaman kapasite eksikl
 | Durum | Renk | Kural |
 | --- | --- | --- |
 | **BOŞ** | Yeşil `#16a34a` | Kullanıma hazır. |
-| **DOLU** | Kırmızı `#dc2626` | QR okutulunca **180 dakikalık** oturum başlar. Süre dolunca masa otomatik boşalır. |
-| **MOLADA** | Turuncu/sarı `#d97706` | **15 dakikalık** mola. Dönülmezse masa otomatik **BOŞ**'a düşer ve olay anonim olarak kaydedilir. Bitime 3 dk kala uyarı verilir. |
+| **AYRILDI** | Mor `#4f46e5` | “Yoldayım” diyen öğrenciye **10 dakika** ayrılır. Gelinmezse yer boşalır, uyarı puanı yazılır. |
+| **DOLU** | Kırmızı `#dc2626` | QR okutulunca ya da 4 haneli kod girilince **180 dakikalık** oturum başlar. Süre dolunca yer otomatik boşalır. |
+| **MOLADA** | Turuncu/sarı `#d97706` | Günde **6 kez 15** ve **2 kez 60 dakikalık** mola. Bitime 3 dk kala uyarı verilir. 5 dakikalık toleransta da dönülmezse yer **BOŞ**'a düşer ve olay anonim olarak kaydedilir. |
 
 Kalan süre ekrandaki sayaca değil, `hedef_zaman − şimdiki_zaman` farkına göre hesaplanır; uygulama kapatılıp açılsa da süre kaymaz.
 
 ### Özellikler
 
-Aşağıdaki liste 1.2 sürümünündür; 2.0 ile gelenler [13. bölümde](#13-dijital-düzen-20-prototipi).
-
-- 12 masa (M-01 … M-12), canlı özet kartı (toplam / boş / dolu / molada), durum ve bölge filtreleri (*Sessiz Salon*, *Grup Çalışma Alanı*), masa kodu arama
-- Kart görünümü ve kuşbakışı **salon haritası**
-- Her masanın QR kodunu uygulama içinde görüntüleme ve **PNG / SVG indirme**
-- QR etiketinden derin bağlantı (`?desk=M-01`), kamerayla uygulama içi QR okuma (destekleyen tarayıcılarda) ve **4 haneli masa kodu** ile manuel giriş
-- Oturum başlat, molaya çık, *Moladan döndüm*, *Süreyi bitir ve masadan ayrıl*
+- **Dört alan:** ana salon (37 masa), 6 bireysel oda, 4 grup salonu ve 27 bilgisayar. Her alanın krokiden çizilmiş planı, canlı doluluk özeti, durum süzgeçleri ve önerisi var
+- **Masa paylaşma:** ana salonda her öğrencinin aynı masada kendi oturumu olur (normalde 2, yoğunlukta 4 kişi). Oda ve grup salonu bütünüyle ayrılır
+- QR etiketinden derin bağlantı (`?desk=M-01`), kamerayla uygulama içi QR okuma (destekleyen tarayıcılarda) ve **4 haneli kod** ile manuel giriş
+- “Yoldayım” ayırması, mola hakları, son 30 dakikada bir kez +1 saat uzatma, günlük 6 saat sınırı
+- Boş görünen yeri bildirme, uyarı puanı, 3 favori ve saatlik yoğunluk tahmini
 - Mola bitimine 3 dakika kala görsel + titreşimli uyarı (ve izin verilirse bildirim)
-- **Gizli araştırmacı paneli** (başlığa art arda 5 kez dokun ya da `?admin=1`): ortalama oturum ve mola süresi, otomatik boşa düşme sayısı, ortalama masa bulma süresi, masa bazlı kullanım grafiği, zaman damgalı anonim olay kayıtları tablosu, **CSV / JSON dışa aktarım**
+- **Gizli araştırmacı paneli** (logoya art arda 5 kez dokun ya da `?admin=1`): ortalama oturum ve mola süresi, ayırıp gelmeyenlerin oranı, alanlara göre kullanım grafiği, zaman damgalı anonim olay kayıtları, **CSV / JSON dışa aktarım**
+- **Giriş tabelası** (`?tabela=1`): kapıdaki ekran için dört alanın boş yer sayısı
 - **Hızlı test modu** (1 dk = 1 sn) ile sunumda tüm akışı birkaç dakikada gösterme
 - Kişisel veri toplanmaz: her cihaza rastgele `ANON-XXXXXX` kimliği atanır
 - Çevrimdışı çalışabilen PWA: telefona "Ana ekrana ekle" ile uygulama gibi kurulur
-- Yazdırılabilir A4 QR etiket sayfası (`qr.html`)
+- Yazdırılabilir A4 QR etiket sayfası (`qr.html`): 74 etiket, alana göre seçilebilir
+
+Özelliklerin kaynağı ve yerleşimin ayrıntısı [13. bölümde](#13-dijital-düzen-20-prototipi).
 
 ## Hızlı başlangıç
 
@@ -89,7 +93,7 @@ BOZ405u10a01 ÖDEV01001 "Prototip Planı Hazırlama" ödevinin 8 adımı: kısa 
 
 Çalışan prototipin ekran ekran tanıtımı. Her ekran için ne gösterdiği, öğrencinin orada ne yaptığı ve hangi ihtiyacı karşıladığı; wireframe ve sistem diyagramının açıklamaları, gereksinim izlenebilirlik tablosu, geliştirici testleri ve sınırlılıklar.
 
-📄 [Belgeyi oku](docs/prototip-raporu.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Prototip_Raporu.pdf) · 🖼️ [Ekran görüntüleri](docs/ekran-goruntuleri) · [Wireframe ve diyagramlar](docs/gorseller)
+📄 [Belgeyi oku](docs/prototip-raporu.md) · 📥 [PDF](docs/pdf/DijitalDuzen_Prototip_Raporu.pdf) · 🖼️ [Ekran görüntüleri (1.2 sürümü)](docs/ekran-goruntuleri) · [Wireframe ve diyagramlar](docs/gorseller)
 
 ### 3. Araştırma raporu ve yöntem planı
 
